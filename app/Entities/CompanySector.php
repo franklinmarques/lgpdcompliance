@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Entities;
+
+use App\Models\CompanyAreaModel;
+use CodeIgniter\Entity\Entity;
+
+/**
+ * @property int $id
+ * @property int $id_area
+ * @property string $nome
+ * @property string|null $cnpj
+ */
+class CompanySector extends Entity
+{
+    protected $datamap = [];
+    protected $dates = ['created_at', 'updated_at'];
+    protected $casts = [
+        'id' => 'int',
+        'id_area' => 'int',
+        'nome' => 'string',
+        'cnpj' => '?string',
+    ];
+
+    public function getArea(): object|array|null
+    {
+        return (new CompanyAreaModel)->find($this->attributes['id_area'] ?? null);
+    }
+}

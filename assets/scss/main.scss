@@ -1,0 +1,35 @@
+// Import all of Bootstrap's CSS
+@import "~bootstrap/scss/functions";
+@import "~bootstrap/scss/variables";
+
+$default: #111343;
+$custom-colors: (
+        "default": $default
+);
+$theme-colors: map-merge($theme-colors, $custom-colors);
+$input-border-color: tint-color($default, 25%);
+$input-group-addon-border-color: $input-border-color;
+$form-select-border-color: $input-border-color;
+$form-check-input-border: 1px solid $default;
+
+@import "~bootstrap/scss/bootstrap";
+
+$fa-font-path: '~@fortawesome/fontawesome-free/webfonts';
+@import "~@fortawesome/fontawesome-free/css/all.css";
+
+@import '~simplebar/dist/simplebar.css';
+
+//$monthBackground = $default;
+//$weekdaysBackground = $default;
+//$dayForeground = $default;
+//$selectedDayBackground = $default;
+
+@import '~flatpickr/dist/flatpickr.min.css';
+@import '~flatpickr/dist/themes/material_blue.css';
+
+@import 'datatables.net-bs5/css/dataTables.bootstrap5.css';
+@import 'datatables.net-buttons-bs5/css/buttons.bootstrap5.css';
+
+@import 'bootstrap-duallistbox/src/bootstrap-duallistbox.css';
+
+@import "custom.css";
