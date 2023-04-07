@@ -52,11 +52,11 @@ return [
             ],
             [
                 'title' => 'Análise de Riscos de Processo',
-                'url' => 'estrutura-processual',
+                'url' => 'analise-de-riscos-de-processo',
             ],
             [
                 'title' => 'Gestão de Direitos dos Titulares',
-                'url' => 'estrutura-processual',
+                'url' => 'gestao-de-direitos-dos-titulares',
             ],
             [
                 'title' => 'Gestão de Não-Conformidades',
