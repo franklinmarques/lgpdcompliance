@@ -134,12 +134,13 @@ class ProcessualStructure extends BaseController
     {
         $qb = db_connect()
             ->table('empresa_grupos a')
-            ->select('f.nome, f.id')
+            ->select('f.nome, f.possui_dados_pessoais, f.possui_dados_sensiveis, g.id_processo, f.id')
             ->join('empresa_unidades b', 'b.id_grupo = a.id')
             ->join('empresa_departamentos c', 'c.id_unidade = b.id')
             ->join('empresa_areas d', 'd.id_departamento = c.id')
             ->join('empresa_setores e', 'e.id_area = d.id')
             ->join('empresa_processos f', 'f.id_setor = e.id')
+            ->join('empresa_data_mapping g', 'g.id_processo = f.id', 'left')
             ->where('a.id_empresa', session('empresa'));
         if ($groupId = $this->request->getPost('group')) {
             $qb->where('a.id', $groupId);
@@ -165,6 +166,9 @@ class ProcessualStructure extends BaseController
         foreach ($output->data as $row) {
             $data[] = [
                 $row->nome,
+                $row->possui_dados_pessoais ? '<i class="fa fa-check text-success"></i>' : '<i class="fa fa-times text-danger"></i>',
+                $row->possui_dados_sensiveis ? '<i class="fa fa-check text-success"></i>' : '<i class="fa fa-times text-danger"></i>',
+                $row->id_processo ? '<i class="fa fa-check text-success"></i>' : '<i class="fa fa-times text-danger"></i>',
                 '<button class="btn btn-sm btn-primary" onclick="editProcess(\'' . url_to('processual_structure.edit', intval($row->id)) . '\')" title="Editar processo"><i class="fa fa-pencil"></i></button>
                  <button class="btn btn-sm btn-primary" onclick="editDataMapping(\'' . url_to('processual_structure.data_mapping', intval($row->id)) . '\')" title="Data mapping">Data mapping</button>
                  <button class="btn btn-sm btn-danger" onclick="deleteProcess(\'' . url_to('processual_structure.delete', intval($row->id)) . '\',\'' . $row->nome . '\')" title="Excluir processo"><i class="fa fa-trash"></i></button>',

@@ -64,10 +64,13 @@
                 processo
             </button>
         </div>
-        <table id="table_process" class="table table-bordered table-sm mt-5 w-100">
+        <table id="table_process" class="table table-sm mt-5 w-100">
             <thead>
             <tr class="mt-3">
                 <th>Processo</th>
+                <th>Dados pessoais</th>
+                <th>Dados sensíveis</th>
+                <th>Mapeamento de dados</th>
                 <th class="text-center">Ações</th>
             </tr>
             </thead>
@@ -475,6 +478,10 @@
             {
                 width: '100%',
                 targets: [0]
+            },
+            {
+                className: 'text-center',
+                targets: [1, 2, 3]
             },
             {
                 className: 'text-nowrap',
