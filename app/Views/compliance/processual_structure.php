@@ -6,6 +6,13 @@
  * @var array $areas
  * @var array $sectors
  * @var array $processes
+ * @var array $dataTypes
+ * @var array $inputOutput
+ * @var array $occurrences
+ * @var array $impactDegrees
+ * @var array $mitigationTechniques
+ * @var array $typeActions
+ * @var array $companyRoles
  */
 ?>
 
@@ -154,6 +161,287 @@
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="modal_data_mapping" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <h4 class="modal-title w-100">Mapeamento de dados</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="form_data_mapping">
+                    <input type="hidden" name="id_processo" value="">
+                    <ul class="nav nav-tabs nav-justified mt-5" id="myTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-bold active" id="identification-tab" data-bs-toggle="tab"
+                                    data-bs-target="#identification-tab-pane" type="button" role="tab"
+                                    aria-controls="identification-tab-pane" aria-selected="true">
+                                Identificação
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-bold" id="legal_base-tab" data-bs-toggle="tab"
+                                    data-bs-target="#legal_base-tab-pane"
+                                    type="button" role="tab" aria-controls="legal_base-tab-pane" aria-selected="false">
+                                Base
+                                Legal
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-bold" id="storage-tab" data-bs-toggle="tab"
+                                    data-bs-target="#storage-tab-pane"
+                                    type="button" role="tab" aria-controls="storage-tab-pane" aria-selected="false">
+                                Armazenamento
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-bold" id="risk_analysis-tab" data-bs-toggle="tab"
+                                    data-bs-target="#risk_analysis-tab-pane" type="button" role="tab"
+                                    aria-controls="risk_analysis-tab-pane" aria-selected="false">Análise de Risco
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link fw-bold" id="general-tab" data-bs-toggle="tab"
+                                    data-bs-target="#general-tab-pane"
+                                    type="button" role="tab" aria-controls="general-tab-pane" aria-selected="false">
+                                Geral
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="tab-content mt-4" id="myTabContent">
+                        <div class="tab-pane show active" id="identification-tab-pane" role="tabpanel"
+                             aria-labelledby="identification-tab" tabindex="0">
+                            <div class="row mb-3">
+                                <div class="col">
+                                    <label for="process_owner" class="form-label">Responsável pelo processo</label>
+                                    <textarea name="responsavel" id="process_owner" class="form-control"></textarea>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                                <div class="col">
+                                    <label for="personal_data" class="form-label">Dados pessoais envolvidos</label>
+                                    <textarea name="dados_pessoais_envolvidos" id="personal_data"
+                                              class="form-control"></textarea>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                                <div class="col">
+                                    <label for="description" class="form-label">Descrição do processo</label>
+                                    <textarea name="descricao" id="description" class="form-control"></textarea>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-4">
+                                    <label for="personal_data_holders" class="form-label">Titulares dos dados
+                                        pessoais</label>
+                                    <textarea name="titulares_dados_pessoais" id="personal_data_holders"
+                                              class="form-control"></textarea>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                                <div class="col-auto">
+                                    <label for="data_type" class="form-label">Tipo de dado</label>
+                                    <?= form_dropdown('tipo_dado', $dataTypes, '', 'id="data_type" class="form-select"') ?>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="legal_base-tab-pane" role="tabpanel" aria-labelledby="legal_base-tab"
+                             tabindex="0">
+                            <div class="row mb-3">
+                                <div class="col">
+                                    <label for="goal" class="form-label">Finalidade</label>
+                                    <textarea name="finalidade" id="goal" class="form-control"></textarea>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                                <div class="col">
+                                    <label for="legal_base" class="form-label">Base legal</label>
+                                    <textarea name="base_legal" id="legal_base" class="form-control"></textarea>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                                <div class="col">
+                                    <label for="legal_justification" class="form-label">Justificativa legal</label>
+                                    <textarea name="justificativa_legal" id="legal_justification"
+                                              class="form-control"></textarea>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-auto">
+                                    <label for="personal_data_input_output" class="form-label">Dado pessoal é entrada ou
+                                        saída</label>
+                                    <?= form_dropdown('tipo_fluxo_dado', $inputOutput, '', 'id="personal_data_input_output" class="form-select"') ?>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                                <div class="col-auto align-self-center">
+                                    <div class="form-check">
+                                        <input name="necessario_ripd_dpia" class="form-check-input" type="checkbox"
+                                               value="1"
+                                               id="ripd_dpia_required">
+                                        <label class="form-check-label" for="ripd_dpia_required">
+                                            Necessário RIPD/DPIA?
+                                        </label>
+                                        <div class="invalid-feedback"></div>
+                                    </div>
+                                </div>
+                                <div class="col-auto align-self-center">
+                                    <div class="form-check">
+                                        <input name="necessario_lia" class="form-check-input" type="checkbox" value="1"
+                                               id="lia_required">
+                                        <label class="form-check-label" for="lia_required">
+                                            Necessário LIA?
+                                        </label>
+                                        <div class="invalid-feedback"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="storage-tab-pane" role="tabpanel" aria-labelledby="storage-tab"
+                             tabindex="0">
+                            <div class="row mb-3">
+                                <div class="col">
+                                    <label for="legal_justification" class="form-label">Departamentos envolvidos no
+                                        processo</label>
+                                    <textarea name="departamentos_envolvidos" id="legal_justification"
+                                              class="form-control"></textarea>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                                <div class="col">
+                                    <label for="legal_base" class="form-label">Sistema de armazenamento</label>
+                                    <textarea name="sistema_armazenamento" id="legal_base"
+                                              class="form-control"></textarea>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                                <div class="col">
+                                    <label for="legal_justification" class="form-label">Local de tratamento</label>
+                                    <textarea name="local_tratamento" id="legal_justification"
+                                              class="form-control"></textarea>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col">
+                                    <label for="goal" class="form-label">Documentos (físicos/digitais) envolvidos no
+                                        processo</label>
+                                    <textarea name="documentos_envolvidos" id="goal" class="form-control"></textarea>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                                <div class="col">
+                                    <label for="legal_justification" class="form-label">Padrões de proteção</label>
+                                    <textarea name="padroes_protecao" id="legal_justification"
+                                              class="form-control"></textarea>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                                <div class="col-auto align-self-center">
+                                    <div class="form-check">
+                                        <input name="compartilhamento_dados" class="form-check-input" type="checkbox"
+                                               value="1"
+                                               id="data_sharing">
+                                        <label class="form-check-label" for="data_sharing">
+                                            Compartilhamento de dados
+                                        </label>
+                                        <div class="invalid-feedback"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="risk_analysis-tab-pane" role="tabpanel"
+                             aria-labelledby="risk_analysis-tab"
+                             tabindex="0">
+                            <div class="row mb-3">
+                                <div class="col">
+                                    <label for="goal" class="form-label">Resultado da análise de risco</label>
+                                    <textarea name="resultado_analise_risco" id="goal" class="form-control"></textarea>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                                <div class="col">
+                                    <label for="legal_justification" class="form-label">Tempo de retenção dos
+                                        dados</label>
+                                    <textarea name="tempo_retencao_dados" id="legal_justification"
+                                              class="form-control"></textarea>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                                <div class="col-auto">
+                                    <label for="data_sharing" class="form-label">Probabilidade de ocorrência</label>
+                                    <?= form_dropdown('probabilidade_ocorrencia', $occurrences, '', 'id="data_sharing" class="form-select"') ?>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-auto">
+                                    <label for="legal_base" class="form-label">Recursos para mitigar/eliminar o risco de
+                                        acesso
+                                        indevido</label>
+                                    <textarea name="recursos_mitigar_eliminar_risco_acesso" id="legal_base"
+                                              class="form-control"></textarea>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                                <div class="col-auto">
+                                    <label for="data_sharing" class="form-label">Grau de impacto</label>
+                                    <?= form_dropdown('grau_impacto', $impactDegrees, '', 'id="data_sharing" class="form-select"') ?>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                                <div class="col-auto">
+                                    <label for="data_sharing" class="form-label">Técnicas de mitigação</label>
+                                    <?= form_dropdown('tecnicas_mitigacao', $mitigationTechniques, '', 'id="data_sharing" class="form-select"') ?>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="general-tab-pane" role="tabpanel" aria-labelledby="general-tab"
+                             tabindex="0">
+                            <div class="row mb-3">
+                                <div class="col">
+                                    <label for="goal" class="form-label">Justificativa para retenção</label>
+                                    <textarea name="justificativa_retencao" id="goal" class="form-control"></textarea>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                                <div class="col">
+                                    <label for="legal_base" class="form-label">Grau de classificação da
+                                        confidencialidade do
+                                        dado</label>
+                                    <textarea name="grau_classificacao" id="legal_base" class="form-control"></textarea>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-auto">
+                                    <label for="data_sharing" class="form-label">Dados possuem processo de consulta e/ou
+                                        exclusão</label>
+                                    <?= form_dropdown('tipo_processo', $typeActions, '', 'id="data_sharing" class="form-select"') ?>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                                <div class="col-auto">
+                                    <label for="data_sharing" class="form-label">Papel da empresa</label>
+                                    <?= form_dropdown('papel_empresa', $companyRoles, '', 'id="data_sharing" class="form-select"') ?>
+                                    <div class="invalid-feedback"></div>
+                                </div>
+                                <div class="col-auto align-self-center">
+                                    <div class="form-check">
+                                        <input name="dados_rastreaveis_via_sistema" class="form-check-input"
+                                               type="checkbox"
+                                               value="1" id="flexCheckDefault">
+                                        <label class="form-check-label" for="flexCheckDefault">
+                                            Dados rastreáveis via sistema
+                                        </label>
+                                        <div class="invalid-feedback"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-danger" id="btnDeleteDataMapping" onclick="deleteDataMapping()">
+                    Limpar
+                    <button type="button" class="btn btn-success" id="btnSaveDataMapping" onclick="saveDataMapping()">
+                        Salvar
+                    </button>
+            </div>
+        </div>
+    </div>
+</div>
 <?= $this->endSection() ?>
 
 <?= $this->section('scripts') ?>
@@ -162,6 +450,7 @@
     let processId = '';
 
     const modalProcess = new bootstrap.Modal(document.getElementById('modal_process'));
+    const modalDataMapping = new bootstrap.Modal(document.getElementById('modal_data_mapping'));
 
     const tableProcess = new DataTable('#table_process', {
         info: true,
@@ -345,6 +634,85 @@
                 success: function () {
                     tableProcess.draw();
                 }
+            });
+        })
+    }
+
+
+    function editDataMapping(url) {
+        $.ajax({
+            url: url,
+            type: 'GET',
+            dataType: 'json',
+            beforeSend: function () {
+                $('#form_data_mapping')[0].reset();
+                $('#form_data_mapping').find('input, select, textarea').removeClass('is-invalid');
+                $('#form_data_mapping').find('div.invalid-feedback').html('');
+                $('#form_data_mapping.form-group').removeClass('has-error');
+                $('#form_data_mapping .help-block').empty();
+            },
+            success: function (json) {
+                $.each(json, function (key, value) {
+                    $('#form_data_mapping [name="' + key + '"]').val(value);
+                });
+                $.each(json.dropdowns, function (key, value) {
+                    $('#form_process select[name="' + key + '"]').html($(value).html());
+                });
+                modalDataMapping.show();
+            }
+        });
+    }
+
+
+    function saveDataMapping() {
+        $.ajax({
+            url: '<?= url_to('processual_structure.data_mapping_save') ?>',
+            type: 'POST',
+            data: $('#form_data_mapping').serialize(),
+            dataType: 'json',
+            beforeSend: function () {
+                $('#form_data_mapping').find('input, select, textarea').removeClass('is-invalid');
+                $('#form_data_mapping').find('div.invalid-feedback').html('');
+                $('#btnSaveDataMapping, #btnDeleteDataMapping').attr('disabled', true);
+                $('#btnSaveDataMapping').text('Salvando...');
+            },
+            success: function () {
+                modalDataMapping.hide();
+            },
+            error: function (event) {
+                if (event.status === 422) {
+                    Object.entries(event.responseJSON).forEach(([field, message]) => {
+                        $('#form_data_mapping').find('[name="' + field + '"]').addClass('is-invalid');
+                        $('#form_data_mapping').find('[name="' + field + '"] + div.invalid-feedback').html(message.replace(field, '').replace('O campo', 'Este campo'));
+                    });
+                }
+            },
+            complete: function () {
+                $('#btnSaveDataMapping, #btnDeleteDataMapping').attr('disabled', false);
+                $('#btnSaveDataMapping').text('Salvar');
+            }
+        });
+    }
+
+    function deleteDataMapping() {
+        confirmDeletion('Deseja limpar o mapa de dados atual?', () => {
+            const processId = $('#form_data_mapping [name="id_processo"]').val();
+            const url = ('<?= url_to('processual_structure.data_mapping_delete', 0) ?>').replace('0', processId.length > 0 ? processId : 0);
+            $.ajax({
+                url: url,
+                type: 'DELETE',
+                dataType: 'json',
+                beforeSend: function () {
+                    $('#btnSaveDataMapping, #btnDeleteDataMapping').attr('disabled', true);
+                    $('#btnDeleteDataMapping').text('Limpando...');
+                },
+                success: function () {
+                    modalDataMapping.hide();
+                },
+                complete: function () {
+                    $('#btnSaveDataMapping, #btnDeleteDataMapping').attr('disabled', false);
+                    $('#btnDeleteDataMapping').text('Limpar');
+                },
             });
         })
     }

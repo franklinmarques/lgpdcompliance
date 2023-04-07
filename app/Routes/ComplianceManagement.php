@@ -13,10 +13,9 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
 
     $routes->group('estrutura-processual', static function ($routes) {
         $routes->get('/', [ProcessualStructure::class, 'index'], ['as' => 'processual_structure']);
-        $routes->get('data-mapping', [ProcessualStructure::class, 'dataMapping'], ['as' => 'processual_structure.data_mapping']);
-        $routes->get('data-mapping/edit', [ProcessualStructure::class, 'editDataMapping'], ['as' => 'processual_structure.data_mapping_edit']);
-        $routes->post('data-mapping/save', [ProcessualStructure::class, 'saveDataMapping'], ['as' => 'processual_structure.data_mapping_save']);
-        $routes->delete('data-mapping/delete', [ProcessualStructure::class, 'deleteDataMapping'], ['as' => 'processual_structure.data_mapping_delete']);
+        $routes->get('data-mapping/(:num)', [ProcessualStructure::class, 'dataMapping'], ['as' => 'processual_structure.data_mapping']);
+        $routes->post('data-mapping', [ProcessualStructure::class, 'saveDataMapping'], ['as' => 'processual_structure.data_mapping_save']);
+        $routes->delete('data-mapping/delete/(:num)', [ProcessualStructure::class, 'deleteDataMapping'], ['as' => 'processual_structure.data_mapping_delete']);
         $routes->group('api', static function ($routes) {
             $routes->get('atualizar-filtro', [ProcessualStructure::class, 'updateFilters'], ['as' => 'processual_structure.update_filters']);
             $routes->get('editar-estruturas', [ProcessualStructure::class, 'editStructures'], ['as' => 'processual_structure.edit_structures']);

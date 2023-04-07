@@ -38,6 +38,13 @@ class ProcessualStructure extends BaseController
             'areas' => ['' => 'Todas'],
             'sectors' => ['' => 'Todos'],
             'processes' => ['' => 'Todos'],
+            'dataTypes' => ['' => 'selecione...'] + ProcessDataPrivacyTypeEnum::labels(),
+            'inputOutput' => ['' => 'selecione...'] + ProcessInputOutputEnum::labels(),
+            'occurrences' => ['' => 'selecione...'] + ProcessOccurrencyEnum::labels(),
+            'impactDegrees' => ['' => 'selecione...'] + ProcessImpactDegreeEnum::labels(),
+            'mitigationTechniques' => ['' => 'selecione...'] + ProcessMitigationTechniqueEnum::labels(),
+            'typeActions' => ['' => 'selecione...'] + ProcessActionTypeEnum::labels(),
+            'companyRoles' => ['' => 'selecione...'] + ProcessCompanyRoleEnum::labels(),
         ];
         return view('compliance/processual_structure', $data);
     }
@@ -159,7 +166,7 @@ class ProcessualStructure extends BaseController
             $data[] = [
                 $row->nome,
                 '<button class="btn btn-sm btn-primary" onclick="editProcess(\'' . url_to('processual_structure.edit', intval($row->id)) . '\')" title="Editar processo"><i class="fa fa-pencil"></i></button>
-                 <a class="btn btn-sm btn-default" href="' . url_to('processual_structure.data_mapping') . '" title="Data mapping">Data mapping</a>
+                 <button class="btn btn-sm btn-primary" onclick="editDataMapping(\'' . url_to('processual_structure.data_mapping', intval($row->id)) . '\')" title="Data mapping">Data mapping</button>
                  <button class="btn btn-sm btn-danger" onclick="deleteProcess(\'' . url_to('processual_structure.delete', intval($row->id)) . '\',\'' . $row->nome . '\')" title="Excluir processo"><i class="fa fa-trash"></i></button>',
             ];
         }
@@ -299,7 +306,7 @@ class ProcessualStructure extends BaseController
         return $this->response->setJSON(['message' => 'Processo removido com sucesso']);
     }
 
-    public function dataMapping(): string
+    public function dataMapping2(): string
     {
         $groups = (new CompanyGroupModel)
             ->where('id_empresa', session('empresa'))
@@ -320,13 +327,16 @@ class ProcessualStructure extends BaseController
             'typeActions' => ['' => 'selecione...'] + ProcessActionTypeEnum::labels(),
             'companyRoles' => ['' => 'selecione...'] + ProcessCompanyRoleEnum::labels(),
         ];
-        return view('compliance/data_mapping', $data);
+        return view('scope_management/data_mapping', $data);
     }
 
-    public function editDataMapping(): bool|string
+    public function dataMapping($id): bool|string
     {
-        $data = (new CompanyDataMappingModel)->find($this->request->getGet('process_id'));
-        return json_encode($data ?? []);
+        $data = (new CompanyDataMappingModel)->find($id);
+        if (empty($data)) {
+            $data = ['id_processo' => $id];
+        }
+        return json_encode($data);
     }
 
     /**
