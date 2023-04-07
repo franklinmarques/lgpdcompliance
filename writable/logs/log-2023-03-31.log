@@ -1,0 +1,490 @@
+INFO - 2023-03-31 03:35:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 03:35:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 03:35:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 03:35:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 03:36:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 14:13:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 14:13:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 14:13:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 14:13:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 14:14:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 14:15:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 14:15:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 14:16:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 14:16:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2023-03-31 14:16:50 --> Undefined variable $standards
+in APPPATH/Views/compliance/vulnerabilities.php on line 63.
+ 1 APPPATH/Views/compliance/vulnerabilities.php(63): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $standards', 'APPPATH/Views/compliance/vulnerabilities.php', 63)
+ 2 SYSTEMPATH/View/View.php(213): include('APPPATH/Views/compliance/vulnerabilities.php')
+ 3 SYSTEMPATH/View/View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH/Common.php(1177): CodeIgniter\View\View->render('compliance/vulnerabilities', [], true)
+ 5 APPPATH/Controllers/Compliance/Vulnerabilities.php(11): view('compliance/vulnerabilities', [])
+ 6 SYSTEMPATH/CodeIgniter.php(934): App\Controllers\Compliance\Vulnerabilities->index()
+ 7 SYSTEMPATH/CodeIgniter.php(499): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Compliance\Vulnerabilities))
+ 8 SYSTEMPATH/CodeIgniter.php(368): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH/index.php(67): CodeIgniter\CodeIgniter->run()
+INFO - 2023-03-31 14:36:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2023-03-31 14:36:55 --> Undefined variable $standards
+in APPPATH/Views/compliance/vulnerabilities.php on line 63.
+ 1 APPPATH/Views/compliance/vulnerabilities.php(63): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $standards', 'APPPATH/Views/compliance/vulnerabilities.php', 63)
+ 2 SYSTEMPATH/View/View.php(213): include('APPPATH/Views/compliance/vulnerabilities.php')
+ 3 SYSTEMPATH/View/View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH/Common.php(1177): CodeIgniter\View\View->render('compliance/vulnerabilities', [], true)
+ 5 APPPATH/Controllers/Compliance/Vulnerabilities.php(11): view('compliance/vulnerabilities', [])
+ 6 SYSTEMPATH/CodeIgniter.php(934): App\Controllers\Compliance\Vulnerabilities->index()
+ 7 SYSTEMPATH/CodeIgniter.php(499): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Compliance\Vulnerabilities))
+ 8 SYSTEMPATH/CodeIgniter.php(368): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH/index.php(67): CodeIgniter\CodeIgniter->run()
+INFO - 2023-03-31 14:36:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 14:37:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2023-03-31 14:37:03 --> mysqli_sql_exception: Table 'lgpdcompliance.compliancerightholders' doesn't exist in /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:295
+Stack trace:
+#0 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(295): mysqli->query('SELECT *\nFROM `...', 0)
+#1 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/Database/BaseConnection.php(691): CodeIgniter\Database\MySQLi\Connection->execute('SELECT *\nFROM `...')
+#2 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/Database/BaseConnection.php(605): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT *\nFROM `...')
+#3 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1602): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/Model.php(240): CodeIgniter\Database\BaseBuilder->get()
+#5 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/BaseModel.php(618): CodeIgniter\Model->doFindAll(0, 0)
+#6 /Applications/MAMP/htdocs/lgpdcompliance.v4/app/Controllers/Compliance/RightHolders.php(14): CodeIgniter\BaseModel->findAll()
+#7 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/CodeIgniter.php(934): App\Controllers\Compliance\RightHolders->index()
+#8 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/CodeIgniter.php(499): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Compliance\RightHolders))
+#9 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/CodeIgniter.php(368): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /Applications/MAMP/htdocs/lgpdcompliance.v4/public/index.php(67): CodeIgniter\CodeIgniter->run()
+#11 {main}
+CRITICAL - 2023-03-31 14:37:03 --> Table 'lgpdcompliance.compliancerightholders' doesn't exist
+in SYSTEMPATH/Database/BaseConnection.php on line 645.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1602): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `compliancerightholders`
+WHERE `id_empresa` = :id_empresa:
+ORDER BY `id`', [...], false)
+ 2 SYSTEMPATH/Model.php(240): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH/BaseModel.php(618): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH/Controllers/Compliance/RightHolders.php(14): CodeIgniter\BaseModel->findAll()
+ 5 SYSTEMPATH/CodeIgniter.php(934): App\Controllers\Compliance\RightHolders->index()
+ 6 SYSTEMPATH/CodeIgniter.php(499): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Compliance\RightHolders))
+ 7 SYSTEMPATH/CodeIgniter.php(368): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH/index.php(67): CodeIgniter\CodeIgniter->run()
+INFO - 2023-03-31 14:40:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2023-03-31 14:40:19 --> Undefined variable $departments
+in APPPATH/Views/compliance/right_holders.php on line 115.
+ 1 APPPATH/Views/compliance/right_holders.php(115): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $departments', 'APPPATH/Views/compliance/right_holders.php', 115)
+ 2 SYSTEMPATH/View/View.php(213): include('APPPATH/Views/compliance/right_holders.php')
+ 3 SYSTEMPATH/View/View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH/Common.php(1177): CodeIgniter\View\View->render('compliance/right_holders', [], true)
+ 5 APPPATH/Controllers/Compliance/RightHolders.php(16): view('compliance/right_holders', [...])
+ 6 SYSTEMPATH/CodeIgniter.php(934): App\Controllers\Compliance\RightHolders->index()
+ 7 SYSTEMPATH/CodeIgniter.php(499): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Compliance\RightHolders))
+ 8 SYSTEMPATH/CodeIgniter.php(368): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH/index.php(67): CodeIgniter\CodeIgniter->run()
+INFO - 2023-03-31 14:40:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2023-03-31 14:40:51 --> Undefined variable $standards
+in APPPATH/Views/compliance/right_holders.php on line 162.
+ 1 APPPATH/Views/compliance/right_holders.php(162): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $standards', 'APPPATH/Views/compliance/right_holders.php', 162)
+ 2 SYSTEMPATH/View/View.php(213): include('APPPATH/Views/compliance/right_holders.php')
+ 3 SYSTEMPATH/View/View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH/Common.php(1177): CodeIgniter\View\View->render('compliance/right_holders', [], true)
+ 5 APPPATH/Controllers/Compliance/RightHolders.php(16): view('compliance/right_holders', [...])
+ 6 SYSTEMPATH/CodeIgniter.php(934): App\Controllers\Compliance\RightHolders->index()
+ 7 SYSTEMPATH/CodeIgniter.php(499): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Compliance\RightHolders))
+ 8 SYSTEMPATH/CodeIgniter.php(368): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH/index.php(67): CodeIgniter\CodeIgniter->run()
+INFO - 2023-03-31 14:41:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 14:41:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 14:41:08 --> DataTables Class Initialized
+INFO - 2023-03-31 14:41:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 14:41:09 --> DataTables Class Initialized
+INFO - 2023-03-31 14:41:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 14:41:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 14:41:54 --> DataTables Class Initialized
+INFO - 2023-03-31 14:41:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 14:41:54 --> DataTables Class Initialized
+INFO - 2023-03-31 14:42:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 14:42:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 14:42:59 --> DataTables Class Initialized
+INFO - 2023-03-31 14:42:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 14:42:59 --> DataTables Class Initialized
+INFO - 2023-03-31 15:01:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 15:01:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 15:01:10 --> DataTables Class Initialized
+INFO - 2023-03-31 15:17:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2023-03-31 15:17:24 --> Rota right_holders.create_standard não foi encontrada ao fazer o roteamento-reverso.
+in SYSTEMPATH/Helpers/url_helper.php on line 566.
+ 1 SYSTEMPATH/Helpers/url_helper.php(566): CodeIgniter\Router\Exceptions\RouterException::forInvalidRoute('right_holders.create_standard')
+ 2 APPPATH/Views/compliance/right_holders.php(391): url_to('right_holders.create_standard')
+ 3 SYSTEMPATH/View/View.php(213): include('APPPATH/Views/compliance/right_holders.php')
+ 4 SYSTEMPATH/View/View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1177): CodeIgniter\View\View->render('compliance/right_holders', [], true)
+ 6 APPPATH/Controllers/Compliance/RightHolders.php(17): view('compliance/right_holders', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(934): App\Controllers\Compliance\RightHolders->index()
+ 8 SYSTEMPATH/CodeIgniter.php(499): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Compliance\RightHolders))
+ 9 SYSTEMPATH/CodeIgniter.php(368): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 FCPATH/index.php(67): CodeIgniter\CodeIgniter->run()
+INFO - 2023-03-31 15:18:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 15:18:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 15:18:28 --> DataTables Class Initialized
+ERROR - 2023-03-31 15:18:28 --> mysqli_sql_exception: Unknown column 'validacao_autenticidade' in 'field list' in /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:295
+Stack trace:
+#0 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(295): mysqli->query('SELECT `id`, `o...', 0)
+#1 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/Database/BaseConnection.php(691): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `id`, `o...')
+#2 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/Database/BaseConnection.php(605): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `id`, `o...')
+#3 /Applications/MAMP/htdocs/lgpdcompliance.v4/app/Libraries/DataTables.php(318): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `o...')
+#4 /Applications/MAMP/htdocs/lgpdcompliance.v4/app/Controllers/Compliance/RightHolders.php(33): App\Libraries\DataTables->query('SELECT `id`, `o...')
+#5 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/CodeIgniter.php(934): App\Controllers\Compliance\RightHolders->listDescriptions()
+#6 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/CodeIgniter.php(499): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Compliance\RightHolders))
+#7 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/CodeIgniter.php(368): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 /Applications/MAMP/htdocs/lgpdcompliance.v4/public/index.php(67): CodeIgniter\CodeIgniter->run()
+#9 {main}
+CRITICAL - 2023-03-31 15:18:28 --> Unknown column 'validacao_autenticidade' in 'field list'
+in SYSTEMPATH/Database/BaseConnection.php on line 645.
+ 1 APPPATH/Libraries/DataTables.php(318): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `origem`, `data_hora`, `tipo`, `severidade`, `impacto`, `vazamento_dados`, `validacao_autenticidade`
+FROM `conformidade_direitos_titulares`
+WHERE `id_empresa` = 6565')
+ 2 APPPATH/Controllers/Compliance/RightHolders.php(33): App\Libraries\DataTables->query('SELECT `id`, `origem`, `data_hora`, `tipo`, `severidade`, `impacto`, `vazamento_dados`, `validacao_autenticidade`
+FROM `conformidade_direitos_titulares`
+WHERE `id_empresa` = 6565')
+ 3 SYSTEMPATH/CodeIgniter.php(934): App\Controllers\Compliance\RightHolders->listDescriptions()
+ 4 SYSTEMPATH/CodeIgniter.php(499): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Compliance\RightHolders))
+ 5 SYSTEMPATH/CodeIgniter.php(368): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH/index.php(67): CodeIgniter\CodeIgniter->run()
+INFO - 2023-03-31 15:18:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 15:18:39 --> DataTables Class Initialized
+ERROR - 2023-03-31 15:18:39 --> mysqli_sql_exception: Unknown column 'validacao_autenticidade' in 'field list' in /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:295
+Stack trace:
+#0 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(295): mysqli->query('SELECT `id`, `o...', 0)
+#1 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/Database/BaseConnection.php(691): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `id`, `o...')
+#2 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/Database/BaseConnection.php(605): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `id`, `o...')
+#3 /Applications/MAMP/htdocs/lgpdcompliance.v4/app/Libraries/DataTables.php(318): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `o...')
+#4 /Applications/MAMP/htdocs/lgpdcompliance.v4/app/Controllers/Compliance/RightHolders.php(33): App\Libraries\DataTables->query('SELECT `id`, `o...')
+#5 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/CodeIgniter.php(934): App\Controllers\Compliance\RightHolders->listDescriptions()
+#6 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/CodeIgniter.php(499): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Compliance\RightHolders))
+#7 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/CodeIgniter.php(368): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#8 /Applications/MAMP/htdocs/lgpdcompliance.v4/public/index.php(67): CodeIgniter\CodeIgniter->run()
+#9 {main}
+CRITICAL - 2023-03-31 15:18:39 --> Unknown column 'validacao_autenticidade' in 'field list'
+in SYSTEMPATH/Database/BaseConnection.php on line 645.
+ 1 APPPATH/Libraries/DataTables.php(318): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `origem`, `data_hora`, `tipo`, `severidade`, `impacto`, `vazamento_dados`, `validacao_autenticidade`
+FROM `conformidade_direitos_titulares`
+WHERE `id_empresa` = 6565')
+ 2 APPPATH/Controllers/Compliance/RightHolders.php(33): App\Libraries\DataTables->query('SELECT `id`, `origem`, `data_hora`, `tipo`, `severidade`, `impacto`, `vazamento_dados`, `validacao_autenticidade`
+FROM `conformidade_direitos_titulares`
+WHERE `id_empresa` = 6565')
+ 3 SYSTEMPATH/CodeIgniter.php(934): App\Controllers\Compliance\RightHolders->listDescriptions()
+ 4 SYSTEMPATH/CodeIgniter.php(499): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Compliance\RightHolders))
+ 5 SYSTEMPATH/CodeIgniter.php(368): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 6 FCPATH/index.php(67): CodeIgniter\CodeIgniter->run()
+INFO - 2023-03-31 15:20:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 15:20:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 15:20:04 --> DataTables Class Initialized
+INFO - 2023-03-31 15:20:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 15:20:20 --> DataTables Class Initialized
+INFO - 2023-03-31 15:20:43 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 15:20:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 15:20:45 --> DataTables Class Initialized
+INFO - 2023-03-31 15:21:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 15:21:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 15:21:07 --> DataTables Class Initialized
+INFO - 2023-03-31 15:21:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 15:21:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 15:21:47 --> DataTables Class Initialized
+INFO - 2023-03-31 15:21:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 15:21:48 --> DataTables Class Initialized
+INFO - 2023-03-31 15:37:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 15:37:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 15:37:13 --> DataTables Class Initialized
+INFO - 2023-03-31 15:37:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 15:37:13 --> DataTables Class Initialized
+INFO - 2023-03-31 16:21:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 16:21:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:21:48 --> DataTables Class Initialized
+INFO - 2023-03-31 16:21:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:21:48 --> DataTables Class Initialized
+INFO - 2023-03-31 16:22:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 16:22:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:22:04 --> DataTables Class Initialized
+INFO - 2023-03-31 16:22:04 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:22:04 --> DataTables Class Initialized
+INFO - 2023-03-31 16:22:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 16:22:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:22:15 --> DataTables Class Initialized
+INFO - 2023-03-31 16:22:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:22:15 --> DataTables Class Initialized
+INFO - 2023-03-31 16:22:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 16:22:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:22:29 --> DataTables Class Initialized
+INFO - 2023-03-31 16:22:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:22:29 --> DataTables Class Initialized
+INFO - 2023-03-31 16:22:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 16:22:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:22:51 --> DataTables Class Initialized
+INFO - 2023-03-31 16:22:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:22:52 --> DataTables Class Initialized
+INFO - 2023-03-31 16:22:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 16:23:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:23:00 --> DataTables Class Initialized
+INFO - 2023-03-31 16:23:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:23:01 --> DataTables Class Initialized
+INFO - 2023-03-31 16:23:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 16:23:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:23:27 --> DataTables Class Initialized
+INFO - 2023-03-31 16:23:27 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:23:28 --> DataTables Class Initialized
+INFO - 2023-03-31 16:35:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 16:35:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:35:11 --> DataTables Class Initialized
+INFO - 2023-03-31 16:35:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:35:12 --> DataTables Class Initialized
+INFO - 2023-03-31 16:36:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 16:36:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:36:12 --> DataTables Class Initialized
+INFO - 2023-03-31 16:36:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:36:12 --> DataTables Class Initialized
+INFO - 2023-03-31 16:37:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2023-03-31 16:37:22 --> Os campos permitidos devem ser especificados para o model: App\Models\ComplianceRightHolderModel
+in SYSTEMPATH/BaseModel.php on line 1242.
+ 1 SYSTEMPATH/BaseModel.php(1242): CodeIgniter\Database\Exceptions\DataException::forInvalidAllowedFields('App\\Models\\ComplianceRightHolderModel')
+ 2 SYSTEMPATH/BaseModel.php(757): CodeIgniter\BaseModel->doProtectFields([...])
+ 3 SYSTEMPATH/Model.php(729): CodeIgniter\BaseModel->insert([...], true)
+ 4 APPPATH/Controllers/Compliance/RightHolders.php(109): CodeIgniter\Model->insert(Object(App\Entities\ComplianceRightHolder))
+ 5 SYSTEMPATH/CodeIgniter.php(934): App\Controllers\Compliance\RightHolders->create()
+ 6 SYSTEMPATH/CodeIgniter.php(499): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Compliance\RightHolders))
+ 7 SYSTEMPATH/CodeIgniter.php(368): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH/index.php(67): CodeIgniter\CodeIgniter->run()
+INFO - 2023-03-31 16:43:06 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 16:43:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:43:08 --> DataTables Class Initialized
+INFO - 2023-03-31 16:43:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:43:08 --> DataTables Class Initialized
+INFO - 2023-03-31 16:43:29 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:43:29 --> DataTables Class Initialized
+INFO - 2023-03-31 16:43:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:43:39 --> DataTables Class Initialized
+INFO - 2023-03-31 16:44:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:45:00 --> DataTables Class Initialized
+CRITICAL - 2023-03-31 16:45:00 --> Undefined property: stdClass::$titular_dados
+in APPPATH/Controllers/Compliance/RightHolders.php on line 50.
+ 1 APPPATH/Controllers/Compliance/RightHolders.php(50): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined property: stdClass::$titular_dados', 'APPPATH/Controllers/Compliance/RightHolders.php', 50)
+ 2 SYSTEMPATH/CodeIgniter.php(934): App\Controllers\Compliance\RightHolders->listDescriptions()
+ 3 SYSTEMPATH/CodeIgniter.php(499): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Compliance\RightHolders))
+ 4 SYSTEMPATH/CodeIgniter.php(368): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH/index.php(67): CodeIgniter\CodeIgniter->run()
+INFO - 2023-03-31 16:45:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:45:32 --> DataTables Class Initialized
+INFO - 2023-03-31 16:45:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:45:36 --> DataTables Class Initialized
+INFO - 2023-03-31 16:46:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 16:46:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:46:21 --> DataTables Class Initialized
+INFO - 2023-03-31 16:46:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:46:22 --> DataTables Class Initialized
+INFO - 2023-03-31 16:48:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 16:48:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:48:36 --> DataTables Class Initialized
+INFO - 2023-03-31 16:48:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:48:37 --> DataTables Class Initialized
+INFO - 2023-03-31 16:48:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 16:48:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:48:47 --> DataTables Class Initialized
+INFO - 2023-03-31 16:48:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:48:48 --> DataTables Class Initialized
+INFO - 2023-03-31 16:52:40 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 16:52:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:52:41 --> DataTables Class Initialized
+INFO - 2023-03-31 16:52:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:52:42 --> DataTables Class Initialized
+INFO - 2023-03-31 16:52:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:52:45 --> DataTables Class Initialized
+INFO - 2023-03-31 16:52:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:52:45 --> DataTables Class Initialized
+INFO - 2023-03-31 16:53:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 16:53:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 16:53:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 16:53:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:53:59 --> DataTables Class Initialized
+INFO - 2023-03-31 16:53:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:53:59 --> DataTables Class Initialized
+INFO - 2023-03-31 16:54:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 16:55:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 16:55:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:55:33 --> DataTables Class Initialized
+INFO - 2023-03-31 16:55:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:55:33 --> DataTables Class Initialized
+INFO - 2023-03-31 16:55:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2023-03-31 16:55:36 --> mysqli_sql_exception: Unknown column 'nome' in 'field list' in /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:295
+Stack trace:
+#0 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(295): mysqli->query('SELECT `id`, `n...', 0)
+#1 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/Database/BaseConnection.php(691): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `id`, `n...')
+#2 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/Database/BaseConnection.php(605): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `id`, `n...')
+#3 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1602): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `n...', Array, false)
+#4 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/Model.php(199): CodeIgniter\Database\BaseBuilder->get()
+#5 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/BaseModel.php(557): CodeIgniter\Model->doFind(true, '1')
+#6 /Applications/MAMP/htdocs/lgpdcompliance.v4/app/Controllers/Compliance/RightHolders.php(99): CodeIgniter\BaseModel->find('1')
+#7 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/CodeIgniter.php(934): App\Controllers\Compliance\RightHolders->edit('1')
+#8 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/CodeIgniter.php(499): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Compliance\RightHolders))
+#9 /Applications/MAMP/htdocs/lgpdcompliance.v4/vendor/codeigniter4/framework/system/CodeIgniter.php(368): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /Applications/MAMP/htdocs/lgpdcompliance.v4/public/index.php(67): CodeIgniter\CodeIgniter->run()
+#11 {main}
+CRITICAL - 2023-03-31 16:55:36 --> Unknown column 'nome' in 'field list'
+in SYSTEMPATH/Database/BaseConnection.php on line 645.
+ 1 SYSTEMPATH/Database/BaseBuilder.php(1602): CodeIgniter\Database\BaseConnection->query('SELECT `id`, `nome`
+FROM `conformidade_direitos_titulares`
+WHERE `conformidade_direitos_titulares`.`id` = :conformidade_direitos_titulares.id:', [...], false)
+ 2 SYSTEMPATH/Model.php(199): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH/BaseModel.php(557): CodeIgniter\Model->doFind(true, '1')
+ 4 APPPATH/Controllers/Compliance/RightHolders.php(99): CodeIgniter\BaseModel->find('1')
+ 5 SYSTEMPATH/CodeIgniter.php(934): App\Controllers\Compliance\RightHolders->edit('1')
+ 6 SYSTEMPATH/CodeIgniter.php(499): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Compliance\RightHolders))
+ 7 SYSTEMPATH/CodeIgniter.php(368): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 FCPATH/index.php(67): CodeIgniter\CodeIgniter->run()
+INFO - 2023-03-31 16:56:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 16:56:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 16:56:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:56:12 --> DataTables Class Initialized
+INFO - 2023-03-31 16:56:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 16:56:13 --> DataTables Class Initialized
+INFO - 2023-03-31 17:17:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2023-03-31 17:17:19 --> Undefined variable $standards
+in APPPATH/Views/compliance/vulnerabilities.php on line 63.
+ 1 APPPATH/Views/compliance/vulnerabilities.php(63): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $standards', 'APPPATH/Views/compliance/vulnerabilities.php', 63)
+ 2 SYSTEMPATH/View/View.php(213): include('APPPATH/Views/compliance/vulnerabilities.php')
+ 3 SYSTEMPATH/View/View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH/Common.php(1177): CodeIgniter\View\View->render('compliance/vulnerabilities', [], true)
+ 5 APPPATH/Controllers/Compliance/Vulnerabilities.php(11): view('compliance/vulnerabilities')
+ 6 SYSTEMPATH/CodeIgniter.php(934): App\Controllers\Compliance\Vulnerabilities->index()
+ 7 SYSTEMPATH/CodeIgniter.php(499): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Compliance\Vulnerabilities))
+ 8 SYSTEMPATH/CodeIgniter.php(368): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH/index.php(67): CodeIgniter\CodeIgniter->run()
+INFO - 2023-03-31 17:17:41 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 17:17:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:17:42 --> DataTables Class Initialized
+INFO - 2023-03-31 17:17:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:17:42 --> DataTables Class Initialized
+INFO - 2023-03-31 17:20:21 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 17:20:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:20:23 --> DataTables Class Initialized
+INFO - 2023-03-31 17:20:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:20:23 --> DataTables Class Initialized
+INFO - 2023-03-31 17:20:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 17:20:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:20:50 --> DataTables Class Initialized
+INFO - 2023-03-31 17:20:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:20:50 --> DataTables Class Initialized
+INFO - 2023-03-31 17:21:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 17:21:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:21:13 --> DataTables Class Initialized
+INFO - 2023-03-31 17:21:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:21:13 --> DataTables Class Initialized
+INFO - 2023-03-31 17:21:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2023-03-31 17:21:53 --> Undefined variable $codes
+in APPPATH/Views/compliance/vulnerabilities.php on line 29.
+ 1 APPPATH/Views/compliance/vulnerabilities.php(29): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $codes', 'APPPATH/Views/compliance/vulnerabilities.php', 29)
+ 2 SYSTEMPATH/View/View.php(213): include('APPPATH/Views/compliance/vulnerabilities.php')
+ 3 SYSTEMPATH/View/View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH/Common.php(1177): CodeIgniter\View\View->render('compliance/vulnerabilities', [], true)
+ 5 APPPATH/Controllers/Compliance/Vulnerabilities.php(11): view('compliance/vulnerabilities')
+ 6 SYSTEMPATH/CodeIgniter.php(934): App\Controllers\Compliance\Vulnerabilities->index()
+ 7 SYSTEMPATH/CodeIgniter.php(499): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Compliance\Vulnerabilities))
+ 8 SYSTEMPATH/CodeIgniter.php(368): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 FCPATH/index.php(67): CodeIgniter\CodeIgniter->run()
+INFO - 2023-03-31 17:23:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 17:23:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:23:19 --> DataTables Class Initialized
+INFO - 2023-03-31 17:23:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:23:20 --> DataTables Class Initialized
+INFO - 2023-03-31 17:25:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 17:25:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:25:20 --> DataTables Class Initialized
+INFO - 2023-03-31 17:25:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:25:21 --> DataTables Class Initialized
+INFO - 2023-03-31 17:25:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 17:26:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:26:00 --> DataTables Class Initialized
+INFO - 2023-03-31 17:26:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:26:01 --> DataTables Class Initialized
+INFO - 2023-03-31 17:26:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 17:26:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:26:10 --> DataTables Class Initialized
+INFO - 2023-03-31 17:26:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:26:10 --> DataTables Class Initialized
+INFO - 2023-03-31 17:26:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 17:26:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:26:17 --> DataTables Class Initialized
+INFO - 2023-03-31 17:26:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:26:17 --> DataTables Class Initialized
+INFO - 2023-03-31 17:26:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 17:26:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:26:39 --> DataTables Class Initialized
+INFO - 2023-03-31 17:26:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:26:39 --> DataTables Class Initialized
+INFO - 2023-03-31 17:29:24 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 17:29:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:29:25 --> DataTables Class Initialized
+INFO - 2023-03-31 17:29:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 17:29:25 --> DataTables Class Initialized
+INFO - 2023-03-31 20:38:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 20:38:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 20:39:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 20:39:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 20:39:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 20:43:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+CRITICAL - 2023-03-31 20:43:14 --> Rota vulnerabilities.list_map não foi encontrada ao fazer o roteamento-reverso.
+in SYSTEMPATH/Helpers/url_helper.php on line 566.
+ 1 SYSTEMPATH/Helpers/url_helper.php(566): CodeIgniter\Router\Exceptions\RouterException::forInvalidRoute('vulnerabilities.list_map')
+ 2 APPPATH/Views/compliance/vulnerabilities.php(146): url_to('vulnerabilities.list_map')
+ 3 SYSTEMPATH/View/View.php(213): include('APPPATH/Views/compliance/vulnerabilities.php')
+ 4 SYSTEMPATH/View/View.php(216): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 5 SYSTEMPATH/Common.php(1177): CodeIgniter\View\View->render('compliance/vulnerabilities', [], true)
+ 6 APPPATH/Controllers/Compliance/Vulnerabilities.php(16): view('compliance/vulnerabilities', [...])
+ 7 SYSTEMPATH/CodeIgniter.php(934): App\Controllers\Compliance\Vulnerabilities->index()
+ 8 SYSTEMPATH/CodeIgniter.php(499): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Compliance\Vulnerabilities))
+ 9 SYSTEMPATH/CodeIgniter.php(368): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 FCPATH/index.php(67): CodeIgniter\CodeIgniter->run()
+INFO - 2023-03-31 20:44:10 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 20:44:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 20:59:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 20:59:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 20:59:31 --> DataTables Class Initialized
+INFO - 2023-03-31 21:02:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 21:02:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 21:02:53 --> DataTables Class Initialized
+INFO - 2023-03-31 21:21:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 21:21:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 21:21:26 --> DataTables Class Initialized
+INFO - 2023-03-31 21:22:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 21:22:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 21:22:04 --> DataTables Class Initialized
+INFO - 2023-03-31 21:22:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 21:22:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 21:22:46 --> DataTables Class Initialized
+INFO - 2023-03-31 21:24:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 21:24:01 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 21:24:01 --> DataTables Class Initialized
+INFO - 2023-03-31 21:25:17 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 21:25:18 --> DataTables Class Initialized
+INFO - 2023-03-31 21:27:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 21:27:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 21:27:15 --> DataTables Class Initialized
+INFO - 2023-03-31 21:28:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 21:28:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 21:28:36 --> DataTables Class Initialized
+INFO - 2023-03-31 21:29:25 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 21:29:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 21:29:26 --> DataTables Class Initialized
+INFO - 2023-03-31 21:29:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 21:29:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 21:29:50 --> DataTables Class Initialized
+INFO - 2023-03-31 21:29:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 21:29:56 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 21:29:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 21:29:57 --> DataTables Class Initialized
+INFO - 2023-03-31 21:30:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 21:30:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 21:30:10 --> DataTables Class Initialized
+INFO - 2023-03-31 21:30:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 21:30:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 21:30:22 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 21:30:23 --> DataTables Class Initialized
+INFO - 2023-03-31 21:31:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+INFO - 2023-03-31 21:31:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 21:31:49 --> DataTables Class Initialized
+INFO - 2023-03-31 21:31:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2023-03-31 21:31:53 --> DataTables Class Initialized
