@@ -1,0 +1,60 @@
+<?php
+
+namespace App\Models;
+
+use App\Entities\CommiteeSgsi;
+use CodeIgniter\Model;
+
+class CommiteeSgsiModel extends Model
+{
+    protected $DBGroup = 'default';
+    protected $table = 'comite_sgsi';
+    protected $primaryKey = 'id';
+    protected $useAutoIncrement = true;
+    protected $insertID = 0;
+    protected $returnType = CommiteeSgsi::class;
+    protected $useSoftDeletes = false;
+    protected $protectFields = true;
+    protected $allowedFields = [
+        'id',
+        'id_empresa',
+        'titulo',
+        'data_hora',
+        'classificacao',
+        'pauta',
+        'participantes',
+        'proximos_passos',
+    ];
+
+    // Dates
+    protected $useTimestamps = false;
+    protected $dateFormat = 'datetime';
+    protected $createdField = 'created_at';
+    protected $updatedField = 'updated_at';
+    protected $deletedField = 'deleted_at';
+
+    // Validation
+    protected $validationRules = [
+        'id_empresa' => 'required|max_length[11]',
+        'titulo' => 'required|max_length[255]',
+        'data_hora' => 'required|valid_date',
+        'classificacao' => 'max_length[255]',
+        'pauta' => 'max_length[65535]',
+        'participantes' => 'max_length[65535]',
+        'proximos_passos' => 'max_length[65535]',
+    ];
+    protected $validationMessages = [];
+    protected $skipValidation = false;
+    protected $cleanValidationRules = true;
+
+    // Callbacks
+    protected $allowCallbacks = true;
+    protected $beforeInsert = [];
+    protected $afterInsert = [];
+    protected $beforeUpdate = [];
+    protected $afterUpdate = [];
+    protected $beforeFind = [];
+    protected $afterFind = [];
+    protected $beforeDelete = [];
+    protected $afterDelete = [];
+}

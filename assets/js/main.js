@@ -57,6 +57,7 @@ import flatpickr from 'flatpickr';
 import {Portuguese} from 'flatpickr/dist/l10n/pt';
 
 flatpickr.localize(Portuguese);
+window.flatpickr = flatpickr;
 
 /** Import CkEditor 5 */
 import ClassicEditor from '@ckeditor/ckeditor5-build-classic';
