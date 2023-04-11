@@ -1,5 +1,7 @@
 <?php
 /**
+ * @var array $genders
+ * @var array $states
  * @var array $groups
  * @var array $units
  * @var array $departments
@@ -21,7 +23,12 @@
     </header>
     <div class="card-body">
         <h5 class="card-title text-center">Gerenciar usuários</h5>
-        <form id="users_search" class="row align-items-end g-3 mt-3 mb-4">
+        <div class="row-cols-auto mb-1" id="standard_add_button">
+            <button id="new_standard" class="btn btn-primary" onclick="addUser()"><i
+                    class="fa fa-plus"></i> Novo usuário
+            </button>
+        </div>
+        <form id="users_search" class="row align-items-end g-3 mt-2 mb-4">
             <div class="col">
                 <label for="group" class="form-label">Filtrar por grupo</label>
                 <?= form_dropdown('group', ['' => 'Todos'] + $groups, '', 'id="group" onchange="updateFilters(this)" class="form-select"'); ?>
@@ -64,14 +71,145 @@
 
 <?= $this->section('modal') ?>
 <div class="modal fade" id="modal_user" tabindex="-1">
-    <div class="modal-dialog modal-fullscreen">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header text-center">
                 <h4 class="modal-title w-100">Adicionar usuário</h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form action="#" id="form_process" class="row">
+                <form action="#" id="form_user" autocomplete="off">
+                    <fieldset>
+                        <legend>Dados pessoais</legend>
+                        <div class="row">
+                            <div class="col-12 col-md mb-3">
+                                <label for="user_name" class="form-label">Nome <i class="text-danger">*</i></label>
+                                <input name="nome" id="user_name" class="form-control">
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-12 col-md mb-3">
+                                <label for="user_last_name" class="form-label">Sobrenome <i
+                                        class="text-danger">*</i></label>
+                                <input name="sobrenome" id="user_last_name" class="form-control">
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-12 col-md mb-3">
+                                <label for="user_email" class="form-label">Email <i class="text-danger">*</i></label>
+                                <input name="email" id="user_email" class="form-control" type="email">
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-6 col-md-2 mb-3">
+                                <label for="user_birth_date" class="form-label">Data de nascimento</label>
+                                <input name="data_nascimento" id="user_birth_date"
+                                       class="form-control flatpickr text-center">
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-6 col-md-2 mb-3">
+                                <label for="user_gender" class="form-label">Sexo</label>
+                                <?= form_dropdown('sexo', $genders, '', 'id="user_gender" class="form-select"') ?>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-12 col-md mb-3">
+                                <label for="group_id" class="form-label">Grupo</label>
+                                <select id="group_id" name="id_grupo" class="form-select" onchange="editStructures()">
+                                    <option value="">selecione...</option>
+                                </select>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-12 col-md mb-3">
+                                <label for="unit_id" class="form-label">Unidade</label>
+                                <select id="unit_id" name="id_unidade" class="form-select" onchange="editStructures()">
+                                    <option value="">selecione...</option>
+                                </select>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 col-md mb-3">
+                                <label for="department_id" class="form-label">Departamento</label>
+                                <select id="department_id" name="id_departamento" class="form-select"
+                                        onchange="editStructures()">
+                                    <option value="">selecione...</option>
+                                </select>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-12 col-md mb-3">
+                                <label for="area_id" class="form-label">Áera <i class="text-danger">*</i></label>
+                                <select id="area_id" name="id_area" class="form-select" onchange="editStructures()">
+                                    <option value="">selecione...</option>
+                                </select>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-12 col-md mb-3">
+                                <label for="sector_id" class="form-label">Setor <i class="text-danger">*</i></label>
+                                <select id="sector_id" name="id_setor" class="form-select">
+                                    <option value="">selecione...</option>
+                                </select>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Localização</legend>
+                        <div class="row">
+                            <div class="col-12 col-md-2 mb-3">
+                                <label for="user_post_code" class="form-label">CEP</label>
+                                <input name="cep" id="user_post_code" class="form-control" onchange="getFullAddress()">
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-12 col-md mb-3">
+                                <label for="user_street_name" class="form-label">Logradouro</label>
+                                <input name="logradouro" id="user_street_name" class="form-control">
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-12 col-md-2 mb-3">
+                                <label for="user_street_number" class="form-label">Número</label>
+                                <input name="numero" id="user_street_number" class="form-control">
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-12 col-md-3 mb-3">
+                                <label for="user_complement" class="form-label">Complemento</label>
+                                <input name="complemento" id="user_complement" class="form-control">
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-auto mb-3">
+                                <label for="user_state" class="form-label">U. F.</label>
+                                <?= form_dropdown('estado', $states, '', 'id="user_state" class="form-select" onchange="getCities()"') ?>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-12 col-md mb-3">
+                                <label for="user_city" class="form-label">Cidade</label>
+                                <select name="cidade" id="user_city" class="form-select">
+                                    <option value="">selecione...</option>
+                                </select>
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-12 col-md mb-3">
+                                <label for="user_neighborhood" class="form-label">Bairro</label>
+                                <input name="bairro" id="user_neighborhood" class="form-control">
+                                <div class="invalid-feedback"></div>
+                            </div>
+                            <div class="col-12 col-md mb-3">
+                                <label for="user_phones" class="form-label">Telefones</label>
+                                <input name="telefones" id="user_phones" class="form-control tags"
+                                       data-role="tagsinput">
+                                <div class="invalid-feedback"></div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Dados cadastrais</legend>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Dados bancários</legend>
+                    </fieldset>
+
                     <div class="col-12 mb-3">
                         <label for="unit_id" class="form-label">Unidade <i class="text-danger">*</i></label>
                         <select id="unit_id" name="id_unidade" class="form-select" onchange="editStructures()">
@@ -120,6 +258,16 @@
 
 <?= $this->section('scripts') ?>
 <script>
+    const calendar = flatpickr('.flatpickr', {
+        dateFormat: 'Y-m-d',
+        altFormat: 'd/m/Y',
+        altInput: true,
+        static: true,
+    });
+    Inputmask('99999-999').mask(document.getElementById('user_post_code'));
+
+    const modalUser = new bootstrap.Modal(document.getElementById('modal_user'));
+
     let tableUsers = new DataTable('#table_users', {
         processing: true,
         serverSide: true,
@@ -166,6 +314,67 @@
             },
             complete: function () {
                 $('#clearFilter').prop('disabled', false);
+            }
+        });
+    }
+
+    function addUser() {
+        $('#form_user')[0].reset();
+        $('#form_user [name="id"]').val('');
+        $('#form_user').find('input, select, textarea').removeClass('is-invalid');
+        $('#form_user').find('div.invalid-feedback').html('');
+        $('.form-group').removeClass('has-error');
+        $('.help-block').empty();
+        modalUser.show();
+        $('#modal_user .modal-title').text('Adicionar novo usuário');
+        $('#modal_user .combo_nivel1').hide();
+    }
+
+    function getFullAddress() {
+        $.ajax({
+            url: '<?= url_to('users.full_address') ?>',
+            type: 'GET',
+            dataType: 'json',
+            data: {
+                post_code: $('#user_post_code').val()
+            },
+            beforeSend: function () {
+                $('#form_user .address').prop('disabled', true);
+            },
+            success: function (json) {
+                if (json.error === undefined) {
+                    $.each(json, function (key, value) {
+                        const elem = $('#form_user [name="' + key + '"]');
+                        if (key === 'cidade') {
+                            elem.html($(value).html());
+                        } else {
+                            elem.val(value);
+                        }
+                    });
+                }
+            },
+            complete: function () {
+                $('#form_user .address').prop('disabled', false);
+            }
+        });
+    }
+
+    function getCities() {
+        $.ajax({
+            url: '<?= url_to('users.cities') ?>',
+            type: 'GET',
+            dataType: 'json',
+            data: {
+                cod_uf: $('#user_state').val()
+            },
+            beforeSend: function () {
+                $('#user_city, #user_state').prop('disabled', true);
+            },
+            success: function (json) {
+                $('#user_city').html($(json.cities).html());
+            },
+            complete: function () {
+                $('#user_city, #user_state').prop('disabled', false);
             }
         });
     }

@@ -2,7 +2,9 @@
 
 namespace App\Controllers;
 
+use App\Entities\FederativeUnit;
 use App\Entities\User;
+use App\Enums\GenderEnum;
 use App\Enums\UserAccessLevelEnum;
 use App\Enums\UserStatusEnum;
 use App\Enums\UserBondTypeEnum;
@@ -13,8 +15,10 @@ use App\Models\CompanyDepartmentModel;
 use App\Models\CompanyGroupModel;
 use App\Models\CompanySectorModel;
 use App\Models\CompanyUnitModel;
+use App\Models\FederativeUnitModel;
 use App\Models\UserModel;
 use CodeIgniter\API\ResponseTrait;
+use CodeIgniter\HTTP\Exceptions\HTTPException;
 use CodeIgniter\HTTP\ResponseInterface;
 use ReflectionException;
 
@@ -29,7 +33,10 @@ class Users extends BaseController
             ->where('id_empresa', session('empresa'))
             ->orderBy('nome', 'asc')
             ->findAll();
+        $states = (new FederativeUnitModel)->orderBy('uf')->findAll();
         $data = [
+            'genders' => ['' => 'selecione...'] + GenderEnum::labels(),
+            'states' => ['' => '--'] + array_column($states, 'uf', 'cod_uf'),
             'groups' => array_column($groups, 'nome', 'id'),
             'units' => ['' => 'Todas'],
             'departments' => ['' => 'Todos'],
@@ -161,6 +168,43 @@ class Users extends BaseController
             'sectors' => ['' => 'selecione...'] + array_column($sectors, 'nome', 'id'),
         ];
         return view('user_edit', $data);
+    }
+
+
+    public function getFullAddress()
+    {
+        $postCode = $this->request->getGet('post_code');
+        $client = \Config\Services::curlrequest();
+        $response = $client->get("https://viacep.com.br/ws/$postCode/json/", ['http_errors' => false]);
+        $body = json_decode($response->getBody());
+        if ($response->getStatusCode() >= 400) {
+            return $this->response->setJSON(['error' => $response->getReasonPhrase()])
+                ->setStatusCode($response->getStatusCode());
+        } elseif (isset($body->erro)) {
+            return $this->response->setJSON($body);
+        }
+        $state = (new FederativeUnitModel)->where('uf', $body->uf)->first();
+        $cities = array_column($state->getCities(), 'municipio', 'cod_mun');
+        $data = [
+            'cep' => $body->cep,
+            'logradouro' => $body->logradouro,
+            'complemento' => $body->complemento,
+            'bairro' => $body->bairro,
+            'estado' => $state->cod_uf,
+            'numero' => $body->unidade ?? null,
+            'cidade' => form_dropdown('', ['' => 'selecione...'] + $cities, $body->ibge),
+        ];
+        return json_encode($data);
+    }
+
+    public function getCities()
+    {
+        $state = new FederativeUnit(['cod_uf' => $this->request->getGet('cod_uf')]);
+        $cities = array_column($state->getCities(), 'municipio', 'cod_mun');
+        $data = [
+            'cities' => form_dropdown('', ['' => 'selecione...'] + $cities, ''),
+        ];
+        return json_encode($data);
     }
 
     public function updateStructures(): bool|string

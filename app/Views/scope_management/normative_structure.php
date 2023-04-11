@@ -20,7 +20,7 @@
         <h5 class="card-title text-center">Estrutura Normativa</h5>
         <div class="row-cols-auto my-3" id="standard_add_button">
             <button id="new_standard" class="btn btn-primary" onclick="addStandard()"><i
-                    class="fa fa-plus"></i> Nova norma.
+                    class="fa fa-plus"></i> Nova norma
             </button>
         </div>
         <div class="row my-3" id="requirement_add_button">

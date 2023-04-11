@@ -34,6 +34,8 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
     $routes->group('usuarios', static function ($routes) {
         $routes->get('/', 'Users::index', ['as' => 'users']);
         $routes->get('novo', 'Users::new', ['as' => 'users.new']);
+        $routes->get('endereco-completo', 'Users::getFullAddress', ['as' => 'users.full_address']);
+        $routes->get('cidades', 'Users::getCities', ['as' => 'users.cities']);
         $routes->get('atualiza-estruturas', 'Users::updateStructures', ['as' => 'users.update_structures']);
         $routes->get('editar/(:num)', 'Users::edit/$1', ['as' => 'users.edit']);
         $routes->post('/', 'Users::create', ['as' => 'users.create']);
