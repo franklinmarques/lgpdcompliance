@@ -18,10 +18,9 @@ use App\Models\CompanyUnitModel;
 use App\Models\FederativeUnitModel;
 use App\Models\UserModel;
 use CodeIgniter\API\ResponseTrait;
-use CodeIgniter\HTTP\Exceptions\HTTPException;
 use CodeIgniter\HTTP\ResponseInterface;
+use Config\Services;
 use ReflectionException;
-
 
 class Users extends BaseController
 {
@@ -174,7 +173,7 @@ class Users extends BaseController
     public function getFullAddress()
     {
         $postCode = $this->request->getGet('post_code');
-        $client = \Config\Services::curlrequest();
+        $client = Services::curlrequest();
         $response = $client->get("https://viacep.com.br/ws/$postCode/json/", ['http_errors' => false]);
         $body = json_decode($response->getBody());
         if ($response->getStatusCode() >= 400) {
@@ -197,7 +196,7 @@ class Users extends BaseController
         return json_encode($data);
     }
 
-    public function getCities()
+    public function getCities(): false|string
     {
         $state = new FederativeUnit(['cod_uf' => $this->request->getGet('cod_uf')]);
         $cities = array_column($state->getCities(), 'municipio', 'cod_mun');
