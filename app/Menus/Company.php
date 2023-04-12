@@ -12,7 +12,7 @@ return [
         'children' => [
             [
                 'title' => 'Canais de Comunicação',
-                'url' => 'comite-de-compliance',
+                'url' => 'canais-de-comunicacao',
             ],
             [
                 'title' => 'Comitê de Compliance',
