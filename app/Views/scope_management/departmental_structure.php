@@ -92,8 +92,12 @@ use App\Cells\Modal as Buu;
                 <table id="table_department" class="table table-bordered table-sm mt-5 w-100">
                     <thead>
                     <tr class="mt-3">
-                        <th>Departamento</th>
-                        <th class="text-center">Ações</th>
+                        <th colspan="2" class="text-center">Departamento</th>
+                        <th rowspan="2" class="text-center">Ações</th>
+                    </tr>
+                    <tr class="mt-3">
+                        <th>Nome</th>
+                        <th>Responsável</th>
                     </tr>
                     </thead>
                 </table>
@@ -107,9 +111,15 @@ use App\Cells\Modal as Buu;
                 <table id="table_area" class="table table-bordered table-sm mt-5 w-100">
                     <thead>
                     <tr class="mt-3">
-                        <th>Departamento</th>
-                        <th>Área</th>
-                        <th class="text-center">Ações</th>
+                        <th colspan="2" class="text-center">Departamento</th>
+                        <th colspan="2" class="text-center">Área</th>
+                        <th rowspan="2" class="text-center">Ações</th>
+                    </tr>
+                    <tr class="mt-3">
+                        <th>Nome</th>
+                        <th>Responsável</th>
+                        <th>Nome</th>
+                        <th>Responsável</th>
                     </tr>
                     </thead>
                 </table>
@@ -123,10 +133,18 @@ use App\Cells\Modal as Buu;
                 <table id="table_sector" class="table table-bordered table-sm mt-5 w-100">
                     <thead>
                     <tr class="mt-3">
-                        <th>Departamento</th>
-                        <th>Área</th>
-                        <th>Setor</th>
-                        <th class="text-center">Ações</th>
+                        <th colspan="2" class="text-center">Departamento</th>
+                        <th colspan="2" class="text-center">Área</th>
+                        <th colspan="2" class="text-center">Setor</th>
+                        <th rowspan="2" class="text-center">Ações</th>
+                    </tr>
+                    <tr class="mt-3">
+                        <th>Nome</th>
+                        <th>Responsável</th>
+                        <th>Nome</th>
+                        <th>Responsável</th>
+                        <th>Nome</th>
+                        <th>Responsável</th>
                     </tr>
                     </thead>
                 </table>
@@ -263,8 +281,8 @@ use App\Cells\Modal as Buu;
         },
         columnDefs: [
             {
-                width: '100%',
-                targets: [0]
+                width: '50%',
+                targets: [0, 1]
             },
             {
                 className: 'text-nowrap',
@@ -299,8 +317,12 @@ use App\Cells\Modal as Buu;
         },
         columnDefs: [
             {
-                width: '50%',
+                width: '33%',
                 targets: [0, 1]
+            },
+            {
+                width: '34%',
+                targets: [2]
             },
             {
                 mRender: function (data) {

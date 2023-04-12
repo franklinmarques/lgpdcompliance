@@ -61,7 +61,7 @@ class DepartmentalStructure extends BaseController
 
         $qb = db_connect()
             ->table('empresa_grupos a')
-            ->select('c.nome, c.id')
+            ->select('c.nome, c.responsavel, c.id')
             ->join('empresa_unidades b', 'b.id_grupo = a.id', 'left')
             ->join('empresa_departamentos c', 'c.id_unidade = b.id', 'left')
             ->where('a.id_empresa', session('empresa'))
@@ -84,6 +84,7 @@ class DepartmentalStructure extends BaseController
         foreach ($output->data as $row) {
             $data[] = [
                 $row->nome,
+                $row->responsavel,
                 '<button class="btn btn-sm btn-primary" onclick="editDepartment(\'' . url_to('departmental_structure.edit_department', (int)$row->id) . '\')" title="Editar departamento"><i class="fa fa-pencil"></i></button>
                  <button class="btn btn-sm btn-danger" onclick="deleteDepartment(\'' . url_to('departmental_structure.delete_department', (int)$row->id) . '\',\'' . $row->nome . '\')" title="Excluir departamento"><i class="fa fa-trash"></i></button>
                  <button class="btn btn-sm btn-primary" onclick="addArea(\'' . $row->id . '\')" title="Nova área"><i class="fa fa-plus"></i> Área</button>
@@ -104,7 +105,8 @@ class DepartmentalStructure extends BaseController
 
         $qb = db_connect()
             ->table('empresa_grupos a')
-            ->select('c.nome AS nome_departamento, d.nome AS nome_area, d.id AS id_area')
+            ->select('c.nome AS nome_departamento, c.responsavel AS responsavel_departamento')
+            ->select('d.nome AS nome_area, c.responsavel AS responsavel_area, d.id AS id_area')
             ->join('empresa_unidades b', 'b.id_grupo = a.id', 'left')
             ->join('empresa_departamentos c', 'c.id_unidade = b.id', 'left')
             ->join('empresa_areas d', 'd.id_departamento = c.id', 'left')
@@ -140,7 +142,9 @@ class DepartmentalStructure extends BaseController
 
             $data[] = [
                 $row->nome_departamento,
+                $row->responsavel_departamento,
                 $row->nome_area,
+                $row->responsavel_area,
                 $btn,
             ];
         }
@@ -159,7 +163,9 @@ class DepartmentalStructure extends BaseController
 
         $qb = db_connect()
             ->table('empresa_grupos a')
-            ->select('c.nome AS nome_departamento, d.nome AS nome_area, e.nome AS nome_setor, e.id AS id_setor')
+            ->select('c.nome AS nome_departamento, c.responsavel AS responsavel_departamento')
+            ->select('d.nome AS nome_area, d.responsavel AS responsavel_area')
+            ->select('e.nome AS nome_setor, e.responsavel AS responsavel_setor, e.id AS id_setor')
             ->join('empresa_unidades b', 'b.id_grupo = a.id', 'left')
             ->join('empresa_departamentos c', 'c.id_unidade = b.id', 'left')
             ->join('empresa_areas d', 'd.id_departamento = c.id', 'left')
@@ -195,8 +201,11 @@ class DepartmentalStructure extends BaseController
 
             $data[] = [
                 $row->nome_departamento,
+                $row->responsavel_departamento,
                 $row->nome_area,
+                $row->responsavel_area,
                 $row->nome_setor,
+                $row->responsavel_setor,
                 $btn,
             ];
         }
