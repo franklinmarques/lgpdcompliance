@@ -4,6 +4,8 @@ namespace App\Enums;
 
 enum UserPersonKindEnum: string
 {
+    use EnumLabelsTrait;
+
     case PESSOA_FISICA = 'F';
     case PESSOA_JURIDICA = 'J';
 

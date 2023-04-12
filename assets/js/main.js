@@ -79,7 +79,7 @@ bootbox.setDefaults({
 import Inputmask from "inputmask/lib/inputmask";
 
 Inputmask.extendDefaults({
-    'placeholder': ''
+    jitMasking: true
 });
 
 /** Include Tagify */

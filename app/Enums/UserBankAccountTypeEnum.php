@@ -4,6 +4,8 @@ namespace App\Enums;
 
 enum UserBankAccountTypeEnum: string
 {
+    use EnumLabelsTrait;
+
     case CONTA_CORRENTE = 'C';
     case CONTA_POUPANCA = 'P';
 
