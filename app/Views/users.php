@@ -100,12 +100,12 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-6 col-md-2 mb-3">
+                            <!--<div class="col-6 col-md-2 mb-3">
                                 <label for="user_birth_date" class="form-label">Data de nascimento</label>
                                 <input name="data_nascimento" id="user_birth_date"
                                        class="form-control flatpickr text-center">
                                 <div class="invalid-feedback"></div>
-                            </div>
+                            </div>-->
                             <div class="col-6 col-md-2 mb-3">
                                 <label for="user_gender" class="form-label">Sexo</label>
                                 <?= form_dropdown('sexo', $genders, '', 'id="user_gender" class="form-select"') ?>
@@ -151,7 +151,7 @@
                             </div>
                         </div>
                     </fieldset>
-                    <fieldset>
+                    <!--<fieldset>
                         <legend>Localização</legend>
                         <div class="row">
                             <div class="col-12 col-md-2 mb-3">
@@ -178,7 +178,7 @@
                         <div class="row">
                             <div class="col-auto mb-3">
                                 <label for="user_state" class="form-label">U. F.</label>
-                                <?= form_dropdown('estado', $states, '', 'id="user_state" class="form-select" onchange="getCities()"') ?>
+                                <?php /*= form_dropdown('estado', $states, '', 'id="user_state" class="form-select" onchange="getCities()"') */?>
                                 <div class="invalid-feedback"></div>
                             </div>
                             <div class="col-12 col-md mb-3">
@@ -200,7 +200,7 @@
                                 <div class="invalid-feedback"></div>
                             </div>
                         </div>
-                    </fieldset>
+                    </fieldset>-->
 
                     <fieldset>
                         <legend>Dados cadastrais</legend>
@@ -258,14 +258,14 @@
 
 <?= $this->section('scripts') ?>
 <script>
-    const calendar = flatpickr('.flatpickr', {
+    /*const calendar = flatpickr('.flatpickr', {
         dateFormat: 'Y-m-d',
         altFormat: 'd/m/Y',
         altInput: true,
         static: true,
-    });
-    Inputmask('99999-999').mask(document.getElementById('user_post_code'));
-    const tagify = new Tagify(document.getElementById('user_phones'));
+    });*/
+    // Inputmask('99999-999').mask(document.getElementById('user_post_code'));
+    // const tagify = new Tagify(document.getElementById('user_phones'));
 
     const modalUser = new bootstrap.Modal(document.getElementById('modal_user'));
 
