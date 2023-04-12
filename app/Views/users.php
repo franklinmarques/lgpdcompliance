@@ -265,6 +265,7 @@
         static: true,
     });
     Inputmask('99999-999').mask(document.getElementById('user_post_code'));
+    const tagify = new Tagify(document.getElementById('user_phones'));
 
     const modalUser = new bootstrap.Modal(document.getElementById('modal_user'));
 
@@ -331,15 +332,19 @@
     }
 
     function getFullAddress() {
+        const postCode = $('#user_post_code').val().replace(/[^0-9]/gi, '');
+        if (postCode.length < 8) {
+            return;
+        }
         $.ajax({
             url: '<?= url_to('users.full_address') ?>',
             type: 'GET',
             dataType: 'json',
             data: {
-                post_code: $('#user_post_code').val()
+                post_code: postCode
             },
             beforeSend: function () {
-                $('#form_user .address').prop('disabled', true);
+                $('#user_post_code, #user_street_name, #user_complement, #user_neighborhood, #user_city, #user_state').prop('disabled', true);
             },
             success: function (json) {
                 if (json.error === undefined) {
@@ -354,7 +359,7 @@
                 }
             },
             complete: function () {
-                $('#form_user .address').prop('disabled', false);
+                $('#user_post_code, #user_street_name, #user_complement, #user_neighborhood, #user_city, #user_state').prop('disabled', false);
             }
         });
     }

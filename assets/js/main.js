@@ -75,11 +75,17 @@ bootbox.setDefaults({
     locale: 'pt-BR',
 });
 
+/** Include Inputmask */
 import Inputmask from "inputmask/lib/inputmask";
 
 Inputmask.extendDefaults({
     'placeholder': ''
 });
+
+/** Include Tagify */
+import Tagify from '@yaireo/tagify'
+
+window.Tagify = Tagify;
 
 /** Include all script plugins */
 import 'jquery-form/dist/jquery.form.min'

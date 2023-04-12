@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <title>Tools for LGPD Compliance</title>
@@ -24,6 +24,13 @@
     <?= $this->include('layout/modal_login') ?>
     <?= $this->renderSection('modal') ?>
 </section>
+<div id="backdrop">
+    <div class="text-center loading">
+        <div class="spinner-border" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+</div>
 <script src="<?= base_url('main.js') ?>"></script>
 <?= $this->renderSection('scripts') ?>
 </body>
