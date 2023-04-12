@@ -7,16 +7,46 @@ return [
         'url' => '/',
     ],
     [
-        'title' => 'Comitês de Gestão',
+        'title' => 'Estrutura de Gestão',
         'icon' => 'users',
         'children' => [
             [
-                'title' => 'Comitê de Compliance',
+                'title' => 'Canais de Comunicação',
                 'url' => 'comite-de-compliance',
             ],
             [
+                'title' => 'Comitê de Compliance',
+                'children' => [
+                    [
+                        'title' => 'Missão',
+                        'url' => 'comite-de-compliance/missao',
+                    ],
+                    [
+                        'title' => 'Estrutura',
+                        'url' => 'comite-de-compliance/estrutura',
+                    ],
+                    [
+                        'title' => 'Reuniões',
+                        'url' => 'comite-de-compliance',
+                    ],
+                ],
+            ],
+            [
                 'title' => 'Comitê de SGSI',
-                'url' => 'comite-de-sgsi',
+                'children' => [
+                    [
+                        'title' => 'Missão',
+                        'url' => 'comite-de-sgsi/missao',
+                    ],
+                    [
+                        'title' => 'Estrutura',
+                        'url' => 'comite-de-sgsi/estrutura',
+                    ],
+                    [
+                        'title' => 'Reuniões',
+                        'url' => 'comite-de-sgsi',
+                    ],
+                ],
             ],
         ],
     ],
