@@ -59,7 +59,7 @@ class BusinessGroup extends BaseController
 
         $qb = db_connect()
             ->table('empresa_grupos a')
-            ->select('a.nome AS nome_grupo, b.nome AS nome_unidade, b.id AS id_unidade')
+            ->select('a.nome AS nome_grupo, b.nome AS nome_unidade, b.responsavel, b.id AS id_unidade')
             ->join('empresa_unidades b', 'b.id_grupo = a.id')
             ->where('a.id_empresa', session('empresa'));
         if ($idGroup) {
@@ -83,6 +83,7 @@ class BusinessGroup extends BaseController
             $data[] = [
                 $row->nome_grupo,
                 $row->nome_unidade,
+                $row->responsavel,
                 $btn,
             ];
         }

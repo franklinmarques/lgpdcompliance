@@ -65,6 +65,7 @@
                     <tr class="mt-3">
                         <th>Grupo</th>
                         <th>Unidade</th>
+                        <th>Responsável</th>
                         <th class="text-center">Ações</th>
                     </tr>
                     </thead>
@@ -119,6 +120,11 @@
                     <div class="col-12 mb-3">
                         <label for="unit_name" class="form-label">Nome da unidade</label>
                         <input type="text" class="form-control" name="nome" id="unit_name">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 mb-3">
+                        <label for="unit_responsible" class="form-label">Responsável</label>
+                        <input type="text" class="form-control" name="responsavel" id="unit_responsible">
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>
@@ -187,8 +193,12 @@
         },
         columnDefs: [
             {
-                width: '50%',
+                width: '33%',
                 targets: [0, 1]
+            },
+            {
+                width: '34%',
+                targets: [2]
             },
             {
                 mRender: function (data) {

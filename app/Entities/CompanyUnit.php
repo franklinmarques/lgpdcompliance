@@ -9,6 +9,7 @@ use CodeIgniter\Entity\Entity;
  * @property int $id
  * @property int $id_grupo
  * @property string $nome
+ * @property string|null $responsavel
  */
 class CompanyUnit extends Entity
 {
@@ -18,6 +19,7 @@ class CompanyUnit extends Entity
         'id' => 'int',
         'id_grupo' => 'int',
         'nome' => 'string',
+        'responsavel' => '?string',
     ];
 
     public function getGroup(): object|array|null
