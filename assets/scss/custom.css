@@ -180,8 +180,8 @@ ul.sidebar-menu li ul.sub li a:hover {
 
 ul.sidebar-menu li ul.sub li a {
     font-size: 12px;
-    padding-top: 5px;
-    padding-bottom: 5px;
+    padding-top: 4px;
+    padding-bottom: 4px;
     -webkit-transition: all 0.3s ease;
     -moz-transition: all 0.3s ease;
     -o-transition: all 0.3s ease;

@@ -20,6 +20,7 @@ class CompanySector extends Entity
         'id_area' => 'int',
         'nome' => 'string',
         'cnpj' => '?string',
+        'responsavel' => '?string',
     ];
 
     public function getArea(): object|array|null

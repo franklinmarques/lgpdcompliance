@@ -152,6 +152,11 @@ use App\Cells\Modal as Buu;
                         <input type="text" class="form-control" name="nome" id="department_name">
                         <div class="invalid-feedback"></div>
                     </div>
+                    <div class="col-12 mb-3">
+                        <label for="department_responsible" class="form-label">Responsável</label>
+                        <input type="text" class="form-control" name="responsavel" id="department_responsible">
+                        <div class="invalid-feedback"></div>
+                    </div>
                 </form>
             </div>
             <div class="modal-footer">
@@ -178,6 +183,11 @@ use App\Cells\Modal as Buu;
                         <input type="text" class="form-control" name="nome" id="area_name">
                         <div class="invalid-feedback"></div>
                     </div>
+                    <div class="col-12 mb-3">
+                        <label for="area_responsible" class="form-label">Responsável</label>
+                        <input type="text" class="form-control" name="responsavel" id="area_responsible">
+                        <div class="invalid-feedback"></div>
+                    </div>
                 </form>
             </div>
             <div class="modal-footer">
@@ -201,6 +211,11 @@ use App\Cells\Modal as Buu;
                     <div class="col-12 mb-3">
                         <label for="sector_name" class="form-label">Nome do setor</label>
                         <input type="text" class="form-control" name="nome" id="sector_name">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 mb-3">
+                        <label for="sector_responsible" class="form-label">Responsável</label>
+                        <input type="text" class="form-control" name="responsavel" id="sector_responsible">
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>

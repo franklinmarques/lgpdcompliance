@@ -9,6 +9,7 @@ use CodeIgniter\Entity\Entity;
  * @property int $id
  * @property int $id_unidade
  * @property string $nome
+ * @property string|null $responsavel
  */
 class CompanyDepartment extends Entity
 {
@@ -18,6 +19,7 @@ class CompanyDepartment extends Entity
         'id' => 'int',
         'id_unidade' => 'int',
         'nome' => 'string',
+        'responsavel' => '?string',
     ];
 
     public function getUnit(): object|array|null

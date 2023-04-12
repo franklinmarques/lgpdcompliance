@@ -16,7 +16,7 @@ class CompanyDepartmentModel extends Model
     protected $useSoftDeletes = false;
     protected $protectFields = true;
     protected $allowedFields = [
-        'id', 'id_unidade', 'nome'
+        'id', 'id_unidade', 'nome', 'responsavel'
     ];
 
     // Dates
@@ -30,6 +30,7 @@ class CompanyDepartmentModel extends Model
     protected $validationRules = [
         'id_unidade' => 'required|max_length[11]',
         'nome' => 'required|max_length[255]',
+        'responsavel' => 'max_length[255]',
     ];
     protected $validationMessages = [];
     protected $skipValidation = false;
