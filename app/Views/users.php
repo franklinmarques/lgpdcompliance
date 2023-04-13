@@ -89,12 +89,12 @@
                     <fieldset>
                         <legend>Dados pessoais</legend>
                         <div class="row">
-                            <div class="col-12 col-md mb-3">
+                            <div class="col-12 col-md-4 mb-3">
                                 <label for="user_name" class="form-label">Nome <i class="text-danger">*</i></label>
                                 <input id="user_name" name="nome" class="form-control">
                                 <div class="invalid-feedback"></div>
                             </div>
-                            <div class="col-12 col-md mb-3">
+                            <!--<div class="col-12 col-md mb-3">
                                 <label for="user_mother_name" class="form-label">Nome da mãe</label>
                                 <input id="user_mother_name" name="nome_mae" class="form-control">
                                 <div class="invalid-feedback"></div>
@@ -120,20 +120,20 @@
                                 <label for="user_pis" class="form-label">PIS</label>
                                 <input id="user_pis" name="pis" class="form-control">
                                 <div class="invalid-feedback"></div>
-                            </div>
-                            <div class="col-12 col-md mb-3">
+                            </div>-->
+                            <div class="col-12 col-md-3 mb-3">
                                 <label for="user_cnpj" class="form-label">CNPJ</label>
                                 <input id="user_cnpj" name="cnpj" class="form-control">
                                 <div class="invalid-feedback"></div>
                             </div>
-                        </div>
+                        <!--</div>
                         <div class="row">
                             <div class="col-6 col-md-2 mb-3">
                                 <label for="user_birth_date" class="form-label">Data de nascimento</label>
                                 <input name="data_nascimento" id="user_birth_date"
                                        class="form-control flatpickr text-center">
                                 <div class="invalid-feedback"></div>
-                            </div>
+                            </div>-->
                             <div class="col-6 col-md-auto mb-3">
                                 <label for="user_gender" class="form-label">Sexo</label>
                                 <?= form_dropdown('sexo', $genders, '', 'id="user_gender" class="form-select"') ?>
@@ -231,7 +231,7 @@
                     <fieldset>
                         <legend>Localização</legend>
                         <div class="row">
-                            <div class="col-12 col-md-2 mb-3">
+                            <!--<div class="col-12 col-md-2 mb-3">
                                 <label for="user_post_code" class="form-label">CEP</label>
                                 <input name="cep" id="user_post_code" class="form-control" onchange="getFullAddress()">
                                 <div class="invalid-feedback"></div>
@@ -255,7 +255,7 @@
                         <div class="row">
                             <div class="col-auto mb-3">
                                 <label for="user_state_id" class="form-label">U. F.</label>
-                                <?= form_dropdown('id_estado', $states, '', 'id="user_state_id" class="form-select" onchange="getCities()"') ?>
+                                <?php /*= form_dropdown('id_estado', $states, '', 'id="user_state_id" class="form-select" onchange="getCities()"') */?>
                                 <div class="invalid-feedback"></div>
                             </div>
                             <div class="col-12 col-md mb-3">
@@ -269,8 +269,8 @@
                                 <label for="user_neighborhood" class="form-label">Bairro</label>
                                 <input name="bairro" id="user_neighborhood" class="form-control">
                                 <div class="invalid-feedback"></div>
-                            </div>
-                            <div class="col-12 col-md mb-3">
+                            </div>-->
+                            <div class="col-12 col-md-5 mb-3">
                                 <label for="user_phones" class="form-label">Telefones</label>
                                 <input name="telefones" id="user_phones" class="form-control tags"
                                        data-role="tagsinput">
@@ -282,7 +282,7 @@
                     <fieldset>
                         <legend>Dados cadastrais</legend>
                         <div class="row">
-                            <div class="col-12 col-md-4 mb-3">
+                            <div class="col-12 col-md-2 mb-3">
                                 <label for="user_enrollment" class="form-label">Matrícula</label>
                                 <input name="matricula" id="user_enrollment" class="form-control">
                                 <div class="invalid-feedback"></div>
@@ -302,23 +302,23 @@
                                 <?= form_dropdown('tipo_vinculo', $bondTypes, '', 'id="user_bond_type" class="form-select"') ?>
                                 <div class="invalid-feedback"></div>
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-12 col-md mb-3">
+                        <!--</div>
+                        <div class="row">-->
+                            <!--<div class="col-12 col-md mb-3">
                                 <label for="user_contract" class="form-label">Contrato</label>
-                                <?= form_dropdown('contrato', $contracts, '', 'id="user_contract" class="form-select"') ?>
+                                <?php /*= form_dropdown('contrato', $contracts, '', 'id="user_contract" class="form-select"') */?>
                                 <div class="invalid-feedback"></div>
-                            </div>
-                            <div class="col-12 col-md mb-3">
+                            </div>-->
+                            <div class="col-12 col-md-2 mb-3">
                                 <label for="user_cost_center" class="form-label">Centro de custo</label>
                                 <?= form_dropdown('centro_custo', $costCenters, '', 'id="user_cost_center" class="form-select"') ?>
                                 <div class="invalid-feedback"></div>
                             </div>
-                            <div class="col-12 col-md-4 mb-3">
+                            <!--<div class="col-12 col-md-4 mb-3">
                                 <label for="user_legal_entity_code" class="form-label">Código PJ</label>
                                 <input id="user_legal_entity_code" name="codigo_pj" class="form-control">
                                 <div class="invalid-feedback"></div>
-                            </div>
+                            </div>-->
                         </div>
                         <div class="row">
                             <div class="col-12 col-md mb-3">
@@ -371,14 +371,14 @@
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-12 col-md mb-3">
+                            <div class="col-12 col-md-4 mb-3">
                                 <label for="user_function_id" class="form-label">Função</label>
                                 <select id="user_function_id" name="id_funcao" class="form-select">
                                     <option value="">selecione...</option>
                                 </select>
                                 <div class="invalid-feedback"></div>
                             </div>
-                            <div class="col-12 col-md mb-3">
+                            <!--<div class="col-12 col-md mb-3">
                                 <label for="user_municipality_of_work" class="form-label">Município de trabalho</label>
                                 <input name="municipio" id="user_municipality_of_work" class="form-control">
                                 <div class="invalid-feedback"></div>
@@ -428,8 +428,8 @@
                                            aria-describedby="user_transport_voucher_value_addon">
                                 </div>
                                 <div class="invalid-feedback"></div>
-                            </div>
-                            <div class="col-12 col-md mb-3">
+                            </div>-->
+                            <div class="col-12 col-md-6 mb-3">
                                 <label for="user_general_remarks_history" class="form-label">Observações gerais
                                     (histórico)</label>
                                 <textarea id="user_general_remarks_history" name="observacoes_historico"
@@ -439,7 +439,7 @@
                         </div>
                     </fieldset>
                     <hr>
-                    <fieldset>
+                    <!--<fieldset>
                         <legend>Dados bancários</legend>
                         <div class="row">
                             <div class="col-12 col-md-4 mb-3">
@@ -459,7 +459,7 @@
                             </div>
                             <div class="col-12 col-md-auto mb-3">
                                 <label for="user_bank_account_type" class="form-label">Tipo de conta</label>
-                                <?= form_dropdown('tipo_conta_bancaria', $bankAccountTypes, '', 'id="user_bank_account_type" class="form-select"') ?>
+                                <?php /*= form_dropdown('tipo_conta_bancaria', $bankAccountTypes, '', 'id="user_bank_account_type" class="form-select"') */?>
                                 <div class="invalid-feedback"></div>
                             </div>
                         </div>
@@ -473,11 +473,11 @@
                             <div class="col-12 col-md-auto mb-3">
                                 <label for="user_bank_account_phisical_person" class="form-label">Pessoa da
                                     conta</label>
-                                <?= form_dropdown('pessoa_conta_bancaria', $bankAccountPersons, '', 'id="user_bank_account_phisical_person" class="form-select"') ?>
+                                <?php /*= form_dropdown('pessoa_conta_bancaria', $bankAccountPersons, '', 'id="user_bank_account_phisical_person" class="form-select"') */?>
                                 <div class="invalid-feedback"></div>
                             </div>
                         </div>
-                    </fieldset>
+                    </fieldset>-->
                 </form>
             </div>
             <div class="modal-footer">
@@ -501,16 +501,16 @@
         altInput: true,
         static: true,
     });
-    Inputmask('999.999.999-99').mask(document.getElementById('user_cpf'));
-    Inputmask('99.999.999-9').mask(document.getElementById('user_rg'));
-    Inputmask('999.99999.99-9').mask(document.getElementById('user_pis'));
+    // Inputmask('999.999.999-99').mask(document.getElementById('user_cpf'));
+    // Inputmask('99.999.999-9').mask(document.getElementById('user_rg'));
+    // Inputmask('999.99999.99-9').mask(document.getElementById('user_pis'));
     Inputmask('99.999.999.9999-99').mask(document.getElementById('user_cnpj'));
-    Inputmask('99999-999').mask(document.getElementById('user_post_code'));
-    Inputmask({
+    // Inputmask('99999-999').mask(document.getElementById('user_post_code'));
+    /*Inputmask({
         mask: '999.999.999,99',
         numericInput: true,
         rightAlign: true,
-    }).mask(document.getElementById('user_transport_voucher_value'));
+    }).mask(document.getElementById('user_transport_voucher_value'));*/
 
     const tagify = new Tagify(document.getElementById('user_phones'));
 
