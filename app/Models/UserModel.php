@@ -112,6 +112,10 @@ class UserModel extends AuthModel implements AuthModelInterface
         'senha' => 'max_length[255]',
         'pagina_inicial' => 'max_length[255]',
         'observacoes' => 'max_length[65535]',
+        'cpf' => 'valid_cpf',
+        'rg' => 'valid_rg',
+        'pis' => 'valid_pis',
+        'cnpj' => 'valid_cnpj',
     ];
 
     public function getByCredentials(?string $email = null, ?string $password = null): object|array|null

@@ -267,4 +267,34 @@ class User extends Entity implements AuthEntityInterface
         }
         return $this;
     }
+
+    public function setCpf(?string $value): static
+    {
+        $this->attributes['cpf'] = preg_replace('/[^0-9]/', '', $value);
+        return $this;
+    }
+
+    public function setCnpj(?string $value): static
+    {
+        $this->attributes['cnpj'] = preg_replace('/[^0-9]/', '', $value);
+        return $this;
+    }
+
+    public function setPis(?string $value): static
+    {
+        $this->attributes['pis'] = preg_replace('/[^0-9]/', '', $value);
+        return $this;
+    }
+
+    public function setRg(?string $value): static
+    {
+        $this->attributes['rg'] = preg_replace('/[^0-9]/', '', $value);
+        return $this;
+    }
+
+    public function setCep(?string $value): static
+    {
+        $this->attributes['cep'] = preg_replace('/[^0-9]/', '', $value);
+        return $this;
+    }
 }
