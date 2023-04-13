@@ -5,6 +5,8 @@
  */
 
 use App\Controllers\ManagementCommittees\ComplianceCommittees;
+use App\Controllers\ManagementCommittees\MembersCompliance;
+use App\Controllers\ManagementCommittees\MembersSgsi;
 use App\Controllers\ManagementCommittees\SgsiCommittees;
 use CodeIgniter\Router\RouteCollection;
 
@@ -39,6 +41,26 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
         $routes->put('pauta/(:num)', [SgsiCommittees::class, 'saveSchedule'], ['as' => 'sgsi_committees.save_schedule']);
         $routes->delete('reuniao/(:num)', [SgsiCommittees::class, 'deleteMeeting'], ['as' => 'sgsi_committees.delete_meeting']);
         $routes->delete('pauta/(:num)', [SgsiCommittees::class, 'deleteSchedule'], ['as' => 'sgsi_committees.delete_schedule']);
+    });
+
+    $routes->group('comite-de-compliance/estrutura', static function ($routes) {
+        $routes->get('/', [MembersCompliance::class, 'index'], ['as' => 'compliance_committees_members']);
+        $routes->post('listar', [MembersCompliance::class, 'list'], ['as' => 'compliance_committees_members.list']);
+        $routes->get('(:num)', [MembersCompliance::class, 'edit'], ['as' => 'compliance_committees_members.edit']);
+        $routes->get('usuario', [MembersCompliance::class, 'getUser'], ['as' => 'compliance_committees_members.get_user']);
+        $routes->post('/', [MembersCompliance::class, 'create'], ['as' => 'compliance_committees_members.create']);
+        $routes->put('(:num)', [MembersCompliance::class, 'update'], ['as' => 'compliance_committees_members.update']);
+        $routes->delete('(:num)', [MembersCompliance::class, 'delete'], ['as' => 'compliance_committees_members.delete']);
+    });
+
+    $routes->group('comite-de-sgsi/estrutura', static function ($routes) {
+        $routes->get('/', [MembersSgsi::class, 'index'], ['as' => 'sgsi_committees_members']);
+        $routes->post('listar', [MembersSgsi::class, 'list'], ['as' => 'sgsi_committees_members.list']);
+        $routes->get('(:num)', [MembersSgsi::class, 'edit'], ['as' => 'sgsi_committees_members.edit']);
+        $routes->get('usuario', [MembersSgsi::class, 'getUser'], ['as' => 'sgsi_committees_members.get_user']);
+        $routes->post('/', [MembersSgsi::class, 'create'], ['as' => 'sgsi_committees_members.create']);
+        $routes->put('(:num)', [MembersSgsi::class, 'update'], ['as' => 'sgsi_committees_members.update']);
+        $routes->delete('(:num)', [MembersSgsi::class, 'delete'], ['as' => 'sgsi_committees_members.delete']);
     });
 
 });
