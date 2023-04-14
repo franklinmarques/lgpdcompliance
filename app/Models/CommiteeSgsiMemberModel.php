@@ -22,6 +22,7 @@ class CommiteeSgsiMemberModel extends Model
         'id_departamento',
         'id_area',
         'id_setor',
+        'funcao',
         'data_adesao',
         'data_desligamento',
     ];
@@ -41,6 +42,7 @@ class CommiteeSgsiMemberModel extends Model
 //        'id_departamento' => 'is_natural_no_zero|max_length[11]',
 //        'id_area' => 'is_natural_no_zero|max_length[11]',
 //        'id_setor' => 'is_natural_no_zero|max_length[11]',
+//        'funcao' => 'is_natural_no_zero|max_length[11]',
 //        'data_adesao' => 'valid_date',
 //        'data_desligamento' => 'valid_date|younger_than_equal_to[data_acesso]',
     ];

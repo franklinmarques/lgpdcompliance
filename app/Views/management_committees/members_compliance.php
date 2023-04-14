@@ -2,6 +2,7 @@
 /**
  * @var array $groups
  * @var array $users
+ * @var array $functions
  */
 ?>
 
@@ -96,6 +97,11 @@
                     <div class="col-12 col-md-6 mb-3">
                         <label for="user_id" class="form-label">Colaborador</label>
                         <?= form_dropdown('id_usuario', $users, '', 'id="user_id" class="form-select"') ?>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 col-md-auto mb-3">
+                        <label for="function" class="form-label">Função</label>
+                        <?= form_dropdown('funcao', $functions, '', 'id="function" class="form-select"') ?>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-auto mb-3">
@@ -201,7 +207,10 @@
                 memberId = json.id;
                 $.each(json, function (key, value) {
                     if (value !== null && typeof value === 'object') {
-                        // calendars.setDate(new Date(value.date));
+                        const calendar = calendars.find((e) => e.input.name === key);
+                        if (calendar !== undefined) {
+                            calendar.setDate(value.date);
+                        }
                     } else {
                         $('#form_member [name="' + key + '"]').val(value);
                     }

@@ -12,6 +12,7 @@ use CodeIgniter\I18n\Time;
  * @property int|null $id_departamento
  * @property int|null $id_area
  * @property int|null $id_setor
+ * @property int|null $funcao
  * @property Time|null $data_adesao
  * @property Time|null $data_desligamento
  */
@@ -27,6 +28,7 @@ class CommiteeSgsiMember extends AbstractEntity
         'id_departamento' => '?int',
         'id_area' => '?int',
         'id_setor' => '?int',
+        'funcao' => '?int',
         'data_adesao' => '?datetime',
         'data_desligamento' => '?datetime',
     ];

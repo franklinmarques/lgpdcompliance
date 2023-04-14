@@ -4,6 +4,7 @@ namespace App\Controllers\ManagementCommittees;
 
 use App\Controllers\BaseController;
 use App\Entities\CommiteeSgsiMember;
+use App\Enums\CommiteeMemberFunctionEnum;
 use App\Libraries\DataTables;
 use App\Models\CommiteeSgsiMemberModel;
 use App\Models\CompanyAreaModel;
@@ -30,6 +31,7 @@ class MembersSgsi extends BaseController
         $data = [
             'groups' => ['' => 'selecione...'] + array_column($groups, 'nome', 'id'),
             'users' => ['' => 'selecione...'] + array_column($users, 'nome', 'id'),
+            'functions' => ['' => 'selecione...'] + CommiteeMemberFunctionEnum::labels(),
         ];
         return view('management_committees/members_sgsi', $data);
     }
