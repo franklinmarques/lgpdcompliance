@@ -70,6 +70,10 @@ return [
                 'title' => 'Estrututa Normativa',
                 'url' => 'estrutura-normativa',
             ],
+            [
+                'title' => 'Matriz de Responsabilidades',
+                'url' => 'matriz-de-responsabilidades',
+            ],
         ],
     ],
     [

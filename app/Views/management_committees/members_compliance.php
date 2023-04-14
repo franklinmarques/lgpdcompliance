@@ -104,13 +104,13 @@
                         <?= form_dropdown('funcao', $functions, '', 'id="function" class="form-select"') ?>
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-auto mb-3">
+                    <div class="col-6 col-md-3 mb-3">
                         <label for="accession_date" class="form-label">Data de adesão</label>
                         <input id="accession_date" name="data_adesao" type="text"
                                class="form-control flatpickr text-center">
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-auto mb-3">
+                    <div class="col-6 col-md-3 mb-3">
                         <label for="shutdown_date" class="form-label">Data de desligamento</label>
                         <input id="shutdown_date" name="data_desligamento" type="text"
                                class="form-control flatpickr text-center">
