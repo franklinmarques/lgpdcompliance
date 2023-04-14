@@ -258,8 +258,7 @@
             data: $('#form_member').serialize(),
             dataType: 'json',
             beforeSend: function () {
-                $('#form_member').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_member').find('div.invalid-feedback').html('');
+                clearErrors('#form_member');
                 $('#btnSaveMember').text('Salvando...').attr('disabled', true);
             },
             success: function () {
@@ -267,12 +266,7 @@
                 tableMember.draw();
             },
             error: function (event) {
-                if (event.status === 422) {
-                    Object.entries(event.responseJSON).forEach(([field, message]) => {
-                        $('#form_member').find('[name="' + field + '"]').addClass('is-invalid');
-                        $('#form_member').find('[name="' + field + '"] + div.invalid-feedback').html(message.replace(field, '').replace('O campo', 'Este campo'));
-                    });
-                }
+                showErrors('#form_member', event);
             },
             complete: function () {
                 $('#btnSaveMember').text('Salvar').attr('disabled', false);

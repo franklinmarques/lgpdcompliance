@@ -111,7 +111,7 @@ class MyRules
     /**
      * @throws Exception
      */
-    public function older_than($str, string $field, array $data): bool
+    public function prior_than($str, string $field, array $data): bool
     {
         [$date1, $date2] = $this->castDateTimes($str, $field, $data);
         if (is_bool($date1) or is_bool($date2)) {
@@ -123,7 +123,7 @@ class MyRules
     /**
      * @throws Exception
      */
-    public function older_than_equal_to($str, string $field, array $data): bool
+    public function prior_than_equal_to($str, string $field, array $data): bool
     {
         [$date1, $date2] = $this->castDateTimes($str, $field, $data);
         if (is_bool($date1) or is_bool($date2)) {
@@ -135,7 +135,7 @@ class MyRules
     /**
      * @throws Exception
      */
-    public function younger_than($str, string $field, array $data): bool
+    public function later_than($str, string $field, array $data): bool
     {
         [$date1, $date2] = $this->castDateTimes($str, $field, $data);
         if (is_bool($date1) or is_bool($date2)) {
@@ -147,7 +147,7 @@ class MyRules
     /**
      * @throws Exception
      */
-    public function younger_than_equal_to($str, string $field, array $data): bool
+    public function later_than_equal_to($str, string $field, array $data): bool
     {
         [$date1, $date2] = $this->castDateTimes($str, $field, $data);
         if (is_bool($date1) or is_bool($date2)) {

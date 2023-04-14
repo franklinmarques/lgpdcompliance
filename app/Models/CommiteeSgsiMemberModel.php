@@ -36,15 +36,15 @@ class CommiteeSgsiMemberModel extends Model
 
     // Validation
     protected $validationRules = [
-//        'id_usuario' => 'required|is_natural_no_zero|max_length[11]',
-//        'id_grupo' => 'is_natural_no_zero|max_length[11]',
-//        'id_unidade' => 'is_natural_no_zero|max_length[11]',
-//        'id_departamento' => 'is_natural_no_zero|max_length[11]',
-//        'id_area' => 'is_natural_no_zero|max_length[11]',
-//        'id_setor' => 'is_natural_no_zero|max_length[11]',
-//        'funcao' => 'is_natural_no_zero|max_length[11]',
-//        'data_adesao' => 'valid_date',
-//        'data_desligamento' => 'valid_date|younger_than_equal_to[data_acesso]',
+        'id_usuario' => 'required|is_natural_no_zero|max_length[11]',
+        'id_grupo' => 'permit_empty|is_natural_no_zero|max_length[11]',
+        'id_unidade' => 'permit_empty|is_natural_no_zero|max_length[11]',
+        'id_departamento' => 'permit_empty|is_natural_no_zero|max_length[11]',
+        'id_area' => 'permit_empty|is_natural_no_zero|max_length[11]',
+        'id_setor' => 'permit_empty|is_natural_no_zero|max_length[11]',
+        'funcao' => 'permit_empty|is_natural_no_zero|max_length[1]',
+        'data_adesao' => 'permit_empty|valid_date|prior_than_equal_to[data_desligamento]',
+        'data_desligamento' => 'permit_empty|valid_date|later_than_equal_to[data_adesao]',
     ];
     protected $validationMessages = [];
     protected $skipValidation = false;

@@ -380,6 +380,34 @@
             });
         }
 
+        window.clearErrors = function(form) {
+            $(form).find('input, select, textarea').removeClass('is-invalid');
+            $(form).find('div.invalid-feedback').hide().html('');
+        }
+
+        window.showErrors = function (form, event) {
+            if (event.status === 422) {
+                Object.entries(event.responseJSON).forEach(([field, message]) => {
+                    let param = $(form).find('[name="' + message.replace('.', '').match(/[a-z0-9_]*$/) + '"]');
+                    if (param.length > 0) {
+                        const paramId = $(param).prop('id');
+                        const paramLabel = $(form).find('label[for="' + paramId + '"]');
+                        message = message.replace(/[a-z0-9_]*.$/, '"' + $(paramLabel).text() + '".');
+                    }
+                    const input = $(form).find('[name="' + field + '"]').addClass('is-invalid');
+                    if (input.has('.flatpickr')) {
+                        $(input).next('input.input').addClass('is-invalid');
+                    } else {
+                        $(input).addClass('is-invalid');
+                    }
+                    const id = $(form).find('[name="' + field + '"]').prop('id');
+                    const label = $(form).find('label[for="' + id + '"]');
+                    $(label).parent().find('div.invalid-feedback').show().html(message.replace(field, '').replace('O campo', 'Este campo'));
+                });
+            }
+        }
+
+
         window.toggleDarkMode = function () {
             if (document.documentElement.getAttribute('data-bs-theme') === 'dark') {
                 document.documentElement.setAttribute('data-bs-theme', 'light')

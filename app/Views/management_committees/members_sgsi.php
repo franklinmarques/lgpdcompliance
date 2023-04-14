@@ -104,13 +104,13 @@
                         <?= form_dropdown('funcao', $functions, '', 'id="function" class="form-select"') ?>
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-auto mb-3">
+                    <div class="col col-md-3 mb-3">
                         <label for="accession_date" class="form-label">Data de adesão</label>
                         <input id="accession_date" name="data_adesao" type="text"
                                class="form-control flatpickr text-center">
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-auto mb-3">
+                    <div class="col col-md-3 mb-3">
                         <label for="shutdown_date" class="form-label">Data de desligamento</label>
                         <input id="shutdown_date" name="data_desligamento" type="text"
                                class="form-control flatpickr text-center">
@@ -258,8 +258,7 @@
             data: $('#form_member').serialize(),
             dataType: 'json',
             beforeSend: function () {
-                $('#form_member').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_member').find('div.invalid-feedback').html('');
+                clearErrors('#form_member');
                 $('#btnSaveMember').text('Salvando...').attr('disabled', true);
             },
             success: function () {
@@ -267,12 +266,7 @@
                 tableMember.draw();
             },
             error: function (event) {
-                if (event.status === 422) {
-                    Object.entries(event.responseJSON).forEach(([field, message]) => {
-                        $('#form_member').find('[name="' + field + '"]').addClass('is-invalid');
-                        $('#form_member').find('[name="' + field + '"] + div.invalid-feedback').html(message.replace(field, '').replace('O campo', 'Este campo'));
-                    });
-                }
+                showErrors('#form_member', event);
             },
             complete: function () {
                 $('#btnSaveMember').text('Salvar').attr('disabled', false);
