@@ -141,7 +141,7 @@
             url: '<?= url_to('functional_structure.list') ?>',
             type: 'POST'
         },
-        rowsGroup: [0, 1, 2, 3],
+        rowsGroup: [1, 0, 3, 2],
         columnDefs: [
             {
                 width: '50%',
@@ -155,38 +155,6 @@
             }
         ]
     });
-
-
-    function updateFilters(event) {
-        if (event.id === 'areas') {
-            areaId = $('#busca [name="areas"]').val();
-            reloadTable();
-            return false;
-        }
-        $.ajax({
-            url: '<?= url_to('functional_structure.update_filters') ?>',
-            type: 'GET',
-            dataType: 'json',
-            data: $('#busca').serialize(),
-            beforeSend: function () {
-                $('#clearFilter').prop('disabled', true);
-            },
-            success: function (json) {
-                $('#busca [name="units"]').html($(json.units).html());
-                $('#busca [name="departments"]').html($(json.departments).html());
-                $('#busca [name="areas"]').html($(json.areas).html());
-                reloadTable();
-            },
-            complete: function () {
-                $('#clearFilter').prop('disabled', false);
-            }
-        });
-    }
-
-
-    function reloadTable() {
-        tableOffice.draw();
-    }
 
 
     function addOffice() {
@@ -304,7 +272,7 @@
             },
             success: function () {
                 modalOffice.hide();
-                updateFilters();
+                tableOffice.draw();
             },
             error: function (event) {
                 if (event.status === 422) {
@@ -341,8 +309,9 @@
                 $('#form_function').find('div.invalid-feedback').html('');
                 $('#btnSaveFunction').text('Salvando...').attr('disabled', true);
             },
-            success: function (json) {
+            success: function () {
                 modalFunction.hide();
+                tableOffice.draw();
             },
             error: function (event) {
                 if (event.status === 422) {
@@ -366,7 +335,7 @@
                 type: 'DELETE',
                 dataType: 'json',
                 success: function () {
-                    updateFilters();
+                    tableOffice.draw();
                 }
             });
         })
@@ -384,14 +353,6 @@
                 }
             });
         })
-    }
-
-
-    function nextFunction(id) {
-        officeId = id;
-        functionId = '';
-        reloadTable();
-        bootstrap.Tab.getInstance(document.getElementById('nav_function-tab')).show();
     }
 
 </script>
