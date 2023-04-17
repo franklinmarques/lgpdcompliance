@@ -27,11 +27,11 @@ class CompanyArea extends Entity
 
     public function getDepartment(): object|array|null
     {
-        return (new CompanyDepartmentModel)->find($this->id_departamento);
+        return $this->id_departamento ? (new CompanyDepartmentModel)->find($this->id_departamento) : null;
     }
 
     public function getSectors(): array
     {
-        return (new CompanySectorModel)->where('id_area', $this->id)->findAll();
+        return $this->id ? (new CompanySectorModel)->where('id_area', $this->id)->findAll() : [];
     }
 }

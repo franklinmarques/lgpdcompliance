@@ -23,6 +23,6 @@ class CompanyGroup extends Entity
 
     public function getUnits(): array
     {
-        return (new CompanyUnitModel)->where('id_grupo', $this->id)->findAll();
+        return $this->id ? (new CompanyUnitModel)->where('id_grupo', $this->id)->findAll() : [];
     }
 }

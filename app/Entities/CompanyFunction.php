@@ -20,6 +20,6 @@ class CompanyFunction extends Entity
 
     public function getOffice(): object|array|null
     {
-        return (new CompanyOfficeModel)->find($this->id_cargo);
+        return $this->id_cargo ? (new CompanyOfficeModel)->find($this->id_cargo) : null;
     }
 }

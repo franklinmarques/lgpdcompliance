@@ -4,14 +4,15 @@ namespace App\Controllers\ManagementCommittees;
 
 use App\Controllers\BaseController;
 use App\Entities\CommiteeComplianceMember;
+use App\Entities\CompanyArea;
+use App\Entities\CompanyDepartment;
+use App\Entities\CompanyGroup;
+use App\Entities\CompanySector;
+use App\Entities\CompanyUnit;
 use App\Enums\CommiteeMemberFunctionEnum;
 use App\Libraries\DataTables;
 use App\Models\CommiteeComplianceMemberModel;
-use App\Models\CompanyAreaModel;
-use App\Models\CompanyDepartmentModel;
 use App\Models\CompanyGroupModel;
-use App\Models\CompanySectorModel;
-use App\Models\CompanyUnitModel;
 use App\Models\UserModel;
 use CodeIgniter\HTTP\ResponseInterface;
 use ReflectionException;
@@ -79,58 +80,48 @@ class MembersCompliance extends BaseController
         return json_encode($data);
     }
 
-    public function getUser()
+    public function getUser(): false|string
     {
-        $groupId = $this->request->getGet('id_grupo');
-        $unitId = $groupId ? $this->request->getGet('id_unidade') : null;
-        $departmentId = $unitId ? $this->request->getGet('id_departamento') : null;
-        $areaId = $departmentId ? $this->request->getGet('id_area') : null;
-        $sectorId = $areaId ? $this->request->getGet('id_setor') : null;
+        $group = new CompanyGroup(['id' => $this->request->getGet('id_grupo')]);
+        $unit = new CompanyUnit(['id' => $group->id ? $this->request->getGet('id_unidade') : null]);
+        $department = new CompanyDepartment(['id' => $unit->id ? $this->request->getGet('id_departamento') : null]);
+        $area = new CompanyArea(['id' => $department->id ? $this->request->getGet('id_area') : null]);
+        $sector = new CompanySector(['id' => $area->id ? $this->request->getGet('id_setor') : null]);
 
-        $units = (new CompanyUnitModel)
-            ->where('id_grupo', $groupId)
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $units = ['' => 'selecione...'] + array_column($units, 'nome', 'id');
-        $departments = (new CompanyDepartmentModel)
-            ->where('id_unidade', $unitId)
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $departments = ['' => 'selecione...'] + array_column($departments, 'nome', 'id');
-        $areas = (new CompanyAreaModel)
-            ->where('id_departamento', $departmentId)
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $areas = ['' => 'selecione...'] + array_column($areas, 'nome', 'id');
-        $sectors = (new CompanySectorModel)
-            ->where('id_area', $areaId)
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $sectors = ['' => 'selecione...'] + array_column($sectors, 'nome', 'id');
+        $units = array_column($group->units, 'nome', 'id');
+        $departments = array_column($unit->departments, 'nome', 'id');
+        $areas = array_column($department->areas, 'nome', 'id');
+        $sectors = array_column($area->sectors, 'nome', 'id');
+
+        asort($units);
+        asort($departments);
+        asort($areas);
+        asort($sectors);
+
         $users = (new UserModel)->where('id_empresa', session('empresa'));
-        if ($groupId) {
-            $users->where('id_grupo', $groupId);
+        if ($group->id) {
+            $users->where('id_grupo', $group->id);
         }
-        if ($unitId) {
-            $users->where('id_unidade', $unitId);
+        if ($unit->id) {
+            $users->where('id_unidade', $unit->id);
         }
-        if ($departmentId) {
-            $users->where('id_depto', $departmentId);
+        if ($department->id) {
+            $users->where('id_depto', $department->id);
         }
-        if ($areaId) {
-            $users->where('id_area', $areaId);
+        if ($area->id) {
+            $users->where('id_area', $area->id);
         }
-        if ($sectorId) {
-            $users->where('id_setor', $sectorId);
+        if ($sector->id) {
+            $users->where('id_setor', $sector->id);
         }
         $users = $users->orderBy('nome', 'asc')->findAll();
-        $users = ['' => 'selecione...'] + array_column($users, 'nome', 'id');
+        $users = array_column($users, 'nome', 'id');
         $data = [
-            'id_unidade' => form_dropdown('', $units, $unitId),
-            'id_departamento' => form_dropdown('', $departments, $departmentId),
-            'id_area' => form_dropdown('', $areas, $areaId),
-            'id_setor' => form_dropdown('', $sectors, $sectorId),
-            'id_usuario' => form_dropdown('', $users, $sectorId),
+            'id_unidade' => form_dropdown('', ['' => 'selecione...'] + $units, $unit->id),
+            'id_departamento' => form_dropdown('', ['' => 'selecione...'] + $departments, $department->id),
+            'id_area' => form_dropdown('', ['' => 'selecione...'] + $areas, $area->id),
+            'id_setor' => form_dropdown('', ['' => 'selecione...'] + $sectors, $sector->id),
+            'id_usuario' => form_dropdown('', ['' => 'selecione...'] + $users, $sector->id),
         ];
         return json_encode($data);
     }

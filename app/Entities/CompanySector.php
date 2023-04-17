@@ -26,6 +26,6 @@ class CompanySector extends Entity
 
     public function getArea(): object|array|null
     {
-        return (new CompanyAreaModel)->find($this->id_area);
+        return $this->id_area ? (new CompanyAreaModel)->find($this->id_area) : null;
     }
 }

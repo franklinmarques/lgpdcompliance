@@ -20,6 +20,6 @@ class CompanyOffice extends Entity
 
     public function getFunctions(): array
     {
-        return (new CompanyFunctionModel)->where('id_cargo', $this->id)->findAll();
+        return $this->id ? (new CompanyFunctionModel)->where('id_cargo', $this->id)->findAll() : [];
     }
 }
