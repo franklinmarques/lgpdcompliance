@@ -58,15 +58,15 @@
             <div class="modal-body">
                 <form action="#" id="form_office" class="row">
                     <div class="col-12 mb-3">
-                        <label for="office_name" class="form-label">Nome do cargo</label>
+                        <label for="office_name" class="form-label">Nome do cargo <i class="text-danger">*</i></label>
                         <input type="text" class="form-control" name="nome" id="office_name">
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-4 mb-3">
+                    <!--<div class="col-4 mb-3">
                         <label for="family_cbo" class="form-label">Família CBO</label>
                         <input type="text" class="form-control text-end" name="familia_cbo" id="family_cbo">
                         <div class="invalid-feedback"></div>
-                    </div>
+                    </div>-->
                 </form>
             </div>
             <div class="modal-footer">
@@ -89,20 +89,20 @@
                 <form action="#" id="form_function" class="row">
                     <input type="hidden" name="id">
                     <div class="col-12 mb-3">
-                        <label for="function_office" class="form-label">Cargo</label>
+                        <label for="function_office" class="form-label">Cargo <i class="text-danger">*</i></label>
                         <?= form_dropdown('id_cargo', ['' => 'selecione...'] + $offices, '', 'id="function_office" class="form-select"') ?>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="function_name" class="form-label">Nome da função</label>
+                        <label for="function_name" class="form-label">Nome da função <i class="text-danger">*</i></label>
                         <input type="text" class="form-control" name="nome" id="function_name">
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-4 mb-3">
+                    <!--<div class="col-4 mb-3">
                         <label for="occupation_cbo" class="form-label">Ocupação CBO</label>
                         <input type="text" class="form-control text-end" name="ocupacao_cbo" id="occupation_cbo">
                         <div class="invalid-feedback"></div>
-                    </div>
+                    </div>-->
                 </form>
             </div>
             <div class="modal-footer">
@@ -140,6 +140,7 @@
             url: '<?= url_to('functional_structure.list') ?>',
             type: 'POST'
         },
+        rowsGroup: [0, 1, 2, 3],
         columnDefs: [
             {
                 width: '50%',
@@ -148,47 +149,6 @@
             {
                 className: 'text-nowrap',
                 targets: [-1, -3],
-                orderable: false,
-                searchable: false
-            }
-        ]
-    });
-
-    const tableFunction = new DataTable('#table_function', {
-        info: true,
-        processing: true,
-        serverSide: true,
-        order: [],
-        iDisplayLength: -1,
-        bLengthChange: false,
-        searching: false,
-        paging: false,
-        ajax: {
-            url: '<?= url_to('functional_structure.list_functions') ?>',
-            type: 'POST',
-            data: function (d) {
-                d.office_id = $('#office_search').val();
-                return d;
-            }
-        },
-        rowsGroup: [0, 1, 2, 3],
-        columnDefs: [
-            {
-                width: '50%',
-                targets: [0, 1]
-            },
-            {
-                mRender: function (data) {
-                    if (data === null) {
-                        data = '<span class="text-muted">Nenhuma função encontrada</span>';
-                    }
-                    return data;
-                },
-                targets: [1]
-            },
-            {
-                className: 'text-nowrap',
-                targets: [-1],
                 orderable: false,
                 searchable: false
             }
@@ -225,7 +185,6 @@
 
     function reloadTable() {
         tableOffice.draw();
-        tableFunction.draw();
     }
 
 
@@ -383,7 +342,6 @@
             },
             success: function (json) {
                 modalFunction.hide();
-                tableFunction.draw();
             },
             error: function (event) {
                 if (event.status === 422) {
