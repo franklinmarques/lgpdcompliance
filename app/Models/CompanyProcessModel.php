@@ -34,8 +34,8 @@ class CompanyProcessModel extends Model
     protected $validationRules = [
         'id_setor' => 'required|max_length[11]',
         'nome' => 'required|max_length[255]',
-        'possui_dados_pessoais' => 'integer|max_length[1]',
-        'possui_dados_sensiveis' => 'integer|max_length[1]',
+        'possui_dados_pessoais' => 'permit_empty|integer|max_length[1]',
+        'possui_dados_sensiveis' => 'permit_empty|integer|max_length[1]',
     ];
     protected $validationMessages = [];
     protected $skipValidation = false;

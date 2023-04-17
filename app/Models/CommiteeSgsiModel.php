@@ -38,10 +38,10 @@ class CommiteeSgsiModel extends Model
         'id_empresa' => 'required|max_length[11]',
         'titulo' => 'required|max_length[255]',
         'data_hora' => 'required|valid_date',
-        'classificacao' => 'max_length[255]',
-        'pauta' => 'max_length[65535]',
-        'participantes' => 'max_length[65535]',
-        'proximos_passos' => 'max_length[65535]',
+        'classificacao' => 'permit_empty|max_length[255]',
+        'pauta' => 'permit_empty|max_length[65535]',
+        'participantes' => 'permit_empty|max_length[65535]',
+        'proximos_passos' => 'permit_empty|max_length[65535]',
     ];
     protected $validationMessages = [];
     protected $skipValidation = false;

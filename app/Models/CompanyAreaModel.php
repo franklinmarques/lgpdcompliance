@@ -30,7 +30,7 @@ class CompanyAreaModel extends Model
     protected $validationRules = [
         'id_departamento' => 'required|max_length[11]',
         'nome' => 'required|max_length[255]',
-        'responsavel' => 'max_length[255]',
+        'responsavel' => 'permit_empty|max_length[255]',
     ];
     protected $validationMessages = [];
     protected $skipValidation = false;

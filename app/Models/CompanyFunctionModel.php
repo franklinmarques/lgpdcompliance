@@ -30,7 +30,7 @@ class CompanyFunctionModel extends Model
     protected $validationRules = [
         'id_cargo' => 'required|max_length[11]',
         'nome' => 'required|max_length[255]',
-        'ocupacao_cbo' => 'is_natural|max_length[2]',
+        'ocupacao_cbo' => 'permit_empty|is_natural|max_length[2]',
     ];
     protected $validationMessages = [];
     protected $skipValidation = false;

@@ -109,13 +109,13 @@ class UserModel extends AuthModel implements AuthModelInterface
     protected $validationRules = [
         'nome' => 'required|alpha_space|max_length[255]',
         'email' => 'required|valid_email|max_length[255]',
-        'senha' => 'max_length[255]',
-        'pagina_inicial' => 'max_length[255]',
-        'observacoes' => 'max_length[65535]',
-        'cpf' => 'valid_cpf',
-        'rg' => 'valid_rg',
-        'pis' => 'valid_pis',
-        'cnpj' => 'valid_cnpj',
+        'senha' => 'permit_empty|max_length[255]',
+        'pagina_inicial' => 'permit_empty|max_length[255]',
+        'observacoes' => 'permit_empty|max_length[65535]',
+        'cpf' => 'permit_empty|valid_cpf',
+        'rg' => 'permit_empty|valid_rg',
+        'pis' => 'permit_empty|valid_pis',
+        'cnpj' => 'permit_empty|valid_cnpj',
     ];
 
     public function getByCredentials(?string $email = null, ?string $password = null): object|array|null

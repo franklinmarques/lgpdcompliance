@@ -30,8 +30,8 @@ class CompanySectorModel extends Model
     protected $validationRules = [
         'id_area' => 'required|max_length[11]',
         'nome' => 'required|max_length[255]',
-        'cnpj' => 'max_length[21]',
-        'responsavel' => 'max_length[255]',
+        'cnpj' => 'permit_empty|max_length[21]',
+        'responsavel' => 'permit_empty|max_length[255]',
     ];
     protected $validationMessages = [];
     protected $skipValidation = false;

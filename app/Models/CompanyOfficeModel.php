@@ -30,7 +30,7 @@ class CompanyOfficeModel extends Model
     protected $validationRules = [
         'id_empresa' => 'required|max_length[11]',
         'nome' => 'required|max_length[255]',
-        'familia_cbo' => 'is_natural|max_length[6]',
+        'familia_cbo' => 'permit_empty|is_natural|max_length[6]',
     ];
     protected $validationMessages = [];
     protected $skipValidation = false;

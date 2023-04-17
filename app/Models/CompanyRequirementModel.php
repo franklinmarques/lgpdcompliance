@@ -41,7 +41,7 @@ class CompanyRequirementModel extends Model
 //        'classificacao_obrigatoria' => 'is_natural|exact_length[1]',
 //        'controle_aplicavel' => 'is_natural|exact_length[1]',
 //        'registro_aplicavel' => 'is_natural|exact_length[1]',
-        'detalhes' => 'max_length[65535]',
+        'detalhes' => 'permit_empty|max_length[65535]',
     ];
     protected $validationMessages = [];
     protected $skipValidation = false;

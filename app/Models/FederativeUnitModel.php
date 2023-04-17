@@ -34,7 +34,7 @@ class FederativeUnitModel extends Model
         'cod_uf' => 'required|is_natural|exact_length[2]',
         'estado' => 'required|max_length[30]',
         'uf' => 'required|exact_length[2]',
-        'cod_capital' => 'is_natural|max_length[11]',
+        'cod_capital' => 'permit_empty|is_natural|max_length[11]',
     ];
     protected $validationMessages = [];
     protected $skipValidation = false;

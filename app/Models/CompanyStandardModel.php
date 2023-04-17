@@ -36,10 +36,10 @@ class CompanyStandardModel extends Model
     protected $validationRules = [
         'id_empresa' => 'required|is_natural|max_length[11]',
         'nome' => 'required|max_length[255]',
-        'descricao' => 'max_length[65535]',
+        'descricao' => 'permit_empty|max_length[65535]',
 //        'classificacao_obrigatoria' => 'is_natural|exact_length[1]',
 //        'norma_legislativa' => 'is_natural|exact_length[1]',
-        'id_departamento_responsavel' => 'is_natural|max_length[11]',
+        'id_departamento_responsavel' => 'permit_empty|is_natural|max_length[11]',
     ];
     protected $validationMessages = [];
     protected $skipValidation = false;
