@@ -7,6 +7,7 @@
  * @var array $departments
  * @var array $areas
  * @var array $sectors
+ * @var array $offices
  * @var array $statuses
  * @var array $accessLevels
  * @var array $bondTypes
@@ -323,13 +324,13 @@
                         <div class="row">
                             <div class="col-12 col-md mb-3">
                                 <label for="user_group_id" class="form-label">Grupo</label>
-                                <?= form_dropdown('id_grupo', ['' => 'selecione...'] + $groups, '', 'id="user_group_id" onchange="editStructures()" class="form-select"'); ?>
+                                <?= form_dropdown('id_grupo', ['' => 'selecione...'] + $groups, '', 'id="user_group_id" onchange="filterStructures()" class="form-select"'); ?>
                                 <div class="invalid-feedback"></div>
                             </div>
                             <div class="col-12 col-md mb-3">
                                 <label for="user_unit_id" class="form-label">Unidade</label>
                                 <select id="user_unit_id" name="id_unidade" class="form-select"
-                                        onchange="editStructures()">
+                                        onchange="filterStructures()">
                                     <option value="">selecione...</option>
                                 </select>
                                 <div class="invalid-feedback"></div>
@@ -337,7 +338,7 @@
                             <div class="col-12 col-md mb-3">
                                 <label for="user_department_id" class="form-label">Departamento</label>
                                 <select id="user_department_id" name="id_depto" class="form-select"
-                                        onchange="editStructures()">
+                                        onchange="filterStructures()">
                                     <option value="">selecione...</option>
                                 </select>
                                 <div class="invalid-feedback"></div>
@@ -347,7 +348,7 @@
                             <div class="col-12 col-md mb-3">
                                 <label for="user_area_id" class="form-label">Áera</label>
                                 <select id="user_area_id" name="id_area" class="form-select"
-                                        onchange="editStructures()">
+                                        onchange="filterStructures()">
                                     <option value="">selecione...</option>
                                 </select>
                                 <div class="invalid-feedback"></div>
@@ -361,9 +362,7 @@
                             </div>
                             <div class="col-12 col-md mb-3">
                                 <label for="user_office_id" class="form-label">Cargo</label>
-                                <select id="user_office_id" name="id_cargo" class="form-select">
-                                    <option value="">selecione...</option>
-                                </select>
+                                <?= form_dropdown('id_cargo', $offices, '', 'id="user_office_id" onchange="filterFunctions()" class="form-select"'); ?>
                                 <div class="invalid-feedback"></div>
                             </div>
                         </div>
@@ -552,11 +551,8 @@
                 $('#clearFilter').prop('disabled', true);
             },
             success: function (json) {
-                $.each(json.search, function (key, value) {
+                $.each(json, function (key, value) {
                     $('#users_search [name="' + key + '"]').html($(value).html());
-                });
-                $.each(json.form, function (key, value) {
-                    $('#form_user [name="' + key + '"]').html($(value).html());
                 });
                 tableUser.draw();
             },
@@ -567,16 +563,33 @@
     }
 
     function addUser() {
-        $('#form_user')[0].reset();
-        $('#form_user [name="id"]').val('');
-        $('#form_user').find('input, select, textarea').removeClass('is-invalid');
-        $('#form_user').find('div.invalid-feedback').html('');
-        $('.form-group').removeClass('has-error');
-        $('.help-block').empty();
-        modalUser.show();
-        save_method = 'add';
-        $('#modal_user .modal-title').text('Adicionar novo usuário');
-        $('#modal_user .combo_nivel1').hide();
+        $.ajax({
+            url: '<?= url_to('users.filter_structures') ?>',
+            type: 'GET',
+            dataType: 'json',
+            data: $('#users_search').serialize(),
+            beforeSend: function () {
+                $('#form_user')[0].reset();
+                $('#form_user [name="id"]').val('');
+                $('#form_user').find('input, select, textarea').removeClass('is-invalid');
+                $('#form_user').find('div.invalid-feedback').html('');
+                $('.form-group').removeClass('has-error');
+                $('.help-block').empty();
+                $('#modal_user .combo_nivel1').hide();
+                $('#user_group_id').val($('#group').val());
+            },
+            success: function (json) {
+                $.each(json, function (key, value) {
+                    $('#form_user [name="' + key + '"]').html($(value).html());
+                });
+                $('#modal_user .modal-title').text('Adicionar novo usuário');
+                save_method = 'add';
+                modalUser.show();
+            },
+            complete: function () {
+                $('#clearFilter').prop('disabled', false);
+            }
+        });
     }
 
     function getCurrentGeolocation(button) {
@@ -688,6 +701,51 @@
                 userId = json.id;
                 $('#modal_user .modal-title').text('Editar usuário');
                 modalUser.show();
+            }
+        });
+    }
+
+    function filterStructures() {
+        $.ajax({
+            url: '<?= url_to('users.filter_structures') ?>',
+            type: 'GET',
+            dataType: 'json',
+            data: {
+                group: $('#user_group_id').val(),
+                unit: $('#user_unit_id').val(),
+                department: $('#user_department_id').val(),
+                area: $('#user_area_id').val(),
+                sector: $('#user_sector_id').val(),
+            },
+            beforeSend: function () {
+                $('#user_group_id, #user_unit_id, #user_department_id, #user_area_id, #user_sector_id').prop('disabled', true);
+            },
+            success: function (json) {
+                $.each(json, function (key, value) {
+                    $('#form_user select[name="' + key + '"]').html($(value).html());
+                });
+            },
+            complete: function () {
+                $('#user_group_id, #user_unit_id, #user_department_id, #user_area_id, #user_sector_id').prop('disabled', false);
+            }
+        });
+    }
+
+    function filterFunctions() {
+        const form = $('#user_office_id, #user_function_id').serialize();
+        $.ajax({
+            url: '<?= url_to('users.filter_functions') ?>',
+            type: 'GET',
+            dataType: 'json',
+            data: form,
+            beforeSend: function () {
+                $('#user_office_id, #user_function_id').prop('disabled', true);
+            },
+            success: function (json) {
+                $('#user_function_id').html($(json.functions).html());
+            },
+            complete: function () {
+                $('#user_office_id, #user_function_id').prop('disabled', false);
             }
         });
     }

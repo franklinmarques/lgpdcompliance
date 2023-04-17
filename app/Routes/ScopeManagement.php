@@ -35,7 +35,7 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
         $routes->get('/', [FunctionalStructure::class, 'index'], ['as' => 'functional_structure']);
         $routes->group('api', static function ($routes) {
             $routes->get('atualizar-filtro', [FunctionalStructure::class, 'updateFilters'], ['as' => 'functional_structure.update_filters']);
-            $routes->post('listar-cargos', [FunctionalStructure::class, 'listOffices'], ['as' => 'functional_structure.list_offices']);
+            $routes->post('listar', [FunctionalStructure::class, 'list'], ['as' => 'functional_structure.list']);
             $routes->post('listar-funcoes', [FunctionalStructure::class, 'listFunctions'], ['as' => 'functional_structure.list_functions']);
             $routes->get('cargo/(:num)', [FunctionalStructure::class, 'editOffice'], ['as' => 'functional_structure.edit_office']);
             $routes->post('cargo', [FunctionalStructure::class, 'createOffice'], ['as' => 'functional_structure.create_office']);

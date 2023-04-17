@@ -55,54 +55,33 @@ class FunctionalStructure extends BaseController
         ]);
     }
 
-    public function listOffices(): bool|string
+    public function list(): bool|string
     {
         $sql = db_connect()
-            ->table('empresa_cargos')
-            ->select('nome, id')
-            ->where('id_empresa', session('empresa'))
+            ->table('empresa_cargos a')
+            ->select('a.nome AS office, a.id AS office_id', false)
+            ->select('b.nome AS function, b.id AS function_id', false)
+            ->join('empresa_funcoes b', 'b.id_cargo = a.id', 'left')
+            ->where('a.id_empresa', session('empresa'))
             ->getCompiledSelect();
         $output = (new DataTables)->query($sql);
         $data = [];
         foreach ($output->data as $row) {
-            $data[] = [
-                $row->nome,
-                '<button class="btn btn-sm btn-primary" onclick="editOffice(\'' . url_to('functional_structure.edit_office', intval($row->id)) . '\')" title="Editar cargo"><i class="fa fa-pencil"></i></button>
-                 <button class="btn btn-sm btn-danger" onclick="deleteOffice(\'' . url_to('functional_structure.delete_office', intval($row->id)) . '\',\'' . $row->nome . '\')" title="Excluir cargo"><i class="fa fa-trash"></i></button>
-                 <button class="btn btn-sm btn-primary" onclick="addFunction(\'' . url_to('functional_structure.new_function', intval($row->id)) . '\')" title="Nova função"><i class="fa fa-plus"></i> Função</button>
-                 <button class="btn btn-sm btn-info" onclick="nextFunction(\'' . $row->id . '\', \'' . $row->nome . '\')" title="Ver funções"><i class="fa fa-list"></i> Ver funções</button>',
-            ];
-        }
-        $output->data = $data;
-        return json_encode($output);
-    }
-
-    public function listFunctions(): bool|string
-    {
-        $officeId = $this->request->getPost('office_id');
-        $qb = db_connect()
-            ->table('empresa_cargos a')
-            ->select('a.nome AS nome_cargo, b.nome AS nome_funcao, b.id AS id_funcao')
-            ->join('empresa_funcoes b', 'b.id_cargo = a.id')
-            ->where('a.id_empresa', session('empresa'));
-        if ($officeId) {
-            $qb->where('a.id', $officeId);
-        }
-        $sql = $qb->getCompiledSelect();
-        $output = (new DataTables)->query($sql);
-        $data = [];
-        foreach ($output->data as $row) {
-            if ($row->id_funcao) {
-                $btn = '<button class="btn btn-sm btn-primary" onclick="editFunction(\'' . url_to('functional_structure.edit_function', intval($row->id_funcao)) . '\')" title="Editar função"><i class="fa fa-pencil"></i></button>
-                        <button class="btn btn-sm btn-danger" onclick="deleteFunction(\'' . url_to('functional_structure.delete_function', intval($row->id_funcao)) . '\',\'' . $row->nome_funcao . '\')" title="Excluir função"><i class="fa fa-trash"></i></button>';
+            $btnOffice = '<button class="btn btn-sm btn-primary" onclick="editOffice(\'' . url_to('functional_structure.edit_office', intval($row->office_id)) . '\')" title="Editar cargo"><i class="fa fa-pencil"></i></button>
+                          <button class="btn btn-sm btn-danger" onclick="deleteOffice(\'' . url_to('functional_structure.delete_office', intval($row->office_id)) . '\',\'' . $row->office . '\')" title="Excluir cargo"><i class="fa fa-trash"></i></button>
+                          <button class="btn btn-sm btn-primary" onclick="addFunction(\'' . intval($row->office_id) . '\')" title="Nova função"><i class="fa fa-plus"></i> Função</button>';
+            if ($row->function_id) {
+                $btnFunction = '<button class="btn btn-sm btn-primary" onclick="editFunction(\'' . url_to('functional_structure.edit_function', intval($row->function_id)) . '\')" title="Editar função"><i class="fa fa-pencil"></i></button>
+                                <button class="btn btn-sm btn-danger" onclick="deleteFunction(\'' . url_to('functional_structure.delete_function', intval($row->function_id)) . '\',\'' . $row->function . '\')" title="Excluir função"><i class="fa fa-trash"></i></button>';
             } else {
-                $btn = '<button class="btn btn-sm btn-primary disabled" title="Editar função"><i class="fa fa-pencil"></i></button>
-                        <button class="btn btn-sm btn-danger disabled" title="Excluir função"><i class="fa fa-trash"></i></button>';
+                $btnFunction = '<button class="btn btn-sm btn-primary disabled" title="Editar função"><i class="fa fa-pencil"></i></button>
+                                <button class="btn btn-sm btn-danger disabled" title="Excluir função"><i class="fa fa-trash"></i></button>';
             }
             $data[] = [
-                $row->nome_cargo,
-                $row->nome_funcao,
-                $btn,
+                $row->office,
+                $btnOffice,
+                $row->function,
+                $btnFunction,
             ];
         }
         $output->data = $data;

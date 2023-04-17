@@ -21,82 +21,27 @@
     </header>
     <div class="card-body">
         <h5 class="card-title text-center">Gerenciar cargos e funções</h5>
-        <form id="busca" class="row align-items-end g-3 mt-3 mb-4">
-            <div class="col">
-                <label for="department" class="form-label">Filtrar por grupo</label>
-                <?= form_dropdown('groups', $groups, '', 'id="groups" onchange="updateFilters(this)" class="form-select"'); ?>
-            </div>
-            <div class="col">
-                <label for="units" class="form-label">Filtrar por unidade</label>
-                <?= form_dropdown('units', $units, '', 'id="units" onchange="updateFilters(this)" class="form-select"'); ?>
-            </div>
-            <div class="col">
-                <label for="department" class="form-label">Filtrar por departamento</label>
-                <?= form_dropdown('departments', $departments, '', 'id="departments" onchange="updateFilters(this)" class="form-select"'); ?>
-            </div>
-            <div class="col">
-                <label for="area" class="form-label">Filtrar por área</label>
-                <?= form_dropdown('areas', $areas, '', 'id="areas" onchange="updateFilters(this)" class="form-select"'); ?>
-            </div>
-            <div class="col-auto">
-                <button type="button" id="clearFilter" onclick="clearFilters()" class="btn btn-secondary">Limpar
+        <div class="tab-pane show active" id="nav_office" role="tabpanel" aria-labelledby="nav_office-tab"
+             tabindex="0">
+            <div class="row-cols-auto mt-4 mb-3">
+                <button id="new_office" class="btn btn-primary" onclick="addOffice()"><i
+                        class="fa fa-plus"></i> Novo cargo
                 </button>
             </div>
-        </form>
-        <nav>
-            <ul class="nav nav-tabs" id="myTab" role="tablist">
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link active" id="nav_office-tab" data-bs-toggle="tab"
-                            data-bs-target="#nav_office"
-                            type="button" role="tab" aria-controls="nav_office" aria-selected="true">Cargos
-                    </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="nav_function-tab" data-bs-toggle="tab" data-bs-target="#nav_function"
-                            type="button" role="tab" aria-controls="nav_function" aria-selected="false">Funções
-                    </button>
-                </li>
-            </ul>
-        </nav>
-        <div class="tab-content" id="nav-tabContent">
-            <div class="tab-pane show active" id="nav_office" role="tabpanel" aria-labelledby="nav_office-tab"
-                 tabindex="0">
-                <div class="row-cols-auto mt-4 mb-3">
-                    <button id="new_office" class="btn btn-primary" onclick="addOffice()"><i
-                            class="fa fa-plus"></i> Novo cargo
-                    </button>
-                </div>
-                <table id="table_office" class="table table-bordered table-sm mt-5 w-100">
-                    <thead>
-                    <tr class="mt-3">
-                        <th>Cargo</th>
-                        <th class="text-center">Ações</th>
-                    </tr>
-                    </thead>
-                </table>
-            </div>
-            <div class="tab-pane" id="nav_function" role="tabpanel" aria-labelledby="nav_function-tab" tabindex="0">
-                <div class="row align-items-end">
-                    <div class="col-4 my-3">
-                        <label for="office_search" class="form-label">Filtrar por cargo</label>
-                        <?= form_dropdown('office_id', ['' => 'Todos'] + $offices, '', 'id="office_search" class="form-select" onchange="tableFunction.draw()"') ?>
-                    </div>
-                    <div class="col-auto my-3">
-                        <button id="new_function" class="btn btn-primary" onclick="addFunction()"><i
-                                class="fa fa-plus"></i> Nova função
-                        </button>
-                    </div>
-                </div>
-                <table id="table_function" class="table table-bordered table-sm mt-5 w-100">
-                    <thead>
-                    <tr class="mt-3">
-                        <th>Cargo</th>
-                        <th>Função</th>
-                        <th class="text-center">Ações</th>
-                    </tr>
-                    </thead>
-                </table>
-            </div>
+            <table id="table_office" class="table table-bordered table-sm mt-5 w-100">
+                <thead>
+                <tr class="mt-3">
+                    <th colspan="2">Cargo</th>
+                    <th colspan="2">Função</th>
+                </tr>
+                <tr>
+                    <th>Nome</th>
+                    <th class="text-center">Ações</th>
+                    <th>Nome</th>
+                    <th class="text-center">Ações</th>
+                </tr>
+                </thead>
+            </table>
         </div>
     </div>
 </section>
@@ -192,17 +137,17 @@
         searching: false,
         paging: false,
         ajax: {
-            url: '<?= url_to('functional_structure.list_offices') ?>',
+            url: '<?= url_to('functional_structure.list') ?>',
             type: 'POST'
         },
         columnDefs: [
             {
-                width: '100%',
-                targets: [0]
+                width: '50%',
+                targets: [0, 2]
             },
             {
                 className: 'text-nowrap',
-                targets: [-1],
+                targets: [-1, -3],
                 orderable: false,
                 searchable: false
             }
@@ -226,6 +171,7 @@
                 return d;
             }
         },
+        rowsGroup: [0, 1, 2, 3],
         columnDefs: [
             {
                 width: '50%',
@@ -297,7 +243,7 @@
     }
 
 
-    function addFunction() {
+    function addFunction(officeId) {
         $.ajax({
             url: '<?= url_to('functional_structure.new_function') ?>',
             type: 'GET',

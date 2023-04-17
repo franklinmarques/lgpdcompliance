@@ -2,6 +2,13 @@
 
 namespace App\Controllers;
 
+use App\Entities\CompanyArea;
+use App\Entities\CompanyDepartment;
+use App\Entities\CompanyFunction;
+use App\Entities\CompanyGroup;
+use App\Entities\CompanyOffice;
+use App\Entities\CompanySector;
+use App\Entities\CompanyUnit;
 use App\Entities\FederativeUnit;
 use App\Entities\User;
 use App\Enums\GenderEnum;
@@ -36,6 +43,10 @@ class Users extends BaseController
             ->where('id_empresa', session('empresa'))
             ->orderBy('nome', 'asc')
             ->findAll();
+        $offices = (new CompanyOfficeModel)
+            ->where('id_empresa', session('empresa'))
+            ->orderBy('nome', 'asc')
+            ->findAll();
         $states = (new FederativeUnitModel)->orderBy('uf')->findAll();
         $data = [
             'genders' => ['' => 'selecione...'] + GenderEnum::labels(),
@@ -45,6 +56,7 @@ class Users extends BaseController
             'departments' => ['' => 'Todos'],
             'areas' => ['' => 'Todas'],
             'sectors' => ['' => 'Todos'],
+            'offices' => ['' => 'selecione...'] + array_column($offices, 'nome', 'id'),
             'statuses' => ['' => 'selecione...'] + UserStatusEnum::labels(),
             'accessLevels' => ['' => 'selecione...'] + UserAccessLevelEnum::labels(),
             'bondTypes' => ['' => 'selecione...'] + UserBondTypeEnum::labels(),
@@ -58,45 +70,27 @@ class Users extends BaseController
 
     public function updateFilters(): bool|string
     {
-        $groups = (new CompanyGroupModel)
-            ->where('id_empresa', session('empresa'))
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $groups = array_column($groups, 'nome', 'id');
-        $units = (new CompanyUnitModel)
-            ->where('id_grupo', $this->request->getGet('group'))
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $units = array_column($units, 'nome', 'id');
-        $departments = (new CompanyDepartmentModel)
-            ->where('id_unidade', $this->request->getGet('unit'))
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $departments = array_column($departments, 'nome', 'id');
-        $areas = (new CompanyAreaModel)
-            ->where('id_departamento', $this->request->getGet('department'))
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $areas = array_column($areas, 'nome', 'id');
-        $sectors = (new CompanySectorModel)
-            ->where('id_area', $this->request->getGet('area'))
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $sectors = array_column($sectors, 'nome', 'id');
+        $group = new CompanyGroup(['id' => $this->request->getGet('group')]);
+        $unit = new CompanyUnit(['id' => $group->id ? $this->request->getGet('unit') : null]);
+        $department = new CompanyDepartment(['id' => $unit->id ? $this->request->getGet('department') : null]);
+        $area = new CompanyArea(['id' => $department->id ? $this->request->getGet('area') : null]);
+        $sector = new CompanySector(['id' => $area->id ? $this->request->getGet('sector') : null]);
+
+        $units = array_column($group->units, 'nome', 'id');
+        $departments = array_column($unit->departments, 'nome', 'id');
+        $areas = array_column($department->areas, 'nome', 'id');
+        $sectors = array_column($area->sectors, 'nome', 'id');
+
+        asort($units);
+        asort($departments);
+        asort($areas);
+        asort($sectors);
+
         $data = [
-            'search' => [
-                'unit' => form_dropdown('', ['' => 'Todas'] + $units, $this->request->getGet('unit')),
-                'department' => form_dropdown('', ['' => 'Todos'] + $departments, $this->request->getGet('department')),
-                'area' => form_dropdown('', ['' => 'Todas'] + $areas, $this->request->getGet('area')),
-                'sector' => form_dropdown('', ['' => 'Todos'] + $sectors, $this->request->getGet('sector')),
-            ],
-            'form' => [
-                'id_grupo' => form_dropdown('', ['' => 'selecione...'] + $groups, $this->request->getGet('group')),
-                'id_unidade' => form_dropdown('', ['' => 'selecione...'] + $units, $this->request->getGet('unit')),
-                'id_depto' => form_dropdown('', ['' => 'selecione...'] + $departments, $this->request->getGet('department')),
-                'id_area' => form_dropdown('', ['' => 'selecione...'] + $areas, $this->request->getGet('area')),
-                'id_setor' => form_dropdown('', ['' => 'selecione...'] + $sectors, $this->request->getGet('sector')),
-            ],
+            'unit' => form_dropdown('', ['' => 'selecione...'] + $units, $unit->id),
+            'department' => form_dropdown('', ['' => 'selecione...'] + $departments, $department->id),
+            'area' => form_dropdown('', ['' => 'selecione...'] + $areas, $area->id),
+            'sector' => form_dropdown('', ['' => 'selecione...'] + $sectors, $sector->id),
         ];
         return json_encode($data);
     }
@@ -136,21 +130,6 @@ class Users extends BaseController
         }
         $output->data = $data;
         return json_encode($output);
-    }
-
-    public function new(): string
-    {
-        $groups = (new CompanyGroupModel)
-            ->where('id_empresa', session('empresa'))
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $data = [
-            'groups' => ['' => 'selecione...'] + array_column($groups, 'nome', 'id'),
-            'bondTypes' => ['' => 'selecione...'] + UserBondTypeEnum::labels(),
-            'levelAccess' => ['' => 'selecione...'] + UserAccessLevelEnum::labels(),
-            'status' => ['' => 'selecione...'] + UserStatusEnum::labels(),
-        ];
-        return view('user_new', $data);
     }
 
     public function edit(int $id): string
@@ -251,39 +230,41 @@ class Users extends BaseController
         return json_encode($data);
     }
 
-    public function updateStructures(): bool|string
+    public function filterStructures(): bool|string
     {
-        $groupId = $this->request->getGet('id_grupo');
-        $unitId = $groupId ? $this->request->getGet('id_unidade') : null;
-        $departmentId = $unitId ? $this->request->getGet('id_departamento') : null;
-        $areaId = $departmentId ? $this->request->getGet('id_area') : null;
-        $sectorId = $areaId ? $this->request->getGet('id_setor') : null;
+        $group = new CompanyGroup(['id' => $this->request->getGet('group')]);
+        $unit = new CompanyUnit(['id' => $group->id ? $this->request->getGet('unit') : null]);
+        $department = new CompanyDepartment(['id' => $unit->id ? $this->request->getGet('department') : null]);
+        $area = new CompanyArea(['id' => $department->id ? $this->request->getGet('area') : null]);
+        $sector = new CompanySector(['id' => $area->id ? $this->request->getGet('sector') : null]);
 
-        $units = (new CompanyUnitModel)
-            ->where('id_grupo', $groupId)
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $units = ['' => 'selecione...'] + array_column($units, 'nome', 'id');
-        $departments = (new CompanyDepartmentModel)
-            ->where('id_unidade', $unitId)
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $departments = ['' => 'selecione...'] + array_column($departments, 'nome', 'id');
-        $areas = (new CompanyAreaModel)
-            ->where('id_departamento', $departmentId)
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $areas = ['' => 'selecione...'] + array_column($areas, 'nome', 'id');
-        $sectors = (new CompanySectorModel)
-            ->where('id_area', $areaId)
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $sectors = ['' => 'selecione...'] + array_column($sectors, 'nome', 'id');
+        $units = array_column($group->units, 'nome', 'id');
+        $departments = array_column($unit->departments, 'nome', 'id');
+        $areas = array_column($department->areas, 'nome', 'id');
+        $sectors = array_column($area->sectors, 'nome', 'id');
+
+        asort($units);
+        asort($departments);
+        asort($areas);
+        asort($sectors);
+
         $data = [
-            'id_unidade' => form_dropdown('', $units, $unitId),
-            'id_departamento' => form_dropdown('', $departments, $departmentId),
-            'id_area' => form_dropdown('', $areas, $areaId),
-            'id_setor' => form_dropdown('', $sectors, $sectorId),
+            'id_unidade' => form_dropdown('', ['' => 'selecione...'] + $units, $unit->id),
+            'id_depto' => form_dropdown('', ['' => 'selecione...'] + $departments, $department->id),
+            'id_area' => form_dropdown('', ['' => 'selecione...'] + $areas, $area->id),
+            'id_setor' => form_dropdown('', ['' => 'selecione...'] + $sectors, $sector->id),
+        ];
+        return json_encode($data);
+    }
+
+    public function filterFunctions(): bool|string
+    {
+        $office = new CompanyOffice(['id' => $this->request->getGet('id_cargo')]);
+        $function = new CompanyUnit(['id' => $office->id ? $this->request->getGet('id_funcao') : null]);
+        $functions = array_column($office->functions, 'nome', 'id');
+        asort($functions);
+        $data = [
+            'functions' => form_dropdown('', ['' => 'selecione...'] + $functions, $function->id),
         ];
         return json_encode($data);
     }
