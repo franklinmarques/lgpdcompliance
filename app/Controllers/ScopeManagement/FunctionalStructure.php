@@ -24,7 +24,10 @@ class FunctionalStructure extends BaseController
             ->orderBy('nome', 'asc')
             ->findAll();
         $groups = ['' => 'Todos'] + array_column($groups, 'nome', 'id');
-        $offices = (new CompanyOfficeModel)->orderBy('nome')->findAll();
+        $offices = (new CompanyOfficeModel)
+            ->where('id_empresa', session('empresa'))
+            ->orderBy('nome')
+            ->findAll();
         $offices = array_column($offices, 'nome', 'id');
         $data = [
             'groups' => $groups,
@@ -110,7 +113,9 @@ class FunctionalStructure extends BaseController
 
     private function getOffices($value): string
     {
-        $rows = (new CompanyOfficeModel)->orderBy('nome')->findAll();
+        $rows = (new CompanyOfficeModel)
+            ->where('id_empresa', session('empresa'))
+            ->orderBy('nome')->findAll();
         $rows = ['' => 'selecione...'] + array_column($rows, 'nome', 'id');
         return form_dropdown('', $rows, $value);
     }

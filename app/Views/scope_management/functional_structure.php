@@ -192,7 +192,7 @@
                 $('#modal_function .modal-title').text('Adicionar nova função');
             },
             success: function (json) {
-                $('#function_office').html($(json.groups).html());
+                $('#function_office').html($(json.offices).html());
                 modalFunction.show();
             }
         });
@@ -238,10 +238,10 @@
                 $('#form_function .help-block').empty();
             },
             success: function (json) {
-                $('#function_office').html($(json.groups).html());
                 $.each(json, function (key, value) {
                     $('#form_function [name="' + key + '"]').val(value);
                 });
+                $('#function_office').html($(json.offices).html());
                 $('#modal_function .modal-title').text('Editar função');
                 functionId = json.id;
                 modalFunction.show();
