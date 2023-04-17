@@ -16,6 +16,18 @@ class Home extends BaseController
     /**
      * @throws ReflectionException
      */
+    public function restoreSession()
+    {
+        $auth = new Auth($this->request->getPost());
+        if (!$auth->login()) {
+            return $this->response->setJSON($auth->errors())->setStatusCode(400);
+        }
+        return $this->response->setJSON(['message' => 'Login efetuado com sucesso!']);
+    }
+
+    /**
+     * @throws ReflectionException
+     */
     public function logout(): RedirectResponse
     {
         return (new Auth)->logout();

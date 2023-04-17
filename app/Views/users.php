@@ -162,7 +162,7 @@
                                 <div class="invalid-feedback"></div>
                             </div>
                         </div>
-                        <div class="row">
+                        <!--<div class="row">
                             <div class="col-12 col-md mb-3">
                                 <label for="user_geolocation_1" class="form-label">Geolocalização 1</label>
                                 <div class="input-group">
@@ -187,9 +187,9 @@
                                 </div>
                                 <div class="invalid-feedback"></div>
                             </div>
-                        </div>
+                        </div>-->
                         <div class="row align-items-end">
-                            <div class="col-12 col-md-4 mb-3">
+                            <!--<div class="col-12 col-md-4 mb-3">
                                 <label for="user_ip_address_1" class="form-label">Endereço IP 1</label>
                                 <input id="user_ip_address_1" name="endereco_ip1" class="form-control">
                                 <div class="invalid-feedback"></div>
@@ -198,7 +198,7 @@
                                 <label for="user_ip_address_2" class="form-label">Endereço IP 2</label>
                                 <input id="user_ip_address_2" name="endereco_ip2" class="form-control">
                                 <div class="invalid-feedback"></div>
-                            </div>
+                            </div>-->
                             <div class="col-12 col-md-auto mb-3">
                                 <div class="form-check">
                                     <input id="user_collapse_menu_on_start" name="recolher_menu"
@@ -308,13 +308,13 @@
                                 <label for="user_contract" class="form-label">Contrato</label>
                                 <?php /*= form_dropdown('contrato', $contracts, '', 'id="user_contract" class="form-select"') */?>
                                 <div class="invalid-feedback"></div>
-                            </div>-->
+                            </div>
                             <div class="col-12 col-md-2 mb-3">
                                 <label for="user_cost_center" class="form-label">Centro de custo</label>
-                                <?= form_dropdown('centro_custo', $costCenters, '', 'id="user_cost_center" class="form-select"') ?>
+                                <?php /*= form_dropdown('centro_custo', $costCenters, '', 'id="user_cost_center" class="form-select"') */?>
                                 <div class="invalid-feedback"></div>
                             </div>
-                            <!--<div class="col-12 col-md-4 mb-3">
+                            <div class="col-12 col-md-4 mb-3">
                                 <label for="user_legal_entity_code" class="form-label">Código PJ</label>
                                 <input id="user_legal_entity_code" name="codigo_pj" class="form-control">
                                 <div class="invalid-feedback"></div>
