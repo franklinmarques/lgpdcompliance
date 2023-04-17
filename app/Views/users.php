@@ -67,6 +67,10 @@
             <tr class="mt-3">
                 <th>Cód.</th>
                 <th>Nome</th>
+                <th>Unidade</th>
+                <th>Departamento</th>
+                <th>Área</th>
+                <th>Setor</th>
                 <th>Status</th>
                 <th>Nível de acesso</th>
                 <th class="text-center">Ações</th>
@@ -106,13 +110,13 @@
                                 <div class="invalid-feedback"></div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-12 col-md mb-3">
+                        <div class="row">-->
+                            <div class="col-12 col-md-3 mb-3">
                                 <label for="user_cpf" class="form-label">CPF <i class="text-danger">*</i></label>
                                 <input id="user_cpf" name="cpf" class="form-control">
                                 <div class="invalid-feedback"></div>
                             </div>
-                            <div class="col-12 col-md mb-3">
+                            <!--<div class="col-12 col-md mb-3">
                                 <label for="user_rg" class="form-label">RG</label>
                                 <input id="user_rg" name="rg" class="form-control">
                                 <div class="invalid-feedback"></div>
@@ -121,13 +125,13 @@
                                 <label for="user_pis" class="form-label">PIS</label>
                                 <input id="user_pis" name="pis" class="form-control">
                                 <div class="invalid-feedback"></div>
-                            </div>-->
+                            </div>
                             <div class="col-12 col-md-3 mb-3">
                                 <label for="user_cnpj" class="form-label">CNPJ</label>
                                 <input id="user_cnpj" name="cnpj" class="form-control">
                                 <div class="invalid-feedback"></div>
                             </div>
-                            <!--</div>
+                            </div>
                             <div class="row">
                                 <div class="col-6 col-md-2 mb-3">
                                     <label for="user_birth_date" class="form-label">Data de nascimento</label>
@@ -497,10 +501,10 @@
         altInput: true,
         static: true,
     });
-    // Inputmask('999.999.999-99').mask(document.getElementById('user_cpf'));
+    Inputmask('999.999.999-99').mask(document.getElementById('user_cpf'));
     // Inputmask('99.999.999-9').mask(document.getElementById('user_rg'));
     // Inputmask('999.99999.99-9').mask(document.getElementById('user_pis'));
-    Inputmask('99.999.999.9999-99').mask(document.getElementById('user_cnpj'));
+    // Inputmask('99.999.999.9999-99').mask(document.getElementById('user_cnpj'));
     // Inputmask('99999-999').mask(document.getElementById('user_post_code'));
     /*Inputmask({
         mask: '999.999.999,99',
@@ -529,8 +533,8 @@
         },
         columnDefs: [
             {
-                width: '100%',
-                targets: [1]
+                width: '20%',
+                targets: [1, 2, 3, 4, 5]
             },
             {
                 className: 'text-center text-nowrap',
@@ -766,8 +770,7 @@
             data: $('#form_user').serialize(),
             dataType: 'json',
             beforeSend: function () {
-                $('#form_user').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_user').find('div.invalid-feedback').html('');
+                clearErrors('#form_user');
                 $('#btnSaveUser').text('Salvando...').attr('disabled', true);
             },
             success: function (json) {
@@ -775,12 +778,7 @@
                 tableUser.draw();
             },
             error: function (event) {
-                if (event.status === 422) {
-                    Object.entries(event.responseJSON).forEach(([field, message]) => {
-                        $('#form_user').find('[name="' + field + '"]').addClass('is-invalid');
-                        $('#form_user').find('[name="' + field + '"] + div.invalid-feedback').html(message);
-                    });
-                }
+                showErrors('#form_user', event);
             },
             complete: function () {
                 $('#btnSaveUser').text('Salvar').attr('disabled', false);

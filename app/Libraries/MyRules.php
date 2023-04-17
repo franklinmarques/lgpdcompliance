@@ -10,11 +10,8 @@ use Exception;
 class MyRules
 {
 
-    public function valid_cpf(?string $str): bool
+    public function valid_cpf($str): bool
     {
-        if (strlen($str) == 0) {
-            return true;
-        }
         $format1 = preg_match('/^\d{3}\.?\d{3}\.?\d{3}-?\d{2}$/', $str);
         $format2 = preg_match('/^\d{2}\.?\d{3}\.?\d{3}\.\d-?\d{2}$/', $str);
         if (!$format1 && !$format2) {
@@ -37,9 +34,6 @@ class MyRules
 
     public function valid_cnpj(?string $str): bool
     {
-        if (strlen($str) == 0) {
-            return true;
-        }
         if (!preg_match('/^\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}$/', $str)) {
             return false;
         }
@@ -66,17 +60,11 @@ class MyRules
 
     public function valid_rg(?string $str): bool
     {
-        if (strlen($str) == 0) {
-            return true;
-        }
         return preg_match('/^\d{2}\.?\d{3}\.?\d{3}-?\d$/', $str) !== false;
     }
 
     public function valid_pis(?string $str): bool
     {
-        if (strlen($str) == 0) {
-            return true;
-        }
         if (!preg_match('/^\d{3}\.?\d{5}\.?\d{2}-?\d$/', $str)) {
             return false;
         }
@@ -95,9 +83,6 @@ class MyRules
 
     public function valid_cep(?string $str): bool
     {
-        if (strlen($str) == 0) {
-            return true;
-        }
         if (!preg_match('/^\d{5}-?\d{3}/', $str)) {
             return false;
         }

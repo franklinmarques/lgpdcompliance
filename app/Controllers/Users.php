@@ -97,23 +97,31 @@ class Users extends BaseController
 
     public function list(): bool|string
     {
-        $qb = (new UserModel)->builder()->where('id_empresa', session('empresa'));
-//        if ($groupId = $this->request->getPost('group')) {
-//            $qb->where('a.id', $groupId);
-//        }
-//        if ($unitId = $this->request->getPost('unit')) {
-//            $qb->where('b.id', $unitId);
-//        }
+        $qb = (new UserModel)->builder()
+            ->select('a.id, a.nome, b.nome AS unit, c.nome AS department', false)
+            ->select('d.nome AS area, e.nome AS sector, a.status, a.nivel_acesso', false)
+            ->from('usuarios a')
+            ->join('empresa_unidades b', 'b.id = a.id_unidade', 'left')
+            ->join('empresa_departamentos c', 'c.id = a.id_depto', 'left')
+            ->join('empresa_areas d', 'd.id = a.id_area', 'left')
+            ->join('empresa_setores e', 'e.id = a.id_setor', 'left')
+            ->where('a.id_empresa', session('empresa'));
+        if ($groupId = $this->request->getPost('group')) {
+            $qb->where('a.id_grupo', $groupId);
+        }
+        if ($unitId = $this->request->getPost('unit')) {
+            $qb->where('b.id_unidade', $unitId);
+        }
         if ($departmentId = $this->request->getPost('department')) {
-            $qb->where('id_depto', $departmentId);
+            $qb->where('a.id_depto', $departmentId);
         }
         if ($areaId = $this->request->getPost('aera')) {
-            $qb->where('id_area', $areaId);
+            $qb->where('a.id_area', $areaId);
         }
         if ($sectorId = $this->request->getPost('sector')) {
-            $qb->where('id_setor', $sectorId);
+            $qb->where('a.id_setor', $sectorId);
         }
-        $sql = $qb->getCompiledSelect();
+        $sql = $qb->groupBy('a.id')->getCompiledSelect();
         $output = (new DataTables)->query($sql);
         $data = [];
         $status = UserStatusEnum::labels();
@@ -122,6 +130,10 @@ class Users extends BaseController
             $data[] = [
                 $row->id,
                 $row->nome,
+                $row->unit,
+                $row->department,
+                $row->area,
+                $row->sector,
                 $status[$row->status] ?? null,
                 $levelAccess[$row->nivel_acesso] ?? null,
                 '<button class="btn btn-sm btn-primary" onclick="editUser(\'' . url_to('users.edit', intval($row->id)) . '\')" title="Editar usuário(a)"><i class="fa fa-pencil"></i></button>
@@ -278,13 +290,10 @@ class Users extends BaseController
         $data->id_empresa = session('empresa');
         $data->confirmar_senha = (new Auth)->encryptPassword($data->confirmar_senha);
         $model = new UserModel;
+        $model->setValidationRule('cpf', 'required|valid_cpf');
         $model->setValidationRule('confirmar_senha', 'required_with[senha,confirmar_senha]|matches[senha]');
-        if (!$model->validate($data)) {
-            return $this->response->setJSON($model->errors())->setStatusCode(422);
-        }
-        $model->skipValidation();
         if (!$model->insert($data)) {
-            return $this->response->setJSON($model->errors())->setStatusCode(500);
+            return $this->response->setJSON($model->errors())->setStatusCode(422);
         }
         return $this->response->setJSON(['message' => 'Usuário(a) cadastrado(a) com sucesso'])->setStatusCode(201);
     }
@@ -296,18 +305,15 @@ class Users extends BaseController
     {
         $data = new User($this->request->getRawInput());
         $model = new UserModel;
+        $model->setValidationRule('cpf', 'required|valid_cpf');
         if (strlen($data->senha) > 0) {
             $data->confirmar_senha = (new Auth)->encryptPassword($data->confirmar_senha);
             $model->setValidationRule('confirmar_senha', 'required_with[senha,confirmar_senha]|matches[senha]');
         } else {
             unset($data->senha);
         }
-        if (!$model->validate($data)) {
-            return $this->response->setJSON($model->errors())->setStatusCode(422);
-        }
-        $model->skipValidation();
         if (!$model->update($id, $data)) {
-            return $this->response->setJSON($model->errors())->setStatusCode(500);
+            return $this->response->setJSON($model->errors())->setStatusCode(422);
         }
         return $this->response->setJSON(['message' => 'Usuário(a) atualizado(a) com sucesso']);
     }
