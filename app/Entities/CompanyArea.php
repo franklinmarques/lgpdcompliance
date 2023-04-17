@@ -3,6 +3,7 @@
 namespace App\Entities;
 
 use App\Models\CompanyDepartmentModel;
+use App\Models\CompanySectorModel;
 use CodeIgniter\Entity\Entity;
 
 /**
@@ -10,6 +11,8 @@ use CodeIgniter\Entity\Entity;
  * @property int $id_departamento
  * @property string $nome
  * @property string|null $responsavel
+ * @property CompanyDepartment|CompanyDepartment[]|null $department
+ * @property CompanySector[] $sectors
  */
 class CompanyArea extends Entity
 {
@@ -24,6 +27,11 @@ class CompanyArea extends Entity
 
     public function getDepartment(): object|array|null
     {
-        return (new CompanyDepartmentModel)->find($this->attributes['id_departamento'] ?? null);
+        return (new CompanyDepartmentModel)->find($this->id_departamento);
+    }
+
+    public function getSectors(): array
+    {
+        return (new CompanySectorModel)->where('id_area', $this->id)->findAll();
     }
 }

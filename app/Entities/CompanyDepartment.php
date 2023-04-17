@@ -2,6 +2,7 @@
 
 namespace App\Entities;
 
+use App\Models\CompanyAreaModel;
 use App\Models\CompanyUnitModel;
 use CodeIgniter\Entity\Entity;
 
@@ -10,6 +11,8 @@ use CodeIgniter\Entity\Entity;
  * @property int $id_unidade
  * @property string $nome
  * @property string|null $responsavel
+ * @property CompanyUnit|CompanyUnit[]|null $unit
+ * @property CompanyArea[] $areas
  */
 class CompanyDepartment extends Entity
 {
@@ -24,6 +27,11 @@ class CompanyDepartment extends Entity
 
     public function getUnit(): object|array|null
     {
-        return (new CompanyUnitModel)->find($this->attributes['id_unidade'] ?? null);
+        return (new CompanyUnitModel)->find($this->id_unidade);
+    }
+
+    public function getAreas(): array
+    {
+        return (new CompanyAreaModel)->where('id_departamento', $this->id)->findAll();
     }
 }

@@ -274,7 +274,6 @@
         });
     }
 
-
     function deleteMember(url, label) {
         confirmDeletion('Deseja remover o membro de comitê de compliance "' + label + '"?', () => {
             $.ajax({

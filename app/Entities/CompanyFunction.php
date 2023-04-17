@@ -10,6 +10,7 @@ use CodeIgniter\Entity\Entity;
  * @property int $id_cargo
  * @property string $nome
  * @property int|null $ocupacao_cbo
+ * @property CompanyOffice|CompanyOffice[]|null $office
  */
 class CompanyFunction extends Entity
 {
@@ -19,6 +20,6 @@ class CompanyFunction extends Entity
 
     public function getOffice(): object|array|null
     {
-        return (new CompanyOfficeModel)->find($this->attributes['id_cargo'] ?? null);
+        return (new CompanyOfficeModel)->find($this->id_cargo);
     }
 }

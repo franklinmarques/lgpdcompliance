@@ -288,7 +288,7 @@ class User extends Entity implements AuthEntityInterface
 
     public function setRg(?string $value): static
     {
-        $this->attributes['rg'] = preg_replace('/[^0-9]/', '', $value);
+        $this->attributes['rg'] = preg_replace('/[^0-9xX]/', '', $value);
         return $this;
     }
 

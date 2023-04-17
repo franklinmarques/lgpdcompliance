@@ -10,6 +10,7 @@ use CodeIgniter\Entity\Entity;
  * @property int $id_area
  * @property string $nome
  * @property string|null $cnpj
+ * @property CompanyArea|CompanyArea[]|null $area
  */
 class CompanySector extends Entity
 {
@@ -25,6 +26,6 @@ class CompanySector extends Entity
 
     public function getArea(): object|array|null
     {
-        return (new CompanyAreaModel)->find($this->attributes['id_area'] ?? null);
+        return (new CompanyAreaModel)->find($this->id_area);
     }
 }

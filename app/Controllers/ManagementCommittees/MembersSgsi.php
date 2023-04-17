@@ -115,7 +115,7 @@ class MembersSgsi extends BaseController
             $users->where('id_unidade', $unitId);
         }
         if ($departmentId) {
-            $users->where('id_departamento', $departmentId);
+            $users->where('id_depto', $departmentId);
         }
         if ($areaId) {
             $users->where('id_area', $areaId);

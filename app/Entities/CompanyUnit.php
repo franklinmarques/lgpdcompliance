@@ -2,6 +2,7 @@
 
 namespace App\Entities;
 
+use App\Models\CompanyDepartmentModel;
 use App\Models\CompanyGroupModel;
 use CodeIgniter\Entity\Entity;
 
@@ -10,6 +11,8 @@ use CodeIgniter\Entity\Entity;
  * @property int $id_grupo
  * @property string $nome
  * @property string|null $responsavel
+ * @property CompanyGroup|CompanyGroup[]|null $group
+ * @property CompanyDepartment[] $departments
  */
 class CompanyUnit extends Entity
 {
@@ -24,6 +27,11 @@ class CompanyUnit extends Entity
 
     public function getGroup(): object|array|null
     {
-        return (new CompanyGroupModel)->find($this->attributes['id_grupo'] ?? null);
+        return (new CompanyGroupModel)->find($this->id_grupo);
+    }
+
+    public function getDepartments(): array
+    {
+        return (new CompanyDepartmentModel)->where('id_unidade', $this->id)->findAll();
     }
 }

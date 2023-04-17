@@ -2,12 +2,14 @@
 
 namespace App\Entities;
 
+use App\Models\CompanyUnitModel;
 use CodeIgniter\Entity\Entity;
 
 /**
  * @property int $id
  * @property int $id_empresa
  * @property string $nome
+ * @property CompanyUnit[] $units
  */
 class CompanyGroup extends Entity
 {
@@ -18,4 +20,9 @@ class CompanyGroup extends Entity
         'id_empresa' => 'int',
         'nome' => 'string',
     ];
+
+    public function getUnits(): array
+    {
+        return (new CompanyUnitModel)->where('id_grupo', $this->id)->findAll();
+    }
 }
