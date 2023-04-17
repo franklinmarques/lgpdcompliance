@@ -126,14 +126,14 @@
                                 <input id="user_cnpj" name="cnpj" class="form-control">
                                 <div class="invalid-feedback"></div>
                             </div>
-                        <!--</div>
-                        <div class="row">
-                            <div class="col-6 col-md-2 mb-3">
-                                <label for="user_birth_date" class="form-label">Data de nascimento</label>
-                                <input name="data_nascimento" id="user_birth_date"
-                                       class="form-control flatpickr text-center">
-                                <div class="invalid-feedback"></div>
-                            </div>-->
+                            <!--</div>
+                            <div class="row">
+                                <div class="col-6 col-md-2 mb-3">
+                                    <label for="user_birth_date" class="form-label">Data de nascimento</label>
+                                    <input name="data_nascimento" id="user_birth_date"
+                                           class="form-control flatpickr text-center">
+                                    <div class="invalid-feedback"></div>
+                                </div>-->
                             <div class="col-6 col-md-auto mb-3">
                                 <label for="user_gender" class="form-label">Sexo</label>
                                 <?= form_dropdown('sexo', $genders, '', 'id="user_gender" class="form-select"') ?>
@@ -255,7 +255,7 @@
                         <div class="row">
                             <div class="col-auto mb-3">
                                 <label for="user_state_id" class="form-label">U. F.</label>
-                                <?php /*= form_dropdown('id_estado', $states, '', 'id="user_state_id" class="form-select" onchange="getCities()"') */?>
+                                <?php /*= form_dropdown('id_estado', $states, '', 'id="user_state_id" class="form-select" onchange="getCities()"') */ ?>
                                 <div class="invalid-feedback"></div>
                             </div>
                             <div class="col-12 col-md mb-3">
@@ -302,16 +302,16 @@
                                 <?= form_dropdown('tipo_vinculo', $bondTypes, '', 'id="user_bond_type" class="form-select"') ?>
                                 <div class="invalid-feedback"></div>
                             </div>
-                        <!--</div>
-                        <div class="row">-->
+                            <!--</div>
+                            <div class="row">-->
                             <!--<div class="col-12 col-md mb-3">
                                 <label for="user_contract" class="form-label">Contrato</label>
-                                <?php /*= form_dropdown('contrato', $contracts, '', 'id="user_contract" class="form-select"') */?>
+                                <?php /*= form_dropdown('contrato', $contracts, '', 'id="user_contract" class="form-select"') */ ?>
                                 <div class="invalid-feedback"></div>
                             </div>
                             <div class="col-12 col-md-2 mb-3">
                                 <label for="user_cost_center" class="form-label">Centro de custo</label>
-                                <?php /*= form_dropdown('centro_custo', $costCenters, '', 'id="user_cost_center" class="form-select"') */?>
+                                <?php /*= form_dropdown('centro_custo', $costCenters, '', 'id="user_cost_center" class="form-select"') */ ?>
                                 <div class="invalid-feedback"></div>
                             </div>
                             <div class="col-12 col-md-4 mb-3">
@@ -323,10 +323,7 @@
                         <div class="row">
                             <div class="col-12 col-md mb-3">
                                 <label for="user_group_id" class="form-label">Grupo</label>
-                                <select id="user_group_id" name="id_grupo" class="form-select"
-                                        onchange="editStructures()">
-                                    <option value="">selecione...</option>
-                                </select>
+                                <?= form_dropdown('id_grupo', ['' => 'selecione...'] + $groups, '', 'id="user_group_id" onchange="editStructures()" class="form-select"'); ?>
                                 <div class="invalid-feedback"></div>
                             </div>
                             <div class="col-12 col-md mb-3">
@@ -339,7 +336,7 @@
                             </div>
                             <div class="col-12 col-md mb-3">
                                 <label for="user_department_id" class="form-label">Departamento</label>
-                                <select id="user_department_id" name="id_departamento" class="form-select"
+                                <select id="user_department_id" name="id_depto" class="form-select"
                                         onchange="editStructures()">
                                     <option value="">selecione...</option>
                                 </select>
@@ -459,7 +456,7 @@
                             </div>
                             <div class="col-12 col-md-auto mb-3">
                                 <label for="user_bank_account_type" class="form-label">Tipo de conta</label>
-                                <?php /*= form_dropdown('tipo_conta_bancaria', $bankAccountTypes, '', 'id="user_bank_account_type" class="form-select"') */?>
+                                <?php /*= form_dropdown('tipo_conta_bancaria', $bankAccountTypes, '', 'id="user_bank_account_type" class="form-select"') */ ?>
                                 <div class="invalid-feedback"></div>
                             </div>
                         </div>
@@ -473,7 +470,7 @@
                             <div class="col-12 col-md-auto mb-3">
                                 <label for="user_bank_account_phisical_person" class="form-label">Pessoa da
                                     conta</label>
-                                <?php /*= form_dropdown('pessoa_conta_bancaria', $bankAccountPersons, '', 'id="user_bank_account_phisical_person" class="form-select"') */?>
+                                <?php /*= form_dropdown('pessoa_conta_bancaria', $bankAccountPersons, '', 'id="user_bank_account_phisical_person" class="form-select"') */ ?>
                                 <div class="invalid-feedback"></div>
                             </div>
                         </div>
@@ -555,8 +552,11 @@
                 $('#clearFilter').prop('disabled', true);
             },
             success: function (json) {
-                $.each(json, function (key, value) {
+                $.each(json.search, function (key, value) {
                     $('#users_search [name="' + key + '"]').html($(value).html());
+                });
+                $.each(json.form, function (key, value) {
+                    $('#form_user [name="' + key + '"]').html($(value).html());
                 });
                 tableUser.draw();
             },

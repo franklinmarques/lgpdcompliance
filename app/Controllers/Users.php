@@ -58,31 +58,45 @@ class Users extends BaseController
 
     public function updateFilters(): bool|string
     {
+        $groups = (new CompanyGroupModel)
+            ->where('id_empresa', session('empresa'))
+            ->orderBy('nome', 'asc')
+            ->findAll();
+        $groups = array_column($groups, 'nome', 'id');
         $units = (new CompanyUnitModel)
             ->where('id_grupo', $this->request->getGet('group'))
             ->orderBy('nome', 'asc')
             ->findAll();
-        $units = ['' => 'Todas'] + array_column($units, 'nome', 'id');
+        $units = array_column($units, 'nome', 'id');
         $departments = (new CompanyDepartmentModel)
             ->where('id_unidade', $this->request->getGet('unit'))
             ->orderBy('nome', 'asc')
             ->findAll();
-        $departments = ['' => 'Todos'] + array_column($departments, 'nome', 'id');
+        $departments = array_column($departments, 'nome', 'id');
         $areas = (new CompanyAreaModel)
             ->where('id_departamento', $this->request->getGet('department'))
             ->orderBy('nome', 'asc')
             ->findAll();
-        $areas = ['' => 'Todas'] + array_column($areas, 'nome', 'id');
+        $areas = array_column($areas, 'nome', 'id');
         $sectors = (new CompanySectorModel)
             ->where('id_area', $this->request->getGet('area'))
             ->orderBy('nome', 'asc')
             ->findAll();
-        $sectors = ['' => 'Todos'] + array_column($sectors, 'nome', 'id');
+        $sectors = array_column($sectors, 'nome', 'id');
         $data = [
-            'unit' => form_dropdown('', $units, $this->request->getGet('unit')),
-            'department' => form_dropdown('', $departments, $this->request->getGet('department')),
-            'area' => form_dropdown('', $areas, $this->request->getGet('area')),
-            'sector' => form_dropdown('', $sectors, $this->request->getGet('sector')),
+            'search' => [
+                'unit' => form_dropdown('', ['' => 'Todas'] + $units, $this->request->getGet('unit')),
+                'department' => form_dropdown('', ['' => 'Todos'] + $departments, $this->request->getGet('department')),
+                'area' => form_dropdown('', ['' => 'Todas'] + $areas, $this->request->getGet('area')),
+                'sector' => form_dropdown('', ['' => 'Todos'] + $sectors, $this->request->getGet('sector')),
+            ],
+            'form' => [
+                'id_grupo' => form_dropdown('', ['' => 'selecione...'] + $groups, $this->request->getGet('group')),
+                'id_unidade' => form_dropdown('', ['' => 'selecione...'] + $units, $this->request->getGet('unit')),
+                'id_depto' => form_dropdown('', ['' => 'selecione...'] + $departments, $this->request->getGet('department')),
+                'id_area' => form_dropdown('', ['' => 'selecione...'] + $areas, $this->request->getGet('area')),
+                'id_setor' => form_dropdown('', ['' => 'selecione...'] + $sectors, $this->request->getGet('sector')),
+            ],
         ];
         return json_encode($data);
     }
