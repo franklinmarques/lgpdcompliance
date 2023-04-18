@@ -131,7 +131,7 @@ class User extends Entity implements AuthEntityInterface
         'municipio' => '?string',
         'local_trabalho' => '?string',
         'id_grupo' => '?int',
-        'id_unidades' => '?int',
+        'id_unidade' => '?int',
         'id_depto' => '?int',
         'id_area' => '?int',
         'id_setor' => '?int',

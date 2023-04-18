@@ -152,53 +152,35 @@ class Users extends BaseController
             return view('errors/html/error_400', ['message' => 'Usuário(a) não encontrado(a).']);
         }
         unset($user->senha);
-        $groups = (new CompanyGroupModel)
-            ->where('id_empresa', session('empresa'))
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $groups = ['' => 'selecione...'] + array_column($groups, 'nome', 'id');
-        $units = (new CompanyUnitModel)
-            ->where('id_grupo', $user->id_grupo)
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $units = ['' => 'selecione...'] + array_column($units, 'nome', 'id');
-        $departments = (new CompanyDepartmentModel)
-            ->where('id_unidade', $user->id_unidade)
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $departments = ['' => 'selecione...'] + array_column($departments, 'nome', 'id');
-        $areas = (new CompanyAreaModel)
-            ->where('id_departamento', $user->id_depto)
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $areas = ['' => 'selecione...'] + array_column($areas, 'nome', 'id');
-        $sectors = (new CompanySectorModel)
-            ->where('id_area', $user->id_area)
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $sectors = ['' => 'selecione...'] + array_column($sectors, 'nome', 'id');
-        $offices = (new CompanyOfficeModel)
-            ->where('id_empresa', session('empresa'))
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $offices = ['' => 'selecione...'] + array_column($offices, 'nome', 'id');
-        $functions = (new CompanyFunctionModel)
-            ->where('id_cargo', $user->id_cargo)
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $functions = ['' => 'selecione...'] + array_column($functions, 'nome', 'id');
+
+        $group = new CompanyGroup(['id' => $user->id_grupo]);
+        $unit = new CompanyUnit(['id' => $group->id ? $user->id_unidade : null]);
+        $department = new CompanyDepartment(['id' => $unit->id ? $user->id_depto : null]);
+        $area = new CompanyArea(['id' => $department->id ? $user->id_area : null]);
+        $office = new CompanyOffice(['id' => $user->id_cargo]);
+
+        $units = array_column($group->units, 'nome', 'id');
+        $departments = array_column($unit->departments, 'nome', 'id');
+        $areas = array_column($department->areas, 'nome', 'id');
+        $sectors = array_column($area->sectors, 'nome', 'id');
+        $functions = array_column($office->functions, 'nome', 'id');
+
+        asort($units);
+        asort($departments);
+        asort($areas);
+        asort($sectors);
+        asort($functions);
+
         $state = (new FederativeUnitModel)->where('cod_uf', $user->id_estado)->first();
         $cities = ['' => 'selecione...'];
         if (!is_null($state)) {
             $cities += array_column($state->getCities(), 'municipio', 'cod_mun');
         }
-        $user->dropdown = [
-            'id_grupo' => form_dropdown('', $groups, $user->id_grupo),
+        $user->dropdowns = [
             'id_unidade' => form_dropdown('', $units, $user->id_unidade),
             'id_depto' => form_dropdown('', $departments, $user->id_depto),
             'id_area' => form_dropdown('', $areas, $user->id_area),
             'id_setor' => form_dropdown('', $sectors, $user->id_setor),
-            'id_cargo' => form_dropdown('', $offices, $user->id_cargo),
             'id_funcao' => form_dropdown('', $functions, $user->id_funcao),
             'id_cidade' => form_dropdown('', $cities, $user->id_cidade),
         ];
