@@ -23,90 +23,22 @@
                     class="fa fa-plus"></i> Nova norma
             </button>
         </div>
-        <div class="row my-3" id="requirement_add_button">
-            <div class="col-1">
-                <label for="staticEmail2" class="visually-hidden">Norma</label>
-                <input type="text" readonly class="form-control-plaintext" id="staticEmail2" value="Norma">
-            </div>
-            <div class="col-4">
-                <label for="search_standard_id" class="visually-hidden">Norma</label>
-                <?= form_dropdown('standard_id', ['' => 'Todos'] + $standards, '', 'id="search_standard_id" onchange="tableRequirement.draw()" class="form-select"'); ?>
-            </div>
-            <div class="col-auto">
-                <button id="new_requirement" class="btn btn-primary" onclick="addRequirement()"><i
-                        class="fa fa-plus"></i>
-                    Novo requisito
-                </button>
-            </div>
-        </div>
-        <ul class="nav nav-tabs nav-justified mt-4" id="myTab" role="tablist">
-            <li class="nav-item" role="presentation">
-                <button class="nav-link fw-bold active" id="standards-tab" data-bs-toggle="tab"
-                        data-bs-target="#standards-tab-pane" type="button" role="tab"
-                        aria-controls="standards-tab-pane" aria-selected="true">
-                    Normas
-                </button>
-            </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link fw-bold" id="requirements-tab" data-bs-toggle="tab"
-                        data-bs-target="#requirements-tab-pane"
-                        type="button" role="tab" aria-controls="requirements-tab-pane" aria-selected="false">
-                    Requisitos
-                </button>
-            </li>
-        </ul>
-        <div class="tab-content mt-4" id="myTabContent">
-            <div class="tab-pane show standards-tab-pane active" id="standards-tab-pane" role="tabpanel"
-                 aria-labelledby="standards-tab" tabindex="0">
-                <!--<div class="row-cols-auto my-3">
-                    <button id="new_standard" class="btn btn-primary" onclick="addStandard()"><i
-                            class="fa fa-plus"></i> Nova norma
-                    </button>
-                </div>-->
-                <table id="table_standards" class="table table-bordered table-sm mt-5 w-100">
-                    <thead>
-                    <tr class="mt-3">
-                        <th>Norma</th>
-                        <th>Descritivo</th>
-                        <th>Classificação</th>
-                        <th>Norma legislativa</th>
-                        <th>Departamento responsável</th>
-                        <th class="text-center">Ações</th>
-                    </tr>
-                    </thead>
-                </table>
-            </div>
-            <div class="tab-pane requirements-tab-pane" id="requirements-tab-pane" role="tabpanel"
-                 aria-labelledby="legal_base-tab" tabindex="0">
-                <!--<div class="row row-cols-lg-auto g-3 align-items-center">
-                    <label for="search_standard_id" class="col-12 form-label">Norma <i class="text-danger">*</i></label>
-                    <div class="col-12">
-                        <?php /*= form_dropdown('standard_id', ['' => 'Todos'] + $standards, '', 'id="search_standard_id" onchange="tableRequirement.draw()" class="form-select"'); */ ?>
-                        <div class="invalid-feedback"></div>
-                    </div>
-                    <div class="col-12">
-                        <button id="new_requirement" class="btn btn-primary" onclick="addRequirement()"><i
-                                class="fa fa-plus"></i>
-                            Novo requisito
-                        </button>
-                    </div>
-                </div>-->
-                <table id="table_requirements" class="table table-bordered table-sm mt-5 w-100">
-                    <thead>
-                    <tr class="mt-3">
-                        <th>Norma</th>
-                        <th>Requisito</th>
-                        <th>N&ordm; Requisito</th>
-                        <th>Classificação</th>
-                        <th>Controle aplicável?</th>
-                        <th>Registro aplicável?</th>
-                        <th>Detalhes</th>
-                        <th class="text-center">Ações</th>
-                    </tr>
-                    </thead>
-                </table>
-            </div>
-        </div>
+        <table id="table_standards" class="table table-bordered table-sm mt-5 w-100">
+            <thead>
+            <tr class="mt-3">
+                <th colspan="5" class="text-center">Norma</th>
+                <th colspan="2" class="text-center">Requisito</th>
+            <tr class="mt-3">
+                <th>Nome</th>
+                <th>Descritivo</th>
+                <th>Classificação</th>
+                <th>Norma legislativa</th>
+                <th class="text-center">Ações</th>
+                <th>Nome</th>
+                <th class="text-center">Ações</th>
+            </tr>
+            </thead>
+        </table>
     </div>
 </section>
 <?= $this->endSection() ?>
@@ -242,16 +174,6 @@
     const modalStandard = new bootstrap.Modal(document.getElementById('modal_standard'));
     const modalRequirement = new bootstrap.Modal(document.getElementById('modal_requirement'));
 
-    const triggerTabList = document.querySelectorAll('#myTab button');
-    triggerTabList.forEach(triggerEl => {
-        triggerEl.addEventListener('shown.bs.tab', event => {
-            const elem1 = document.getElementById(event.target.id.replace('s-tab', '_add_button'));
-            const elem2 = document.getElementById(event.relatedTarget.id.replace('s-tab', '_add_button'));
-            // elem1.style.display = 'block';
-            // elem2.style.display = 'none';
-        });
-    });
-
     const tableStandard = new DataTable('#table_standards', {
         info: true,
         processing: true,
@@ -265,10 +187,11 @@
             url: '<?= url_to('normative_structure.list_standards') ?>',
             type: 'POST'
         },
+        rowsGroup: [4, 0, 1, 2, 3, 6, 4, 5],
         columnDefs: [
             {
                 width: '30%',
-                targets: [0, 4]
+                targets: [0, 5]
             },
             {
                 width: '40%',
@@ -288,54 +211,7 @@
             },
             {
                 className: 'text-nowrap',
-                targets: [-1],
-                orderable: false,
-                searchable: false
-            }
-        ]
-    });
-
-    const tableRequirement = new DataTable('#table_requirements', {
-        info: true,
-        processing: true,
-        serverSide: true,
-        order: [],
-        iDisplayLength: -1,
-        bLengthChange: false,
-        searching: false,
-        paging: false,
-        ajax: {
-            url: '<?= url_to('normative_structure.list_requirements') ?>',
-            type: 'POST',
-            data: function (d) {
-                d.standard_id = $('#search_standard_id').val();
-                return d;
-            }
-        },
-        columnDefs: [
-            {
-                width: '30%',
-                targets: [0, 1]
-            },
-            {
-                width: '40%',
-                targets: [6]
-            },
-            {
-                mRender: function (data) {
-                    if (data === '1') {
-                        data = '<i class="fa fa-check fw-bolder text-success"></i>';
-                    } else if (data === '0') {
-                        data = '<span class="fa fa-times fw-bolder text-danger"></span>';
-                    }
-                    return data;
-                },
-                className: 'text-center',
-                targets: [3, 4, 5]
-            },
-            {
-                className: 'text-nowrap',
-                targets: [-1],
+                targets: [-1, -3],
                 orderable: false,
                 searchable: false
             }
@@ -354,17 +230,31 @@
         modalStandard.show();
     }
 
-    function addRequirement() {
-        save_method = 'add';
-        $('#form_requirement')[0].reset();
-        $('#form_requirement').find('input, select, textarea').removeClass('is-invalid');
-        $('#form_requirement').find('div.invalid-feedback').html('');
-        $('#form_requirement [name="id_norma"]').val($('#search_standard_id').val());
-        $('#form_requirement.form-group').removeClass('has-error');
-        $('#form_requirement .help-block').empty();
-        $('#modal_requirement .modal-title').text('Adicionar novo requisito');
-        requirementId = '';
-        modalRequirement.show();
+    function addRequirement(standardId) {
+        $.ajax({
+            url: '<?= url_to('normative_structure.new_requirement') ?>',
+            type: 'GET',
+            dataType: 'json',
+            data: {
+                standard_id: standardId
+            },
+            beforeSend: function () {
+                save_method = 'add';
+                $('#form_requirement')[0].reset();
+                $('#form_requirement [name="id"]').val('');
+                $('#form_requirement').find('input, select, textarea').removeClass('is-invalid');
+                $('#form_requirement').find('div.invalid-feedback').html('');
+                $('#form_requirement.form-group').removeClass('has-error');
+                $('#form_requirement .help-block').empty();
+                $('#modal_requirement .combo_nivel1').hide();
+                $('#modal_requirement .modal-title').text('Adicionar novo requisito');
+            },
+            success: function (json) {
+                $('#standard_id').html($(json.standards).html());
+                requirementId = '';
+                modalRequirement.show();
+            }
+        });
     }
 
     function editStandard(url) {
@@ -389,6 +279,7 @@
                         $('#form_standard [name="' + key + '"][value="' + value + '"]').prop('checked', value === 1);
                     }
                 });
+                $('#standard_id').html($(json.standards).html());
                 $('#modal_standard .modal-title').text('Editar norma');
                 modalStandard.show();
             }
@@ -483,7 +374,7 @@
             },
             success: function () {
                 modalRequirement.hide();
-                tableRequirement.draw();
+                tableStandard.draw();
             },
             error: function (event) {
                 if (event.status === 422) {
@@ -520,7 +411,7 @@
                 type: 'DELETE',
                 dataType: 'json',
                 success: function () {
-                    tableRequirement.draw();
+                    tableStandard.draw();
                 }
             });
         })

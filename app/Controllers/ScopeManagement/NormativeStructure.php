@@ -32,21 +32,33 @@ class NormativeStructure extends BaseController
         $qb = db_connect()
             ->table('empresa_normas a')
             ->select('a.nome, a.descricao, a.classificacao_obrigatoria')
-            ->select('a.norma_legislativa, b.nome AS departamento_responsavel, a.id')
+            ->select('a.norma_legislativa, a.id, c.nome AS requisito, c.id AS id_requisito')
             ->join('empresa_departamentos b', 'b.id = a.id_departamento_responsavel', 'left')
+            ->join('empresa_requisitos c', 'c.id_norma = a.id', 'left')
             ->where('a.id_empresa', session('empresa'));
         $sql = $qb->getCompiledSelect();
         $output = (new DataTables)->query($sql);
         $data = [];
         foreach ($output->data as $row) {
+            $btnStandards = '<button class="btn btn-sm btn-primary" onclick="editStandard(\'' . url_to('normative_structure.edit_standard', intval($row->id)) . '\')" title="Editar norma"><i class="fa fa-pencil"></i></button>
+                             <button class="btn btn-sm btn-danger" onclick="deleteStandard(\'' . url_to('normative_structure.delete_standard', intval($row->id)) . '\',\'' . $row->nome . '\')" title="Excluir norma"><i class="fa fa-trash"></i></button>
+                             <button class="btn btn-sm btn-primary" onclick="addRequirement(\'' . intval($row->id) . '\')" title="Novo requisito"><i class="fa fa-plus"></i> Requisito</button>';
+            if ($row->id_requisito) {
+                $btnRequirements = '<button class="btn btn-sm btn-primary" onclick="editRequirement(\'' . url_to('normative_structure.edit_requirement', intval($row->id_requisito)) . '\')" title="Editar requisito"><i class="fa fa-pencil"></i></button>
+                                    <button class="btn btn-sm btn-danger" onclick="deleteRequirement(\'' . url_to('normative_structure.delete_requirement', intval($row->id_requisito)) . '\',\'' . $row->requisito . '\')" title="Excluir requisito"><i class="fa fa-trash"></i></button>';
+            } else {
+                $btnRequirements = '<button class="btn btn-sm btn-primary disabled" title="Editar requisito"><i class="fa fa-pencil"></i></button>
+                                    <button class="btn btn-sm btn-danger disabled" title="Excluir requisito"><i class="fa fa-trash"></i></button>';
+            }
+
             $data[] = [
                 $row->nome,
                 $row->descricao,
                 $row->classificacao_obrigatoria,
                 $row->norma_legislativa,
-                $row->departamento_responsavel,
-                '<button class="btn btn-sm btn-primary" onclick="editStandard(\'' . url_to('normative_structure.edit_standard', intval($row->id)) . '\')" title="Editar norma"><i class="fa fa-pencil"></i></button>
-                 <button class="btn btn-sm btn-danger" onclick="deleteStandard(\'' . url_to('normative_structure.delete_standard', intval($row->id)) . '\',\'' . $row->nome . '\')" title="Excluir norma"><i class="fa fa-trash"></i></button>',
+                $btnStandards,
+                $row->requisito,
+                $btnRequirements,
             ];
         }
         $output->data = $data;
@@ -68,6 +80,10 @@ class NormativeStructure extends BaseController
         $output = (new DataTables)->query($sql);
         $data = [];
         foreach ($output->data as $row) {
+            $btnStandards = '<button class="btn btn-sm btn-primary" onclick="editRequirement(\'' . url_to('normative_structure.edit_requirement', intval($row->id)) . '\')" title="Editar requisito"><i class="fa fa-pencil"></i></button>
+                 <button class="btn btn-sm btn-danger" onclick="deleteRequirement(\'' . url_to('normative_structure.delete_requirement', intval($row->id)) . '\',\'' . $row->nome . '\')" title="Excluir requisito"><i class="fa fa-trash"></i></button>';
+            $btnRequirements = '<button class="btn btn-sm btn-primary" onclick="editRequirement(\'' . url_to('normative_structure.edit_requirement', intval($row->id)) . '\')" title="Editar requisito"><i class="fa fa-pencil"></i></button>
+                 <button class="btn btn-sm btn-danger" onclick="deleteRequirement(\'' . url_to('normative_structure.delete_requirement', intval($row->id)) . '\',\'' . $row->nome . '\')" title="Excluir requisito"><i class="fa fa-trash"></i></button>';
             $data[] = [
                 $row->norma,
                 $row->nome,
@@ -84,6 +100,17 @@ class NormativeStructure extends BaseController
         return json_encode($output);
     }
 
+    public function newRequirement(): false|string
+    {
+        $standards = (new CompanyStandardModel)
+            ->where('id_empresa', session('empresa'))
+            ->orderBy('nome')->findAll();
+        $standards = ['' => 'selecione...'] + array_column($standards, 'nome', 'id');
+        return json_encode([
+            'standards' => form_dropdown('', $standards, $this->request->getGet('standard_id')),
+        ]);
+    }
+
     public function editStandard($id): bool|string
     {
         $data = (new CompanyStandardModel)->find($id);
@@ -93,6 +120,11 @@ class NormativeStructure extends BaseController
     public function editRequirement($id): bool|string
     {
         $data = (new CompanyRequirementModel)->find($id);
+        $standards = (new CompanyStandardModel)
+            ->where('id_empresa', session('empresa'))
+            ->orderBy('nome')->findAll();
+        $standards = ['' => 'selecione...'] + array_column($standards, 'nome', 'id');
+        $data->standards = form_dropdown('', $standards, $id);
         return json_encode($data);
     }
 

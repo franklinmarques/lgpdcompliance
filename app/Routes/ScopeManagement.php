@@ -95,6 +95,7 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
         $routes->post('listar-normas', [NormativeStructure::class, 'listStandards'], ['as' => 'normative_structure.list_standards']);
         $routes->post('listar-requisitos', [NormativeStructure::class, 'listRequirements'], ['as' => 'normative_structure.list_requirements']);
         $routes->get('norma/editar/(:num)', [NormativeStructure::class, 'editStandard'], ['as' => 'normative_structure.edit_standard']);
+        $routes->get('requisito/novo', [NormativeStructure::class, 'newRequirement'], ['as' => 'normative_structure.new_requirement']);
         $routes->get('requisito/editar/(:num)', [NormativeStructure::class, 'editRequirement'], ['as' => 'normative_structure.edit_requirement']);
         $routes->post('norma/add', [NormativeStructure::class, 'createStandard'], ['as' => 'normative_structure.create_standard']);
         $routes->post('requisito/add', [NormativeStructure::class, 'createRequirement'], ['as' => 'normative_structure.create_requirement']);
