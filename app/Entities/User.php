@@ -114,7 +114,7 @@ use CodeIgniter\I18n\Time;
  * @property Time|null $updated_at
  * @property Time|null $deleted_at
  */
-class User extends Entity implements AuthEntityInterface
+class User extends AbstractEntity implements AuthEntityInterface
 {
     protected $casts = [
         'id' => 'int',
@@ -165,7 +165,7 @@ class User extends Entity implements AuthEntityInterface
         'id_estado' => '?int',
         'cep' => '?string',
         'telefone' => '?string',
-        'telefones' => '?json',
+        'telefones' => '?string-json',
         'email' => 'string',
         'senha' => 'string',
         'token' => 'string',

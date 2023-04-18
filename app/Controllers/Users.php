@@ -286,6 +286,7 @@ class Users extends BaseController
     public function update($id): ResponseInterface
     {
         $data = new User($this->request->getRawInput());
+        var_dump($data->telefones);exit;
         $model = new UserModel;
         $model->setValidationRule('cpf', 'required|valid_cpf');
         if (strlen($data->senha) > 0) {

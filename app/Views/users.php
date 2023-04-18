@@ -277,7 +277,8 @@
                             </div>-->
                             <div class="col-12 col-md-5 mb-3">
                                 <label for="user_phones" class="form-label">Telefones</label>
-                                <input name="telefones" id="user_phones" class="form-control tags" data-role="tagsinput">
+                                <input name="telefones" id="user_phones" class="form-control tags"
+                                       data-role="tagsinput">
                                 <div class="invalid-feedback"></div>
                             </div>
                         </div>
@@ -511,7 +512,9 @@
         rightAlign: true,
     }).mask(document.getElementById('user_transport_voucher_value'));*/
 
-    const tagify = new Tagify(document.getElementById('user_phones'));
+    const tagify = new Tagify(document.getElementById('user_phones'), {
+        originalInputValueFormat: valuesArr => JSON.stringify(valuesArr.map(item => item.value))
+    });
 
     const modalUser = new bootstrap.Modal(document.getElementById('modal_user'));
 

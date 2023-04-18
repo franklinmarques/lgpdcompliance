@@ -2,6 +2,7 @@
 
 namespace App\Entities;
 
+use App\Entities\Casts\StringJsonCast;
 use CodeIgniter\Entity\Cast\ArrayCast;
 use CodeIgniter\Entity\Cast\BooleanCast;
 use CodeIgniter\Entity\Cast\CastInterface;
@@ -41,6 +42,7 @@ abstract class AbstractEntity extends Entity
         'string' => StringCast::class,
         'timestamp' => TimestampCast::class,
         'uri' => URICast::class,
+        'string-json' => StringJsonCast::class,
     ];
 
     protected function castAs($value, string $attribute, string $method = 'get')
@@ -53,7 +55,7 @@ abstract class AbstractEntity extends Entity
 
         $isNullable = false;
 
-        if (strpos($type, '?') === 0) {
+        if (!is_scalar($value) and strpos($type, '?') === 0) {
             $isNullable = true;
             $value = trim($value);
             if (empty($value)) {
