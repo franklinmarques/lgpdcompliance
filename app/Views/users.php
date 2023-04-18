@@ -277,8 +277,7 @@
                             </div>-->
                             <div class="col-12 col-md-5 mb-3">
                                 <label for="user_phones" class="form-label">Telefones</label>
-                                <input name="telefones" id="user_phones" class="form-control tags"
-                                       data-role="tagsinput">
+                                <input name="telefones" id="user_phones" class="form-control tags" data-role="tagsinput">
                                 <div class="invalid-feedback"></div>
                             </div>
                         </div>
@@ -697,7 +696,11 @@
             },
             success: function (json) {
                 $.each(json, function (key, value) {
-                    $('#form_user [name="' + key + '"]').val(value);
+                    if ($('#form_user [name="' + key + '"]').is(':checkbox') === false) {
+                        $('#form_user [name="' + key + '"]').val(value);
+                    } else {
+                        $('#form_user [name="' + key + '"][value="' + value + '"]').prop('checked', value === 1);
+                    }
                 });
                 $.each(json.dropdowns, function (key, value) {
                     $('#form_user select[name="' + key + '"]').html($(value).html());

@@ -64,6 +64,7 @@ use CodeIgniter\I18n\Time;
  * @property int|null $id_estado
  * @property string|null $cep
  * @property string|null $telefone
+ * @property array|null $telefones
  * @property string $email
  * @property string $senha
  * @property string|null $nova_senha
@@ -164,6 +165,7 @@ class User extends Entity implements AuthEntityInterface
         'id_estado' => '?int',
         'cep' => '?string',
         'telefone' => '?string',
+        'telefones' => '?json',
         'email' => 'string',
         'senha' => 'string',
         'token' => 'string',

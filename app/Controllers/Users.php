@@ -294,6 +294,9 @@ class Users extends BaseController
         } else {
             unset($data->senha);
         }
+        if (!isset($data->recolher_menu)) {
+            $data->recolher_menu = null;
+        }
         if (!$model->update($id, $data)) {
             return $this->response->setJSON($model->errors())->setStatusCode(422);
         }

@@ -59,6 +59,7 @@ class UserModel extends AuthModel implements AuthModelInterface
         'id_estado',
         'cep',
         'telefone',
+        'telefones',
         'email',
         'senha',
         'nova_senha',
