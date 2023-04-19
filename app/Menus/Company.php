@@ -113,8 +113,12 @@ return [
                         'url' => 'gestao-de-vulnerabilidades',
                     ],
                     [
-                        'title' => 'Gestão de Incidentes e Ameaças',
-                        'url' => 'gestao-de-incidentes-e-ameacas',
+                        'title' => 'Gestão de Ameaças',
+                        'url' => 'gestao-de-ameacas',
+                    ],
+                    [
+                        'title' => 'Gestão de Incidentes',
+                        'url' => 'gestao-de-incidentes',
                     ],
                 ],
             ],

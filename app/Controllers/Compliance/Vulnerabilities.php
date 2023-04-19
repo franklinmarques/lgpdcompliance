@@ -210,7 +210,7 @@ class Vulnerabilities extends BaseController
     /**
      * @throws ReflectionException
      */
-    public function createtreatment(): ResponseInterface
+    public function createTreatment(): ResponseInterface
     {
         $data = new ComplianceVulnerabilityTreatment($this->request->getPost());
         $data->id_empresa = session('empresa');
@@ -272,7 +272,7 @@ class Vulnerabilities extends BaseController
         return $this->response->setJSON(['message' => 'Mapa de vulnerabilidade removido com sucesso']);
     }
 
-    public function deleteManamgement($id): ResponseInterface
+    public function deleteManagement($id): ResponseInterface
     {
         (new ComplianceVulnerabilityManagementModel)->delete($id);
         return $this->response->setJSON(['message' => 'Gestão de vulnerabilidade removido com sucesso']);
