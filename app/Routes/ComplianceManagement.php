@@ -45,10 +45,20 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
         $routes->get('/', [Vulnerabilities::class, 'index'], ['as' => 'vulnerabilities']);
 //        $routes->group('api', static function ($routes) {
         $routes->post('listar-mapa', [Vulnerabilities::class, 'listMap'], ['as' => 'vulnerabilities.list_map']);
+        $routes->post('listar-gestao', [Vulnerabilities::class, 'listManagement'], ['as' => 'vulnerabilities.list_management']);
+        $routes->post('listar-tratamento', [Vulnerabilities::class, 'listTreatment'], ['as' => 'vulnerabilities.list_treatment']);
         $routes->get('map/(:num)', [Vulnerabilities::class, 'editMap'], ['as' => 'vulnerabilities.edit_map']);
+        $routes->get('gestao/(:num)', [Vulnerabilities::class, 'editManagement'], ['as' => 'vulnerabilities.edit_management']);
+        $routes->get('tratamento/(:num)', [Vulnerabilities::class, 'editTreatment'], ['as' => 'vulnerabilities.edit_treatment']);
         $routes->post('map', [Vulnerabilities::class, 'createMap'], ['as' => 'vulnerabilities.create_map']);
+        $routes->post('gestao', [Vulnerabilities::class, 'createManagement'], ['as' => 'vulnerabilities.create_management']);
+        $routes->post('tratamento', [Vulnerabilities::class, 'createTreatment'], ['as' => 'vulnerabilities.create_treatment']);
         $routes->put('map/(:num)', [Vulnerabilities::class, 'updateMap'], ['as' => 'vulnerabilities.update_map']);
+        $routes->put('gestao/(:num)', [Vulnerabilities::class, 'updateManagement'], ['as' => 'vulnerabilities.update_management']);
+        $routes->put('tratamento/(:num)', [Vulnerabilities::class, 'updateTreatment'], ['as' => 'vulnerabilities.update_treatment']);
         $routes->delete('map/(:num)', [Vulnerabilities::class, 'deleteMap'], ['as' => 'vulnerabilities.delete_map']);
+        $routes->delete('gestao/(:num)', [Vulnerabilities::class, 'deleteManagement'], ['as' => 'vulnerabilities.delete_management']);
+        $routes->delete('tratamento/(:num)', [Vulnerabilities::class, 'deleteTreatment'], ['as' => 'vulnerabilities.delete_treatment']);
 //        });
     });
 
