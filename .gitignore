@@ -97,11 +97,6 @@ vendor/
 node_modules/
 
 #-------------------------
-# Public folder
-#-------------------------
-public/main.*
-
-#-------------------------
 # IDE / Development Files
 #-------------------------
 

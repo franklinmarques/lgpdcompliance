@@ -120,6 +120,18 @@ return [
                         'title' => 'Gestão de Incidentes',
                         'url' => 'gestao-de-incidentes',
                     ],
+                    [
+                        'title' => 'Gestão de Riscos',
+                        'url' => 'gestao-de-riscos',
+                    ],
+                    [
+                        'title' => 'Classificação de Riscos',
+                        'url' => 'classificação-de-riscos',
+                    ],
+                    [
+                        'title' => 'Matriz de Riscos',
+                        'url' => 'matriz-de-riscos',
+                    ],
                 ],
             ],
             [

@@ -6,6 +6,7 @@ use App\Controllers\BaseController;
 use App\Entities\ComplianceThreat;
 use App\Entities\ComplianceThreatManagement;
 use App\Entities\ComplianceThreatTreatment;
+use App\Enums\AffirmationNegationEnum;
 use App\Enums\ComplianceThreatRiskResponseEnum;
 use App\Enums\ComplianceThreatSeverityEnum;
 use App\Libraries\DataTables;
@@ -124,9 +125,9 @@ class Threats extends BaseController
         foreach ($output->data as $row) {
             $data[] = [
                 $row->acoes,
-                $row->necessita_investimento,
-                'R$ ' . $row->valor_solicitado,
-                'R$ ' . $row->valor_aprovado,
+                AffirmationNegationEnum::tryFrom($row->necessita_investimento)?->label(),
+                strlen($row->valor_solicitado) ? 'R$ ' . $row->valor_solicitado : null,
+                strlen($row->valor_aprovado) ? 'R$ ' . $row->valor_aprovado : null,
                 $row->detalhamento_investimentos_necessarios,
                 $row->responsavel_acao,
                 $row->data_prazo_acao_de,
