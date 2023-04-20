@@ -227,7 +227,7 @@
                     <div class="col-12 mb-3">
                         <label for="responsible_for_identification" class="form-label">Responsável pela
                             identificação</label>
-                        <textarea id="responsible_for_identification" name="responssavel_identificacao"
+                        <textarea id="responsible_for_identification" name="responsavel_identificacao"
                                   class="form-control"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>

@@ -11,6 +11,7 @@ $routes->post('login', 'Login::signUp', ['as' => 'signup']);
 $routes->post('login/restore', 'Login::restore', ['as' => 'login.restore']);
 $routes->get('forgot-password', 'ForgotPassword::index');
 $routes->post('forgot-password', 'ForgotPassword::store');
+$routes->post('home/restore-session', 'Home::restoreSession', ['as' => 'restore_session']);
 $routes->get('home/logout', 'Home::logout', ['as' => 'logout']);
 
 $routes->group('', ['filter' => 'auth'], static function ($routes) {

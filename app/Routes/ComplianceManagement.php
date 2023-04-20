@@ -4,6 +4,7 @@
  * @var RouteCollection $routes
  */
 
+use App\Controllers\Compliance\Incidents;
 use App\Controllers\Compliance\ProcessualStructure;
 use App\Controllers\Compliance\RightHolders;
 use App\Controllers\Compliance\Threats;
@@ -81,6 +82,20 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
         $routes->delete('map/(:num)', [Threats::class, 'deleteMap'], ['as' => 'threats.delete_map']);
         $routes->delete('gestao/(:num)', [Threats::class, 'deleteManagement'], ['as' => 'threats.delete_management']);
         $routes->delete('tratamento/(:num)', [Threats::class, 'deleteTreatment'], ['as' => 'threats.delete_treatment']);
+//        });
+    });
+
+    $routes->group('gestao-de-incidentes', static function ($routes) {
+        $routes->get('/', [Incidents::class, 'index'], ['as' => 'incidents']);
+//        $routes->group('api', static function ($routes) {
+        $routes->post('listar', [Incidents::class, 'list'], ['as' => 'incidents.list']);
+        $routes->get('(:num)', [Incidents::class, 'edit'], ['as' => 'incidents.edit']);
+        $routes->get('detalhes/(:num)', [Incidents::class, 'editDetails'], ['as' => 'incidents.edit_details']);
+        $routes->post('/', [Incidents::class, 'create'], ['as' => 'incidents.create']);
+        $routes->put('(:num)', [Incidents::class, 'update'], ['as' => 'incidents.update']);
+        $routes->post('detalhes', [Incidents::class, 'saveDetails'], ['as' => 'incidents.save_details']);
+        $routes->delete('(:num)', [Incidents::class, 'delete'], ['as' => 'incidents.delete']);
+        $routes->delete('detalhes/(:num)', [Incidents::class, 'deleteDetails'], ['as' => 'incidents.delete_details']);
 //        });
     });
 

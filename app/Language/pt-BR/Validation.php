@@ -7,6 +7,7 @@ return [
     'valid_pis' => 'O campo {field} deve conter um PIS válido.',
     'valid_rg' => 'O campo {field} deve conter um RG válido.',
     'valid_cep' => 'O campo {field} deve conter um CEP válido.',
+    'valid_year' => 'O campo {field} deve conter um ano válido entre 1901 e 2155.',
     'prior_than' => 'O campo {field} deve conter uma data anterior à do campo {param}.',
     'prior_than_equal_to' => 'O campo {field} deve conter uma data anterior ou igual à do campo {param}.',
     'later_than' => 'O campo {field} deve conter uma data posterior do que à do campo {param}.',
