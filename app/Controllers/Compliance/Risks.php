@@ -34,11 +34,8 @@ class Risks extends BaseController
             ->select("DATE_FORMAT(data_hora, '%d/%m/%Y') AS data", false)
             ->where('id_empresa', session('empresa'))
             ->getCompiledSelect();
-
         $output = (new DataTables)->query($sql);
-
         $data = [];
-
         foreach ($output->data as $row) {
             $data[] = [
                 $row->id,
@@ -53,9 +50,7 @@ class Risks extends BaseController
                  <button class="btn btn-sm btn-danger" onclick="deleteRisk(\'' . url_to('risks.delete', $row->id) . "','" . $row->id . '\')" title="Excluir incidente"><i class="fa fa-trash"></i></button>',
             ];
         }
-
         $output->data = $data;
-
         return json_encode($output);
     }
 

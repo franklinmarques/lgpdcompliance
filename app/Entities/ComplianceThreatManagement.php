@@ -6,7 +6,7 @@ use App\Enums\ComplianceThreatRiskResponseEnum;
 use CodeIgniter\Entity\Entity;
 
 /**
- * @property int $id
+ * @property int $id_ameaca
  * @property int $id_empresa
  * @property string $fator_risco
  * @property string|null $resposta_risco
@@ -17,8 +17,7 @@ class ComplianceThreatManagement extends Entity
     protected $datamap = [];
     protected $dates = ['created_at', 'updated_at', 'deleted_at'];
     protected $casts = [
-        'id' => 'int',
-        'id_empresa' => 'int',
+        'id_ameaca' => 'int',
         'fator_risco' => 'string',
         'resposta_risco' => '?string',
         'controles' => '?string',

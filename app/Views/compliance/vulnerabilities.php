@@ -19,7 +19,7 @@
     <div class="card-body">
         <h5 class="card-title text-center">Mapa de controle e tratamento de vulnerabilidades</h5>
         <div class="tab-content mt-4" id="myTabContent">
-            <div class="row align-items-end mt-4">
+            <div class="row my-4">
                 <div class="col-auto">
                     <button id="new_map" onclick="addMap()" class="btn btn-primary">
                         <i class="fa fa-plus"></i> Mapa de vulnerabilidade
@@ -303,13 +303,9 @@
         processing: true,
         serverSide: true,
         order: [],
-        iDisplayLength: -1,
-        bLengthChange: false,
-        searching: false,
-        paging: false,
         scrollX: true,
         ajax: {
-            url: '<?= url_to('vulnerabilities.list_map') ?>',
+            url: '<?= url_to('vulnerabilities.list') ?>',
             type: 'POST'
         },
         columnDefs: [
@@ -462,10 +458,10 @@
         let url;
         let type;
         if (save_method === 'add') {
-            url = '<?= url_to('vulnerabilities.create_map') ?>'
+            url = '<?= url_to('vulnerabilities.create') ?>'
             type = 'POST';
         } else {
-            url = ('<?= url_to('vulnerabilities.update_map', 0) ?>').replace('0', vulnerabilityId);
+            url = ('<?= url_to('vulnerabilities.update', 0) ?>').replace('0', vulnerabilityId);
             type = 'PUT';
         }
         $.ajax({
@@ -552,10 +548,9 @@
     }
 
     function deleteManagement() {
-        const url = ('<?= url_to('vulnerabilities.delete_management', 0) ?>').replace('0', vulnerabilityId);
         confirmDeletion('Deseja remover a gestão de vulnerabilidade "' + vulnerabilityId + '"?', () => {
             $.ajax({
-                url: url,
+                url: ('<?= url_to('vulnerabilities.delete_management', 0) ?>').replace('0', vulnerabilityId),
                 type: 'DELETE',
                 dataType: 'json',
                 beforeSend: function () {
@@ -575,10 +570,9 @@
     }
 
     function deleteTreatment() {
-        const url = ('<?= url_to('vulnerabilities.delete_treatment', 0) ?>').replace('0', vulnerabilityId);
         confirmDeletion('Deseja remover o plano de tratamento de vulnerabilidade "' + vulnerabilityId + '"?', () => {
             $.ajax({
-                url: url,
+                url: ('<?= url_to('vulnerabilities.delete_treatment', 0) ?>').replace('0', vulnerabilityId),
                 type: 'DELETE',
                 dataType: 'json',
                 beforeSend: function () {

@@ -29,11 +29,9 @@ class Vulnerabilities extends BaseController
         return view('compliance/vulnerabilities', $data);
     }
 
-    public function listMap(): bool|string
+    public function list(): bool|string
     {
-        $id = $this->request->getPost('id');
-
-        $qb = db_connect()
+        $sql = db_connect()
             ->table('conformidade_vulnerabilidades')
             ->select('titulo, data_hora_identificacao AS data1, data_hora_identificacao AS data2', false)
             ->select('data_hora_identificacao AS hora1, id, tipo_identificacao, origem_identificacao', false)
@@ -41,16 +39,10 @@ class Vulnerabilities extends BaseController
             ->select("YEAR(data_hora_identificacao) AS ano", false)
             ->select("DATE_FORMAT(data_hora_identificacao, '%d/%m/%Y') AS data", false)
             ->select("DATE_FORMAT(data_hora_identificacao, '%H:%i') AS hora", false)
-            ->where('id_empresa', session('empresa'));
-        if ($id) {
-            $qb->where('id', $id);
-        }
-        $sql = $qb->getCompiledSelect();
-
+            ->where('id_empresa', session('empresa'))
+            ->getCompiledSelect();
         $output = (new DataTables)->query($sql);
-
         $data = [];
-
         foreach ($output->data as $row) {
             $data[] = [
                 $row->titulo,
@@ -63,19 +55,17 @@ class Vulnerabilities extends BaseController
                 $row->classificacao_severidade,
                 $row->resposta_ao_risco,
                 AffirmationNegationEnum::tryFrom($row->plano_acao_mapeado)?->label(),
-                '<button class="btn btn-sm btn-primary" onclick="editMap(\'' . url_to('vulnerabilities.edit_map', $row->id) . '\')" title="Editar mapa"><i class="fa fa-pencil"></i></button>
+                '<button class="btn btn-sm btn-primary" onclick="editMap(\'' . url_to('vulnerabilities.edit', $row->id) . '\')" title="Editar mapa"><i class="fa fa-pencil"></i></button>
                  <button class="btn btn-sm btn-primary" onclick="editManagement(\'' . url_to('vulnerabilities.edit_management', $row->id) . '\')">Gestão de vulnerabilidades</button>
                  <button class="btn btn-sm btn-primary" onclick="editTreatment(\'' . url_to('vulnerabilities.edit_treatment', $row->id) . '\')">Planos de tratamento de vulnerabilidades</button>
-                 <button class="btn btn-sm btn-danger" onclick="deleteMap(\'' . url_to('vulnerabilities.delete_map', $row->id) . ',' . $row->id . '\')" title="Excluir mapa"><i class="fa fa-trash"></i></button>',
+                 <button class="btn btn-sm btn-danger" onclick="deleteMap(\'' . url_to('vulnerabilities.delete', $row->id) . "','" . $row->id . '\')" title="Excluir mapa"><i class="fa fa-trash"></i></button>',
             ];
         }
-
         $output->data = $data;
-
         return json_encode($output);
     }
 
-    public function editMap($id): bool|string
+    public function edit($id): bool|string
     {
         $data = (new ComplianceVulnerabilityModel)->find($id);
         return json_encode($data);
@@ -102,7 +92,7 @@ class Vulnerabilities extends BaseController
     /**
      * @throws ReflectionException
      */
-    public function createMap(): ResponseInterface
+    public function create(): ResponseInterface
     {
         $data = new ComplianceVulnerability($this->request->getPost());
         $data->id_empresa = session('empresa');
@@ -116,7 +106,7 @@ class Vulnerabilities extends BaseController
     /**
      * @throws ReflectionException
      */
-    public function updateMap($id): ResponseInterface
+    public function update($id): ResponseInterface
     {
         $data = new ComplianceVulnerability($this->request->getRawInput());
         if (!isset($data->plano_acao_mapeado)) {
@@ -158,7 +148,7 @@ class Vulnerabilities extends BaseController
         return $this->response->setJSON(['message' => 'Plano de tratamento de vulnerabilidade salvo com sucesso']);
     }
 
-    public function deleteMap($id): ResponseInterface
+    public function delete($id): ResponseInterface
     {
         (new ComplianceVulnerabilityModel)->delete($id);
         return $this->response->setJSON(['message' => 'Mapa de vulnerabilidade removido com sucesso']);

@@ -8,16 +8,15 @@ use CodeIgniter\Model;
 class ComplianceThreatTreatmentModel extends Model
 {
     protected $DBGroup = 'default';
-    protected $table = 'conformidade_tratamento_ameacas';
-    protected $primaryKey = 'id';
-    protected $useAutoIncrement = true;
+    protected $table = 'conformidade_ameaca_tratamentos';
+    protected $primaryKey = 'id_ameaca';
+    protected $useAutoIncrement = false;
     protected $insertID = 0;
     protected $returnType = ComplianceThreatTreatment::class;
     protected $useSoftDeletes = false;
     protected $protectFields = true;
     protected $allowedFields = [
-        'id',
-        'id_empresa',
+        'id_ameaca',
         'acoes',
         'necessita_investimento',
         'valor_solicitado',

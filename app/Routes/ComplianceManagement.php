@@ -47,17 +47,15 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
     $routes->group('gestao-de-vulnerabilidades', static function ($routes) {
         $routes->get('/', [Vulnerabilities::class, 'index'], ['as' => 'vulnerabilities']);
 //        $routes->group('api', static function ($routes) {
-        $routes->post('listar-mapa', [Vulnerabilities::class, 'listMap'], ['as' => 'vulnerabilities.list_map']);
-        $routes->post('listar-gestao', [Vulnerabilities::class, 'listManagement'], ['as' => 'vulnerabilities.list_management']);
-        $routes->post('listar-tratamento', [Vulnerabilities::class, 'listTreatment'], ['as' => 'vulnerabilities.list_treatment']);
-        $routes->get('map/(:num)', [Vulnerabilities::class, 'editMap'], ['as' => 'vulnerabilities.edit_map']);
+        $routes->post('listar', [Vulnerabilities::class, 'list'], ['as' => 'vulnerabilities.list']);
+        $routes->get('map/(:num)', [Vulnerabilities::class, 'edit'], ['as' => 'vulnerabilities.edit']);
         $routes->get('gestao/(:num)', [Vulnerabilities::class, 'editManagement'], ['as' => 'vulnerabilities.edit_management']);
         $routes->get('tratamento/(:num)', [Vulnerabilities::class, 'editTreatment'], ['as' => 'vulnerabilities.edit_treatment']);
-        $routes->post('map', [Vulnerabilities::class, 'createMap'], ['as' => 'vulnerabilities.create_map']);
-        $routes->put('map/(:num)', [Vulnerabilities::class, 'updateMap'], ['as' => 'vulnerabilities.update_map']);
+        $routes->post('map', [Vulnerabilities::class, 'create'], ['as' => 'vulnerabilities.create']);
+        $routes->put('map/(:num)', [Vulnerabilities::class, 'update'], ['as' => 'vulnerabilities.update']);
         $routes->post('gestao', [Vulnerabilities::class, 'saveManagement'], ['as' => 'vulnerabilities.save_management']);
         $routes->post('tratamento', [Vulnerabilities::class, 'saveTreatment'], ['as' => 'vulnerabilities.save_treatment']);
-        $routes->delete('map/(:num)', [Vulnerabilities::class, 'deleteMap'], ['as' => 'vulnerabilities.delete_map']);
+        $routes->delete('map/(:num)', [Vulnerabilities::class, 'delete'], ['as' => 'vulnerabilities.delete']);
         $routes->delete('gestao/(:num)', [Vulnerabilities::class, 'deleteManagement'], ['as' => 'vulnerabilities.delete_management']);
         $routes->delete('tratamento/(:num)', [Vulnerabilities::class, 'deleteTreatment'], ['as' => 'vulnerabilities.delete_treatment']);
 //        });
@@ -66,19 +64,15 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
     $routes->group('gestao-de-ameacas', static function ($routes) {
         $routes->get('/', [Threats::class, 'index'], ['as' => 'threats']);
 //        $routes->group('api', static function ($routes) {
-        $routes->post('listar-mapa', [Threats::class, 'listMap'], ['as' => 'threats.list_map']);
-        $routes->post('listar-gestao', [Threats::class, 'listManagement'], ['as' => 'threats.list_management']);
-        $routes->post('listar-tratamento', [Threats::class, 'listTreatment'], ['as' => 'threats.list_treatment']);
-        $routes->get('map/(:num)', [Threats::class, 'editMap'], ['as' => 'threats.edit_map']);
+        $routes->post('listar', [Threats::class, 'list'], ['as' => 'threats.list']);
+        $routes->get('map/(:num)', [Threats::class, 'edit'], ['as' => 'threats.edit']);
         $routes->get('gestao/(:num)', [Threats::class, 'editManagement'], ['as' => 'threats.edit_management']);
         $routes->get('tratamento/(:num)', [Threats::class, 'editTreatment'], ['as' => 'threats.edit_treatment']);
-        $routes->post('map', [Threats::class, 'createMap'], ['as' => 'threats.create_map']);
-        $routes->post('gestao', [Threats::class, 'createManagement'], ['as' => 'threats.create_management']);
-        $routes->post('tratamento', [Threats::class, 'createTreatment'], ['as' => 'threats.create_treatment']);
-        $routes->put('map/(:num)', [Threats::class, 'updateMap'], ['as' => 'threats.update_map']);
-        $routes->put('gestao/(:num)', [Threats::class, 'updateManagement'], ['as' => 'threats.update_management']);
-        $routes->put('tratamento/(:num)', [Threats::class, 'updateTreatment'], ['as' => 'threats.update_treatment']);
-        $routes->delete('map/(:num)', [Threats::class, 'deleteMap'], ['as' => 'threats.delete_map']);
+        $routes->post('map', [Threats::class, 'create'], ['as' => 'threats.create']);
+        $routes->put('map/(:num)', [Threats::class, 'update'], ['as' => 'threats.update']);
+        $routes->post('gestao', [Threats::class, 'saveManagement'], ['as' => 'threats.save_management']);
+        $routes->post('tratamento', [Threats::class, 'saveTreatment'], ['as' => 'threats.save_treatment']);
+        $routes->delete('map/(:num)', [Threats::class, 'delete'], ['as' => 'threats.delete']);
         $routes->delete('gestao/(:num)', [Threats::class, 'deleteManagement'], ['as' => 'threats.delete_management']);
         $routes->delete('tratamento/(:num)', [Threats::class, 'deleteTreatment'], ['as' => 'threats.delete_treatment']);
 //        });

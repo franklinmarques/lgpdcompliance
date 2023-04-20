@@ -19,103 +19,29 @@
     </header>
     <div class="card-body">
         <h5 class="card-title text-center">Mapa de controle e tratamento de ameaças</h5>
-        <ul class="nav nav-tabs nav-justified mt-4" id="myTab" role="tablist">
-            <li class="nav-item" role="presentation">
-                <button class="nav-link fw-bold active" id="map-tab" data-bs-toggle="tab" data-bs-target="#map-tab-pane"
-                        type="button" role="tab" aria-controls="map-tab-pane" aria-selected="true">
-                    Mapa de ameaças
+        <div class="row my-4">
+            <div class="col-auto">
+                <button id="new_map" onclick="addMap()" class="btn btn-primary">
+                    <i class="fa fa-plus"></i> Mapa de ameaça
                 </button>
-            </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link fw-bold" id="management-tab" data-bs-toggle="tab"
-                        data-bs-target="#management-tab-pane" type="button" role="tab"
-                        aria-controls="management-tab-pane" aria-selected="false">
-                    Gestão das ameaças
-                </button>
-            </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link fw-bold" id="treatment_plan-tab" data-bs-toggle="tab"
-                        data-bs-target="#treatment_plan-tab-pane"
-                        type="button" role="tab" aria-controls="treatment_plan-tab-pane" aria-selected="false">
-                    Planos de tratamento a ameaças
-                </button>
-            </li>
-        </ul>
-        <div class="tab-content mt-4" id="myTabContent">
-            <div class="tab-pane show active" id="map-tab-pane" role="tabpanel" aria-labelledby="map-tab" tabindex="0">
-                <div class="row align-items-end mt-4">
-                    <div class="col-auto">
-                        <button id="new_map" onclick="addMap()" class="btn btn-primary">
-                            <i class="fa fa-plus"></i> Mapa de ameaça
-                        </button>
-                    </div>
-                    <div class="col-4">
-                        <label for="search_id" class="form-label">Título da ameaça</label>
-                        <?= form_dropdown('search_id', ['' => 'Todas'] + $titles, '', 'id="search_id" onchange="reloadTable()" class="form-select"'); ?>
-                    </div>
-                </div>
-                <div class="table-responsive">
-                    <table id="table_map" class="table table-bordered table-sm mt-5 w-100">
-                        <thead>
-                        <tr class="mt-3">
-                            <th>ID da ameaça</th>
-                            <th>Identificação da ameaça</th>
-                            <th>Área</th>
-                            <th>Responsável pelo risco</th>
-                            <th>Severidade da ameaça</th>
-                            <th>Ref. gestão de riscos</th>
-                            <th>Aplicada gestão de riscos?</th>
-                            <th>Tipo da ameaça</th>
-                            <th class="text-center">Ações</th>
-                        </tr>
-                        </thead>
-                    </table>
-                </div>
             </div>
-            <div class="tab-pane" id="management-tab-pane" role="tabpanel" aria-labelledby="management-tab"
-                 tabindex="0">
-                <div class="row-cols-auto my-3">
-                    <button id="new_member" class="btn btn-primary" onclick="addManagement()"><i
-                            class="fa fa-plus"></i> Gestão de ameaça
-                    </button>
-                </div>
-                <div class="table-responsive">
-                    <table id="table_management" class="table table-bordered table-sm mt-5 w-100">
-                        <thead>
-                        <tr class="mt-3">
-                            <th>Fator de risco</th>
-                            <th>Resposta ao risco</th>
-                            <th>Controles</th>
-                            <th class="text-center">Ações</th>
-                        </tr>
-                        </thead>
-                    </table>
-                </div>
-            </div>
-            <div class="tab-pane" id="treatment_plan-tab-pane" role="tabpanel" aria-labelledby="treatment_plan-tab"
-                 tabindex="0">
-                <div class="row-cols-auto my-3">
-                    <button id="new_member" class="btn btn-primary" onclick="addTreatment()"><i
-                            class="fa fa-plus"></i> Plano de tratamento de ameaça
-                    </button>
-                </div>
-                <div class="table-responsive">
-                    <table id="table_treatment" class="table table-bordered table-sm mt-5 w-100">
-                        <thead>
-                        <tr class="mt-3">
-                            <th>Ações</th>
-                            <th>Necessita de investimento?</th>
-                            <th>Valor solicitado/orçado</th>
-                            <th>Valor aprovado</th>
-                            <th>Detalhamento dos investimentos necessários</th>
-                            <th>Responsável pela ação</th>
-                            <th>Prazo da ação</th>
-                            <th class="text-center">Ações</th>
-                        </tr>
-                        </thead>
-                    </table>
-                </div>
-            </div>
+        </div>
+        <div class="table-responsive">
+            <table id="table_map" class="table table-sm mt-5 w-100">
+                <thead>
+                <tr class="mt-3">
+                    <th>ID da ameaça</th>
+                    <th>Identificação da ameaça</th>
+                    <th>Área</th>
+                    <th>Responsável pelo risco</th>
+                    <th>Severidade da ameaça</th>
+                    <th>Ref. gestão de riscos</th>
+                    <th>Aplicada gestão de riscos?</th>
+                    <th>Tipo da ameaça</th>
+                    <th class="text-center">Ações</th>
+                </tr>
+                </thead>
+            </table>
         </div>
     </div>
 </section>
@@ -192,6 +118,7 @@
             </div>
             <div class="modal-body">
                 <form action="#" id="form_management" class="row">
+                    <input type="hidden" name="id_ameaca">
                     <div class="col-12 mb-3">
                         <label for="risk_factor" class="form-label">Fator de risco <i class="text-danger">*</i></label>
                         <textarea id="risk_factor" name="fator_risco" class="form-control"></textarea>
@@ -211,6 +138,9 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-danger" id="btnDeleteManagement" onclick="deleteManagement()">
+                    Limpar
+                </button>
                 <button type="button" class="btn btn-success" id="btnSaveManagement" onclick="saveManagement()">Salvar
                 </button>
             </div>
@@ -227,6 +157,7 @@
             </div>
             <div class="modal-body">
                 <form action="#" id="form_treatment" class="row">
+                    <input type="hidden" name="id_ameaca">
                     <div class="col-12 mb-3">
                         <label for="treatment_actions" class="form-label">Ações</label>
                         <textarea id="treatment_actions" name="acoes" class="form-control"></textarea>
@@ -280,6 +211,8 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-danger" id="btnDeleteTreatment" onclick="deleteTreatment()">Limpar
+                </button>
                 <button type="button" class="btn btn-success" id="btnSaveTreatment" onclick="saveTreatment()">Salvar
                 </button>
             </div>
@@ -291,9 +224,7 @@
 <?= $this->section('scripts') ?>
 <script>
     let save_method;
-    let mapId = '';
-    let managementId = '';
-    let treatmentId = '';
+    let threatId = '';
 
     const calendar = flatpickr('.flatpickr', {
         dateFormat: 'Y-m-d',
@@ -318,13 +249,9 @@
         processing: true,
         serverSide: true,
         order: [],
-        iDisplayLength: -1,
-        bLengthChange: false,
-        searching: false,
-        paging: false,
         scrollX: true,
         ajax: {
-            url: '<?= url_to('threats.list_map') ?>',
+            url: '<?= url_to('threats.list') ?>',
             type: 'POST'
         },
         columnDefs: [
@@ -349,84 +276,6 @@
         ]
     });
 
-    const tableManagement = new DataTable('#table_management', {
-        info: true,
-        processing: true,
-        serverSide: true,
-        order: [],
-        iDisplayLength: -1,
-        bLengthChange: false,
-        searching: false,
-        paging: false,
-        scrollX: true,
-        ajax: {
-            url: '<?= url_to('threats.list_management') ?>',
-            type: 'POST'
-        },
-        columnDefs: [
-            {
-                width: '50%',
-                targets: [0, 2]
-            },
-            {
-                className: 'text-center',
-                targets: [1]
-            },
-            {
-                className: 'text-nowrap',
-                targets: [-1],
-                orderable: false,
-                searchable: false
-            }
-        ]
-    });
-
-    const tableTreatment = new DataTable('#table_treatment', {
-        info: true,
-        processing: true,
-        serverSide: true,
-        order: [],
-        iDisplayLength: -1,
-        bLengthChange: false,
-        searching: false,
-        paging: false,
-        scrollX: true,
-        ajax: {
-            url: '<?= url_to('threats.list_treatment') ?>',
-            type: 'POST'
-        },
-        columnDefs: [
-            {
-                width: '30%',
-                targets: [0, 5]
-            },
-            {
-                className: 'text-right',
-                targets: [2, 3]
-            },
-            {
-                width: '40%',
-                targets: [4]
-            },
-            {
-                className: 'text-center',
-                targets: [1, 6]
-            },
-            {
-                className: 'text-nowrap',
-                targets: [-1],
-                orderable: false,
-                searchable: false
-            }
-        ]
-    });
-
-    function reloadTable() {
-        tableMap.draw();
-        tableManagement.draw();
-        tableTreatment.draw();
-    }
-
     function addMap() {
         save_method = 'add';
         $('#form_map')[0].reset();
@@ -435,32 +284,8 @@
         $('#form_map.form-group').removeClass('has-error');
         $('#form_map .help-block').empty();
         $('#modal_map .modal-title').text('Adicionar mapa de ameaça');
-        mapId = '';
+        threatId = '';
         modalMap.show();
-    }
-
-    function addManagement() {
-        save_method = 'add';
-        $('#form_management')[0].reset();
-        $('#form_management').find('input, select, textarea').removeClass('is-invalid');
-        $('#form_management').find('div.invalid-feedback').html('');
-        $('#form_management.form-group').removeClass('has-error');
-        $('#form_management .help-block').empty();
-        $('#modal_management .modal-title').text('Adicionar gestão de ameaça');
-        managementId = '';
-        modalManagement.show();
-    }
-
-    function addTreatment() {
-        save_method = 'add';
-        $('#form_treatment')[0].reset();
-        $('#form_treatment').find('input, select, textarea').removeClass('is-invalid');
-        $('#form_treatment').find('div.invalid-feedback').html('');
-        $('#form_treatment.form-group').removeClass('has-error');
-        $('#form_treatment .help-block').empty();
-        $('#modal_treatment .modal-title').text('Adicionar plano de tratamento de ameaça');
-        treatmentId = '';
-        modalTreatment.show();
     }
 
     function editMap(url) {
@@ -477,7 +302,7 @@
                 $('#form_map .help-block').empty();
             },
             success: function (json) {
-                mapId = json.id;
+                threatId = json.id;
                 $.each(json, function (key, value) {
                     if ($('#form_map [name="' + key + '"]').is(':checkbox') === false) {
                         $('#form_map [name="' + key + '"]').val(value);
@@ -505,7 +330,7 @@
                 $('#form_management .help-block').empty();
             },
             success: function (json) {
-                managementId = json.id;
+                threatId = json.id_ameaca;
                 $.each(json, function (key, value) {
                     if ($('#form_management [name="' + key + '"]').is(':checkbox') === false) {
                         $('#form_management [name="' + key + '"]').val(value);
@@ -533,7 +358,7 @@
                 $('#form_treatment .help-block').empty();
             },
             success: function (json) {
-                treatmentId = json.id;
+                threatId = json.id_ameaca;
                 $.each(json, function (key, value) {
                     if (value !== null && typeof value === 'object') {
                         calendar.setDate(new Date(value.date));
@@ -553,10 +378,10 @@
         let url;
         let type;
         if (save_method === 'add') {
-            url = '<?= url_to('threats.create_map') ?>'
+            url = '<?= url_to('threats.create') ?>'
             type = 'POST';
         } else {
-            url = ('<?= url_to('threats.update_map', 0) ?>').replace('0', mapId);
+            url = ('<?= url_to('threats.update', 0) ?>').replace('0', threatId);
             type = 'PUT';
         }
         $.ajax({
@@ -582,71 +407,55 @@
     }
 
     function saveManagement() {
-        let url;
-        let type;
-        if (save_method === 'add') {
-            url = '<?= url_to('threats.create_management') ?>'
-            type = 'POST';
-        } else {
-            url = ('<?= url_to('threats.update_management', 0) ?>').replace('0', managementId);
-            type = 'PUT';
-        }
         $.ajax({
-            url: url,
-            type: type,
+            url: '<?= url_to('threats.save_management') ?>',
+            type: 'POST',
             data: $('#form_management').serialize(),
             dataType: 'json',
             beforeSend: function () {
                 clearErrors('#form_management');
-                $('#btnSaveManagement').text('Salvando...').attr('disabled', true);
+                $('#btnSaveManagement, #btnDeleteManagement').attr('disabled', true);
+                $('#btnSaveManagement').text('Salvando...');
             },
             success: function () {
                 modalManagement.hide();
-                tableManagement.draw();
             },
             error: function (event) {
                 showErrors('#form_management', event);
             },
             complete: function () {
-                $('#btnSaveManagement').text('Salvar').attr('disabled', false);
+                $('#btnSaveManagement, #btnDeleteManagement').attr('disabled', false);
+                $('#btnSaveManagement').text('Salvar');
             }
         });
     }
 
     function saveTreatment() {
-        let url;
-        let type;
-        if (save_method === 'add') {
-            url = '<?= url_to('threats.create_treatment') ?>'
-            type = 'POST';
-        } else {
-            url = ('<?= url_to('threats.update_treatment', 0) ?>').replace('0', treatmentId);
-            type = 'PUT';
-        }
         $.ajax({
-            url: url,
-            type: type,
+            url: '<?= url_to('threats.save_treatment') ?>',
+            type: 'POST',
             data: $('#form_treatment').serialize(),
             dataType: 'json',
             beforeSend: function () {
                 clearErrors('#form_treatment');
-                $('#btnSaveTreatment').text('Salvando...').attr('disabled', true);
+                $('#btnSaveTreatment, #btnDeleteTreatment').attr('disabled', true);
+                $('#btnSaveTreatment').text('Salvando...');
             },
             success: function () {
                 modalTreatment.hide();
-                tableTreatment.draw();
             },
             error: function (event) {
                 showErrors('#form_treatment', event);
             },
             complete: function () {
-                $('#btnSaveTreatment').text('Salvar').attr('disabled', false);
+                $('#btnSaveTreatment, #btnDeleteTreatment').attr('disabled', false);
+                $('#btnSaveTreatment').text('Salvar');
             }
         });
     }
 
     function deleteMap(url, label) {
-        confirmDeletion('Deseja remover o mapa de ameaça "' + label + '"?', () => {
+        confirmDeletion('Deseja remover o mapa de ameaça de ID "' + label + '"?', () => {
             $.ajax({
                 url: url,
                 type: 'DELETE',
@@ -658,27 +467,45 @@
         })
     }
 
-    function deleteManagement(url, label) {
-        confirmDeletion('Deseja remover a gestão de ameaça "' + label + '"?', () => {
+    function deleteManagement() {
+        confirmDeletion('Deseja remover a gestão de ameaça de ID "' + threatId + '"?', () => {
             $.ajax({
-                url: url,
+                url: ('<?= url_to('threats.delete_management', 0) ?>').replace('0', threatId),
                 type: 'DELETE',
                 dataType: 'json',
+                beforeSend: function () {
+                    clearErrors('#form_management');
+                    $('#btnSaveManagement, #btnDeleteManagement').attr('disabled', true);
+                    $('#btnDeleteManagement').text('Limpando...');
+                },
                 success: function () {
-                    tableManagement.draw();
+                    modalManagement.hide();
+                },
+                complete: function () {
+                    $('#btnSaveManagement, #btnDeleteManagement').attr('disabled', false);
+                    $('#btnDeleteManagement').text('Limpar');
                 }
             });
         })
     }
 
-    function deleteTreatment(url, label) {
-        confirmDeletion('Deseja remover o plano de tratamento de ameaça "' + label + '"?', () => {
+    function deleteTreatment() {
+        confirmDeletion('Deseja remover o plano de tratamento de ameaça de ID "' + threatId + '"?', () => {
             $.ajax({
-                url: url,
+                url: ('<?= url_to('threats.delete_treatment', 0) ?>').replace('0', threatId),
                 type: 'DELETE',
                 dataType: 'json',
+                beforeSend: function () {
+                    clearErrors('#form_treatment');
+                    $('#btnSaveTreatment, #btnDeleteTreatment').attr('disabled', true);
+                    $('#btnDeleteTreatment').text('Limpando...');
+                },
                 success: function () {
-                    tableTreatment.draw();
+                    modalTreatment.hide();
+                },
+                complete: function () {
+                    $('#btnSaveTreatment, #btnDeleteTreatment').attr('disabled', false);
+                    $('#btnDeleteTreatment').text('Limpar');
                 }
             });
         })

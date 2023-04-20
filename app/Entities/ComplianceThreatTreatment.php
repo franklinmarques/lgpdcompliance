@@ -6,8 +6,7 @@ use CodeIgniter\Entity\Entity;
 use CodeIgniter\I18n\Time;
 
 /**
- * @property int $id
- * @property int $id_empresa
+ * @property int $id_ameaca
  * @property string $acoes
  * @property int $necessita_investimento
  * @property float|null $valor_solicitado
@@ -21,8 +20,7 @@ class ComplianceThreatTreatment extends Entity
     protected $datamap = [];
     protected $dates = ['created_at', 'updated_at', 'deleted_at'];
     protected $casts = [
-        'id' => 'int',
-        'id_empresa' => 'int',
+        'id_ameaca' => 'int',
         'acoes' => 'string',
         'necessita_investimento' => 'int',
         'valor_solicitado' => '?float',
