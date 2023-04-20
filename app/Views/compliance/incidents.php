@@ -110,12 +110,14 @@
                 <form action="#" id="form_details" class="row">
                     <input type="hidden" name="id_incidente">
                     <div class="col-12 col-md-6 mb-3">
-                        <label for="severity_description" class="form-label">Descrição de severidade</label>
+                        <label for="severity_description" class="form-label">Descrição de severidade <i
+                                class="text-danger">*</i></label>
                         <input id="severity_description" name="descricao_severidade" class="form-control">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-6 mb-3">
-                        <label for="description_of_impacts" class="form-label">Descrição de impactos</label>
+                        <label for="description_of_impacts" class="form-label">Descrição de impactos <i
+                                class="text-danger">*</i></label>
                         <input id="description_of_impacts" name="descricao_impactos" class="form-control">
                         <div class="invalid-feedback"></div>
                     </div>

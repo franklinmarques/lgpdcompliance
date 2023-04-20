@@ -37,7 +37,9 @@ class ComplianceRiskDetailModel extends Model
     protected $deletedField = 'deleted_at';
 
     // Validation
-    protected $validationRules = [];
+    protected $validationRules = [
+        'departamento_responsavel' => 'required|max_length[255]',
+    ];
     protected $validationMessages = [];
     protected $skipValidation = false;
     protected $cleanValidationRules = true;

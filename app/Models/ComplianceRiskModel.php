@@ -34,7 +34,8 @@ class ComplianceRiskModel extends Model
 
     // Validation
     protected $validationRules = [
-        'ano' => 'valid_year'
+        'titulo' => 'required|max_length[255]',
+        'ano' => 'valid_year',
     ];
     protected $validationMessages = [];
     protected $skipValidation = false;

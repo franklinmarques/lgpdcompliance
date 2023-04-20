@@ -100,7 +100,8 @@
                 <form action="#" id="form_details" class="row">
                     <input type="hidden" name="id_risco">
                     <div class="col-12 col-md-6 mb-3">
-                        <label for="responsable_department" class="form-label">Departamento responsável</label>
+                        <label for="responsable_department" class="form-label">Departamento responsável <i
+                                class="text-danger">*</i></label>
                         <input id="responsable_department" name="departamento_responsavel" class="form-control">
                         <div class="invalid-feedback"></div>
                     </div>

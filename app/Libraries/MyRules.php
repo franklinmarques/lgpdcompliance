@@ -93,8 +93,9 @@ class MyRules
         return !($response->getStatusCode() >= 400 or $body?->erro);
     }
 
-    public function valid_year(?int $str): bool
+    public function valid_year(?string $str): bool
     {
+        $str = intval($str);
         return empty($str) || ($str > 1900 && $str < 2156);
     }
 

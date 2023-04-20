@@ -35,6 +35,7 @@ class ComplianceIncidentModel extends Model
 
     // Validation
     protected $validationRules = [
+        'descricao' => 'required|max_length[255]',
         'ano' => 'valid_year',
     ];
     protected $validationMessages = [];
