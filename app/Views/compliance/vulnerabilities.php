@@ -18,114 +18,32 @@
     </header>
     <div class="card-body">
         <h5 class="card-title text-center">Mapa de controle e tratamento de vulnerabilidades</h5>
-        <ul class="nav nav-tabs nav-justified mt-4" id="myTab" role="tablist">
-            <li class="nav-item" role="presentation">
-                <button class="nav-link fw-bold active" id="map-tab" data-bs-toggle="tab" data-bs-target="#map-tab-pane"
-                        type="button" role="tab" aria-controls="map-tab-pane" aria-selected="true">
-                    Mapa de vulnerabilidades
-                </button>
-            </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link fw-bold" id="management-tab" data-bs-toggle="tab"
-                        data-bs-target="#management-tab-pane" type="button" role="tab"
-                        aria-controls="management-tab-pane" aria-selected="false">
-                    Gestão das vulnerabilidades
-                </button>
-            </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link fw-bold" id="treatment_plan-tab" data-bs-toggle="tab"
-                        data-bs-target="#treatment_plan-tab-pane"
-                        type="button" role="tab" aria-controls="treatment_plan-tab-pane" aria-selected="false">
-                    Planos de tratamento a vulnerabilidades
-                </button>
-            </li>
-        </ul>
         <div class="tab-content mt-4" id="myTabContent">
-            <div class="tab-pane show active" id="map-tab-pane" role="tabpanel" aria-labelledby="map-tab" tabindex="0">
-                <div class="row align-items-end mt-4">
-                    <div class="col-auto">
-                        <button id="new_map" onclick="addMap()" class="btn btn-primary">
-                            <i class="fa fa-plus"></i> Mapa de vulnerabilidade
-                        </button>
-                    </div>
-                    <div class="col-4">
-                        <label for="search_id" class="form-label">Código da vulnerabilidade</label>
-                        <?= form_dropdown('search_id', ['' => 'Todas'] + $codes, '', 'id="search_id" onchange="reloadTable()" class="form-select"'); ?>
-                    </div>
-                </div>
-                <div class="table-responsive">
-                    <table id="table_map" class="table table-bordered table-sm mt-5 w-100">
-                        <thead>
-                        <tr class="mt-3">
-                            <th>Título da vulnerabilidade</th>
-                            <th>Ano de identificação</th>
-                            <th>Data de identificação</th>
-                            <th>Hora de identificação</th>
-                            <th>ID da vulnerabilidade</th>
-                            <th>Identificação interna ou externa</th>
-                            <th>Origem da identificação</th>
-                            <th>Classificação de severidade</th>
-                            <th>Resposta ao risco</th>
-                            <th>Plano de ação mapeado?</th>
-                            <th class="text-center">Ações</th>
-                        </tr>
-                        </thead>
-                    </table>
-                </div>
-            </div>
-            <div class="tab-pane" id="management-tab-pane" role="tabpanel" aria-labelledby="management-tab"
-                 tabindex="0">
-                <div class="row-cols-auto my-3">
-                    <button id="new_member" class="btn btn-primary" onclick="addManagement()"><i
-                            class="fa fa-plus"></i> Gestão de vulnerabilidade
+            <div class="row align-items-end mt-4">
+                <div class="col-auto">
+                    <button id="new_map" onclick="addMap()" class="btn btn-primary">
+                        <i class="fa fa-plus"></i> Mapa de vulnerabilidade
                     </button>
                 </div>
-                <div class="table-responsive">
-                    <table id="table_management" class="table table-bordered table-sm mt-5 w-100">
-                        <thead>
-                        <tr class="mt-3">
-                            <th>Ano de identificação</th>
-                            <th>Data de identificação</th>
-                            <th>Hora de identificação</th>
-                            <th>Responsável pela identificação</th>
-                            <th>Descrição da falha ou vulnerabilidade</th>
-                            <th>Correção técnica sugerida</th>
-                            <th>Correção técnica aplicada</th>
-                            <th>Responsável técnico pela correção</th>
-                            <th>Data da correção aplicada</th>
-                            <th class="text-center">Ações</th>
-                        </tr>
-                        </thead>
-                    </table>
-                </div>
             </div>
-            <div class="tab-pane" id="treatment_plan-tab-pane" role="tabpanel" aria-labelledby="treatment_plan-tab"
-                 tabindex="0">
-                <div class="row-cols-auto my-3">
-                    <button id="new_member" class="btn btn-primary" onclick="addTreatment()"><i
-                            class="fa fa-plus"></i> Plano de tratamento de vulnerabilidade
-                    </button>
-                </div>
-                <div class="table-responsive">
-                    <table id="table_treatment" class="table table-bordered table-sm mt-5 w-100">
-                        <thead>
-                        <tr class="mt-3">
-                            <th>Ano de identificação</th>
-                            <th>Data de identificação</th>
-                            <th>Hora de identificação</th>
-                            <th>Tipo de identificação</th>
-                            <th>Origem da identificação</th>
-                            <th>Classificação de severidade</th>
-                            <th>Título da vulnerabilidade</th>
-                            <th>Resposta ao risco</th>
-                            <th>Plano de ação</th>
-                            <th>Data da execução</th>
-                            <th>Relatório do plano</th>
-                            <th class="text-center">Ações</th>
-                        </tr>
-                        </thead>
-                    </table>
-                </div>
+            <div class="table-responsive">
+                <table id="table_map" class="table table-sm mt-5 w-100">
+                    <thead>
+                    <tr class="mt-3">
+                        <th>Título da vulnerabilidade</th>
+                        <th>Ano de identificação</th>
+                        <th>Data de identificação</th>
+                        <th>Hora de identificação</th>
+                        <th>ID da vulnerabilidade</th>
+                        <th>Identificação interna ou externa</th>
+                        <th>Origem da identificação</th>
+                        <th>Classificação de severidade</th>
+                        <th>Resposta ao risco</th>
+                        <th>Plano de ação mapeado?</th>
+                        <th class="text-center">Ações</th>
+                    </tr>
+                    </thead>
+                </table>
             </div>
         </div>
     </div>
@@ -210,6 +128,7 @@
             </div>
             <div class="modal-body">
                 <form action="#" id="form_management" class="row">
+                    <input type="hidden" name="id_vulnerabilidade">
                     <div class="col-12 col-md-3 mb-3">
                         <label for="year_of_identification" class="form-label">Ano da identificação <i
                                 class="text-danger">*</i></label>
@@ -267,6 +186,9 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-danger" id="btnDeleteManagement" onclick="deleteManagement()">
+                    Limpar
+                </button>
                 <button type="button" class="btn btn-success" id="btnSaveManagement" onclick="saveManagement()">Salvar
                 </button>
             </div>
@@ -283,6 +205,7 @@
             </div>
             <div class="modal-body">
                 <form action="#" id="form_treatment" class="row">
+                    <input type="hidden" name="id_vulnerabilidade">
                     <div class="col-12 col-md-8 mb-3">
                         <label for="title_vulnerability" class="form-label">Título da vulnerabilidade <i
                                 class="text-danger">*</i></label>
@@ -339,6 +262,8 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-danger" id="btnDeleteTreatment" onclick="deleteTreatment()">Limpar
+                </button>
                 <button type="button" class="btn btn-success" id="btnSaveTreatment" onclick="saveTreatment()">Salvar
                 </button>
             </div>
@@ -350,9 +275,7 @@
 <?= $this->section('scripts') ?>
 <script>
     let save_method;
-    let mapId = '';
-    let managementId = '';
-    let treatmentId = '';
+    let vulnerabilityId = '';
 
     const calendars_datetime = flatpickr('.flatpickr', {
         dateFormat: 'Y-m-d H:i',
@@ -400,7 +323,7 @@
             },
             {
                 className: 'text-center',
-                targets: [1, 2, 3]
+                targets: [1, 2, 3, 5, 9]
             },
             {
                 className: 'text-right',
@@ -415,84 +338,6 @@
         ]
     });
 
-    const tableManagement = new DataTable('#table_management', {
-        info: true,
-        processing: true,
-        serverSide: true,
-        order: [],
-        iDisplayLength: -1,
-        bLengthChange: false,
-        searching: false,
-        paging: false,
-        scrollX: true,
-        ajax: {
-            url: '<?= url_to('vulnerabilities.list_management') ?>',
-            type: 'POST'
-        },
-        columnDefs: [
-            {
-                width: '30%',
-                targets: [1, 5]
-            },
-            {
-                width: '40%',
-                targets: [2]
-            },
-            {
-                className: 'text-center',
-                targets: [0, 1, 2, 8]
-            },
-            {
-                className: 'text-nowrap',
-                targets: [-1],
-                orderable: false,
-                searchable: false
-            }
-        ]
-    });
-
-    const tableTreatment = new DataTable('#table_treatment', {
-        info: true,
-        processing: true,
-        serverSide: true,
-        order: [],
-        iDisplayLength: -1,
-        bLengthChange: false,
-        searching: false,
-        paging: false,
-        scrollX: true,
-        ajax: {
-            url: '<?= url_to('vulnerabilities.list_treatment') ?>',
-            type: 'POST'
-        },
-        columnDefs: [
-            {
-                width: '30%',
-                targets: [1, 5]
-            },
-            {
-                width: '40%',
-                targets: [2]
-            },
-            {
-                className: 'text-center',
-                targets: [0, 1, 2, 3, 9]
-            },
-            {
-                className: 'text-nowrap',
-                targets: [-1],
-                orderable: false,
-                searchable: false
-            }
-        ]
-    });
-
-    function reloadTable() {
-        tableMap.draw();
-        tableManagement.draw();
-        tableTreatment.draw();
-    }
-
     function addMap() {
         save_method = 'add';
         $('#form_map')[0].reset();
@@ -501,32 +346,8 @@
         $('#form_map.form-group').removeClass('has-error');
         $('#form_map .help-block').empty();
         $('#modal_map .modal-title').text('Adicionar mapa de vulnerabilidade');
-        mapId = '';
+        vulnerabilityId = '';
         modalMap.show();
-    }
-
-    function addManagement() {
-        save_method = 'add';
-        $('#form_management')[0].reset();
-        $('#form_management').find('input, select, textarea').removeClass('is-invalid');
-        $('#form_management').find('div.invalid-feedback').html('');
-        $('#form_management.form-group').removeClass('has-error');
-        $('#form_management .help-block').empty();
-        $('#modal_management .modal-title').text('Adicionar gestão de vulnerabilidade');
-        managementId = '';
-        modalManagement.show();
-    }
-
-    function addTreatment() {
-        save_method = 'add';
-        $('#form_treatment')[0].reset();
-        $('#form_treatment').find('input, select, textarea').removeClass('is-invalid');
-        $('#form_treatment').find('div.invalid-feedback').html('');
-        $('#form_treatment.form-group').removeClass('has-error');
-        $('#form_treatment .help-block').empty();
-        $('#modal_treatment .modal-title').text('Adicionar plano de tratamento de vulnerabilidade');
-        treatmentId = '';
-        modalTreatment.show();
     }
 
     function editMap(url) {
@@ -543,7 +364,7 @@
                 $('#form_map .help-block').empty();
             },
             success: function (json) {
-                mapId = json.id;
+                vulnerabilityId = json.id;
                 $.each(json, function (key, value) {
                     if (value !== null && typeof value === 'object') {
                         const id = $('#form_map [name="' + key + '"]').prop('id');
@@ -577,7 +398,7 @@
                 $('#form_management .help-block').empty();
             },
             success: function (json) {
-                managementId = json.id;
+                vulnerabilityId = json.id_vulnerabilidade;
                 $.each(json, function (key, value) {
                     if (value !== null && typeof value === 'object') {
                         const id = $('#form_management [name="' + key + '"]').prop('id');
@@ -615,7 +436,7 @@
                 $('#form_treatment .help-block').empty();
             },
             success: function (json) {
-                treatmentId = json.id;
+                vulnerabilityId = json.id_vulnerabilidade;
                 $.each(json, function (key, value) {
                     if (value !== null && typeof value === 'object') {
                         const id = $('#form_treatment [name="' + key + '"]').prop('id');
@@ -644,7 +465,7 @@
             url = '<?= url_to('vulnerabilities.create_map') ?>'
             type = 'POST';
         } else {
-            url = ('<?= url_to('vulnerabilities.update_map', 0) ?>').replace('0', mapId);
+            url = ('<?= url_to('vulnerabilities.update_map', 0) ?>').replace('0', vulnerabilityId);
             type = 'PUT';
         }
         $.ajax({
@@ -670,65 +491,49 @@
     }
 
     function saveManagement() {
-        let url;
-        let type;
-        if (save_method === 'add') {
-            url = '<?= url_to('vulnerabilities.create_management') ?>'
-            type = 'POST';
-        } else {
-            url = ('<?= url_to('vulnerabilities.update_management', 0) ?>').replace('0', managementId);
-            type = 'PUT';
-        }
         $.ajax({
-            url: url,
-            type: type,
+            url: '<?= url_to('vulnerabilities.save_management') ?>',
+            type: 'POST',
             data: $('#form_management').serialize(),
             dataType: 'json',
             beforeSend: function () {
                 clearErrors('#form_management');
-                $('#btnSaveManagement').text('Salvando...').attr('disabled', true);
+                $('#btnSaveManagement, #btnDeleteManagement').attr('disabled', true);
+                $('#btnSaveManagement').text('Salvando...');
             },
             success: function () {
                 modalManagement.hide();
-                tableManagement.draw();
             },
             error: function (event) {
                 showErrors('#form_management', event);
             },
             complete: function () {
-                $('#btnSaveManagement').text('Salvar').attr('disabled', false);
+                $('#btnSaveManagement, #btnDeleteManagement').attr('disabled', false);
+                $('#btnSaveManagement').text('Salvar');
             }
         });
     }
 
     function saveTreatment() {
-        let url;
-        let type;
-        if (save_method === 'add') {
-            url = '<?= url_to('vulnerabilities.create_treatment') ?>'
-            type = 'POST';
-        } else {
-            url = ('<?= url_to('vulnerabilities.update_treatment', 0) ?>').replace('0', treatmentId);
-            type = 'PUT';
-        }
         $.ajax({
-            url: url,
-            type: type,
+            url: '<?= url_to('vulnerabilities.save_treatment') ?>',
+            type: 'POST',
             data: $('#form_treatment').serialize(),
             dataType: 'json',
             beforeSend: function () {
                 clearErrors('#form_treatment');
-                $('#btnSaveTreatment').text('Salvando...').attr('disabled', true);
+                $('#btnSaveTreatment, #btnDeleteTreatment').attr('disabled', true);
+                $('#btnSaveTreatment').text('Salvando...');
             },
             success: function () {
                 modalTreatment.hide();
-                tableTreatment.draw();
             },
             error: function (event) {
                 showErrors('#form_treatment', event);
             },
             complete: function () {
-                $('#btnSaveTreatment').text('Salvar').attr('disabled', false);
+                $('#btnSaveTreatment, #btnDeleteTreatment').attr('disabled', false);
+                $('#btnSaveTreatment').text('Salvar');
             }
         });
     }
@@ -746,27 +551,47 @@
         })
     }
 
-    function deleteManagement(url, label) {
-        confirmDeletion('Deseja remover a gestão de vulnerabilidade "' + label + '"?', () => {
+    function deleteManagement() {
+        const url = ('<?= url_to('vulnerabilities.delete_management', 0) ?>').replace('0', vulnerabilityId);
+        confirmDeletion('Deseja remover a gestão de vulnerabilidade "' + vulnerabilityId + '"?', () => {
             $.ajax({
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
+                beforeSend: function () {
+                    clearErrors('#form_management');
+                    $('#btnSaveManagement, #btnDeleteManagement').attr('disabled', true);
+                    $('#btnDeleteManagement').text('Limpando...');
+                },
                 success: function () {
-                    tableManagement.draw();
+                    modalManagement.hide();
+                },
+                complete: function () {
+                    $('#btnSaveManagement, #btnDeleteManagement').attr('disabled', false);
+                    $('#btnDeleteManagement').text('Limpar');
                 }
             });
         })
     }
 
-    function deleteTreatment(url, label) {
-        confirmDeletion('Deseja remover o plano de tratamento de vulnerabilidade "' + label + '"?', () => {
+    function deleteTreatment() {
+        const url = ('<?= url_to('vulnerabilities.delete_treatment', 0) ?>').replace('0', vulnerabilityId);
+        confirmDeletion('Deseja remover o plano de tratamento de vulnerabilidade "' + vulnerabilityId + '"?', () => {
             $.ajax({
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
+                beforeSend: function () {
+                    clearErrors('#form_treatment');
+                    $('#btnSaveTreatment, #btnDeleteTreatment').attr('disabled', true);
+                    $('#btnDeleteTreatment').text('Limpando...');
+                },
                 success: function () {
-                    tableTreatment.draw();
+                    modalTreatment.hide();
+                },
+                complete: function () {
+                    $('#btnSaveTreatment, #btnDeleteTreatment').attr('disabled', false);
+                    $('#btnDeleteTreatment').text('Limpar');
                 }
             });
         })

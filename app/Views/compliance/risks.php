@@ -363,7 +363,7 @@
     }
 
     function deleteDetails() {
-        const url = ('<?= url_to('risks.save_details', 0) ?>').replace('0', riskId);
+        const url = ('<?= url_to('risks.delete_details', 0) ?>').replace('0', riskId);
         confirmDeletion('Deseja remover os detalhes do risco "' + riskId + '"?', () => {
             $.ajax({
                 url: url,

@@ -366,7 +366,7 @@
     }
 
     function deleteDetails() {
-        const url = ('<?= url_to('incidents.save_details', 0) ?>').replace('0', incidentId);
+        const url = ('<?= url_to('incidents.delete_details', 0) ?>').replace('0', incidentId);
         confirmDeletion('Deseja remover os detalhes do incidente "' + incidentId + '"?', () => {
             $.ajax({
                 url: url,
