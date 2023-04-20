@@ -7,6 +7,7 @@
 use App\Controllers\Compliance\Incidents;
 use App\Controllers\Compliance\ProcessualStructure;
 use App\Controllers\Compliance\RightHolders;
+use App\Controllers\Compliance\Risks;
 use App\Controllers\Compliance\Threats;
 use App\Controllers\Compliance\Vulnerabilities;
 use CodeIgniter\Router\RouteCollection;
@@ -96,6 +97,20 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
         $routes->post('detalhes', [Incidents::class, 'saveDetails'], ['as' => 'incidents.save_details']);
         $routes->delete('(:num)', [Incidents::class, 'delete'], ['as' => 'incidents.delete']);
         $routes->delete('detalhes/(:num)', [Incidents::class, 'deleteDetails'], ['as' => 'incidents.delete_details']);
+//        });
+    });
+
+    $routes->group('gestao-de-riscos', static function ($routes) {
+        $routes->get('/', [Risks::class, 'index'], ['as' => 'risks']);
+//        $routes->group('api', static function ($routes) {
+        $routes->post('listar', [Risks::class, 'list'], ['as' => 'risks.list']);
+        $routes->get('(:num)', [Risks::class, 'edit'], ['as' => 'risks.edit']);
+        $routes->get('detalhes/(:num)', [Risks::class, 'editDetails'], ['as' => 'risks.edit_details']);
+        $routes->post('/', [Risks::class, 'create'], ['as' => 'risks.create']);
+        $routes->put('(:num)', [Risks::class, 'update'], ['as' => 'risks.update']);
+        $routes->post('detalhes', [Risks::class, 'saveDetails'], ['as' => 'risks.save_details']);
+        $routes->delete('(:num)', [Risks::class, 'delete'], ['as' => 'risks.delete']);
+        $routes->delete('detalhes/(:num)', [Risks::class, 'deleteDetails'], ['as' => 'risks.delete_details']);
 //        });
     });
 

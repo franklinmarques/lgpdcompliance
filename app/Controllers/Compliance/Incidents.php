@@ -31,7 +31,7 @@ class Incidents extends BaseController
             ->table('conformidade_incidentes')
             ->select('id, descricao, ano, data_hora, origem')
             ->select('departamento_responsavel, departamentos_afetados')
-            ->select("DATE_FORMAT(data_hora, '%d/%m/%Y') AS data_hora_de", false)
+            ->select("DATE_FORMAT(data_hora, '%d/%m/%Y %H:%i') AS data_hora_de", false)
             ->where('id_empresa', session('empresa'))
             ->getCompiledSelect();
 

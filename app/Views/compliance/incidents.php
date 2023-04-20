@@ -20,7 +20,7 @@
         <h5 class="card-title text-center">Gestão de incidentes</h5>
         <div class="row my-4">
             <div class="col-auto">
-                <button id="new_map" onclick="addIncident()" class="btn btn-primary">
+                <button id="new_incident" onclick="addIncident()" class="btn btn-primary">
                     <i class="fa fa-plus"></i> Novo incidente
                 </button>
             </div>
@@ -76,7 +76,7 @@
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="responsible_department" class="form-label">Departamento responsável
+                        <label for="responsible_department" class="form-label">Departamento responsável pelo
                             tratamento</label>
                         <input id="responsible_department" name="departamento_responsavel" class="form-control"
                                value="">
@@ -120,7 +120,7 @@
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-6 mb-3">
-                        <label for="incident_qualification" class="form-label">Qualificação do incident</label>
+                        <label for="incident_qualification" class="form-label">Qualificação do incidente</label>
                         <input id="incident_qualification" name="qualificacao_incidente" class="form-control">
                         <div class="invalid-feedback"></div>
                     </div>
@@ -197,20 +197,16 @@
         },
         columnDefs: [
             {
-                width: '30%',
-                targets: [1, 5]
-            },
-            {
-                width: '40%',
-                targets: [2]
-            },
-            {
-                className: 'text-center',
-                targets: [1, 2, 3]
+                width: '25%',
+                targets: [1, 4, 5, 6]
             },
             {
                 className: 'text-right',
-                targets: [4]
+                targets: [0]
+            },
+            {
+                className: 'text-center',
+                targets: [2, 3]
             },
             {
                 className: 'text-nowrap',
