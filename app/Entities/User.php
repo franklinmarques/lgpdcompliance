@@ -210,55 +210,55 @@ class User extends AbstractEntity implements AuthEntityInterface
 
     public function setTipo(?string $value = null): static
     {
-        $this->attributes['tipo'] = UserTypeEnum::tryFrom($value)->value ?? null;
+        $this->attributes['tipo'] = UserTypeEnum::tryFrom($value)?->value;
         return $this;
     }
 
     public function setSexo(?string $value = null): static
     {
-        $this->attributes['sexo'] = GenderEnum::tryFrom($value)->value ?? null;
+        $this->attributes['sexo'] = GenderEnum::tryFrom($value)?->value;
         return $this;
     }
 
     public function setTipoTelaInicial(?int $value = null): static
     {
-        $this->attributes['tipo_tela_inicial'] = UserSplashScreenTypeEnum::tryFrom($value)->value ?? null;
+        $this->attributes['tipo_tela_inicial'] = UserSplashScreenTypeEnum::tryFrom($value)?->value;
         return $this;
     }
 
     public function setTipoVinculo(?int $value = null): static
     {
-        $this->attributes['tipo_vinculo'] = UserBondTypeEnum::tryFrom($value)->value ?? null;
+        $this->attributes['tipo_vinculo'] = UserBondTypeEnum::tryFrom($value)?->value;
         return $this;
     }
 
     public function setTipoPessoaContaBancaria(?string $value = null): static
     {
-        $this->attributes['tipo_pessoa_conta_bancaria'] = UserPersonKindEnum::tryFrom($value)->value ?? null;
+        $this->attributes['tipo_pessoa_conta_bancaria'] = UserPersonKindEnum::tryFrom($value)?->value;
         return $this;
     }
 
     public function setTipoContaBancaria(?string $value = null): static
     {
-        $this->attributes['tipo_conta_bancaria'] = UserBankAccountTypeEnum::tryFrom($value)->value ?? null;
+        $this->attributes['tipo_conta_bancaria'] = UserBankAccountTypeEnum::tryFrom($value)?->value;
         return $this;
     }
 
     public function setTipoDemissao(?int $value = null): static
     {
-        $this->attributes['tipo_demissao'] = UserDismissalTypeEnum::tryFrom($value)->value ?? null;
+        $this->attributes['tipo_demissao'] = UserDismissalTypeEnum::tryFrom($value)?->value;
         return $this;
     }
 
     public function setStatus(?int $value = null): static
     {
-        $this->attributes['status'] = UserStatusEnum::tryFrom($value)->value ?? null;
+        $this->attributes['status'] = UserStatusEnum::tryFrom($value)?->value;
         return $this;
     }
 
     public function setNivelAcesso(?int $value = null): static
     {
-        $this->attributes['nivel_acesso'] = UserAccessLevelEnum::tryFrom($value)->value ?? null;
+        $this->attributes['nivel_acesso'] = UserAccessLevelEnum::tryFrom($value)?->value;
         return $this;
     }
 

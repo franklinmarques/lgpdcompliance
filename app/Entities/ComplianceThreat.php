@@ -34,7 +34,7 @@ class ComplianceThreat extends Entity
 
     public function setGrauSeveridade(?int $value = null): static
     {
-        $this->attributes['grau_severidade'] = ComplianceThreatSeverityEnum::tryFrom($value)->value ?? null;
+        $this->attributes['grau_severidade'] = ComplianceThreatSeverityEnum::tryFrom($value)?->value;
         return $this;
     }
 }

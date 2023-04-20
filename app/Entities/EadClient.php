@@ -25,7 +25,7 @@ class EadClient extends Entity implements AuthEntityInterface
 {
     public function setStatus(?int $value = null): static
     {
-        $this->attributes['status'] = EadClientStatusEnum::tryFrom($value)->value ?? null;
+        $this->attributes['status'] = EadClientStatusEnum::tryFrom($value)?->value;
         return $this;
     }
 }

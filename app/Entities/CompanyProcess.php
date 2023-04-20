@@ -26,6 +26,6 @@ class CompanyProcess extends Entity
 
     public function getSector(): object|array|null
     {
-        return (new CompanySectorModel)->find($this->attributes['id_setor'] ?? null);
+        return (new CompanySectorModel)->find($this->id_setor);
     }
 }

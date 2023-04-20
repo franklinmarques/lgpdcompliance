@@ -24,7 +24,7 @@ class FederativeUnit extends Entity
 
     public function getCapital(): object|array|null
     {
-        return (new CityModel)->find($this->attributes['cod_capital'] ?? null);
+        return (new CityModel)->find($this->cod_capital);
     }
 
     public function getCities(): object|array|null
@@ -34,7 +34,7 @@ class FederativeUnit extends Entity
             ->from('municipios a')
             ->join('estados b', 'b.cod_uf = a.cod_uf')
             ->join('estados c', 'b.cod_uf = a.cod_uf AND c.cod_capital = a.cod_mun', 'left')
-            ->where('a.cod_uf', $this->attributes['cod_uf'] ?? null)
+            ->where('a.cod_uf', $this->cod_uf)
             ->orderBy('c.cod_uf', 'desc')
             ->orderBy('municipio')
             ->groupBy('a.cod_mun')

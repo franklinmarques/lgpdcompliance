@@ -397,9 +397,7 @@ class DataTables
             }, $fields);
 
             foreach ($input['order'] as $order) {
-                if (isset($order['column']) and
-                    isset($orderColumns[$order['column']]) and
-                    $orderColumns[$order['column']] !== null) {
+                if (isset($order['column']) and !empty($orderColumns[$order['column']])) {
                     $orderBy[] = $this->alias . '.' . $orderColumns[$order['column']] . ' ' . strtoupper($order['dir']);
                 }
             }

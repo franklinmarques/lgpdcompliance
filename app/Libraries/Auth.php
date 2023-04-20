@@ -63,7 +63,7 @@ class Auth
 
     public function id()
     {
-        return $this->user->id ?? null;
+        return $this->user?->id;
     }
 
     public function validate(?string $email = null, ?string $password = null): bool
@@ -177,15 +177,15 @@ class Auth
             'cabecalho' => $this->user->cabecalho,
             'logomarca' => $this->user->logomarca,
             'foto' => $this->user->foto,
-            'foto_descricao' => $this->user->foto_descricao ?? null,
-            'depto' => $this->user->id_depto ?? null,
-            'area' => $this->user->id_area ?? null,
-            'setor' => $this->user->id_setor ?? null,
-            'cargo' => $this->user->id_cargo ?? null,
-            'funcao' => $this->user->id_funcao ?? null,
+            'foto_descricao' => $this->user?->foto_descricao,
+            'depto' => $this->user?->id_depto,
+            'area' => $this->user?->id_area,
+            'setor' => $this->user?->id_setor,
+            'cargo' => $this->user?->id_cargo,
+            'funcao' => $this->user?->id_funcao,
             'logado' => true,
             'id_log' => null,
-            'hash_acesso' => $this->user->hash_acesso ? json_encode($this->user->hash_acesso, true) : [],
+            'hash_acesso' => $this->user->hash_acesso ? json_decode($this->user->hash_acesso, true) : [],
             'KCFINDER' => [
                 'disabled' => false,
                 'uploadURL' => "upload/{$this->user->id}",
@@ -193,8 +193,8 @@ class Auth
             ],
         ]);
         session()->setFlashdata('scheduler', true);
-        session()->setFlashdata('recolher_menu', $this->user->recolher_menu ?? null);
-        session()->setFlashdata('pagina_inicial', $this->user->pagina_inicial ?? null);
+        session()->setFlashdata('recolher_menu', $this->user?->recolher_menu);
+        session()->setFlashdata('pagina_inicial', $this->user?->pagina_inicial);
     }
 
     public function updateSession($data): void
@@ -208,13 +208,13 @@ class Auth
                 'cabecalho' => $data->cabecalho,
                 'logomarca' => $data->logomarca,
                 'foto' => $data->foto,
-                'foto_descricao' => $data->foto_descricao ?? null,
-                'depto' => $data->id_depto ?? null,
-                'area' => $data->id_area ?? null,
-                'setor' => $data->id_setor ?? null,
-                'cargo' => $data->id_cargo ?? null,
-                'funcao' => $data->id_funcao ?? null,
-                'hash_acesso' => $data->hash_acesso ? json_decode($data->hash_acesso, true) : [],
+                'foto_descricao' => $data?->foto_descricao,
+                'depto' => $data?->id_depto,
+                'area' => $data?->id_area,
+                'setor' => $data?->id_setor,
+                'cargo' => $data?->id_cargo,
+                'funcao' => $data?->id_funcao,
+                'hash_acesso' => json_decode($data->hash_acesso ?? '', true),
             ]);
         }
     }
@@ -227,7 +227,7 @@ class Auth
     public function getLastLog($oldData)
     {
         $request = Services::request();
-        $idUsuario = $oldData->id ?? null;
+        $idUsuario = $oldData?->id;
         if (session()->has('logado')) {
             return (new SystemAccessModel)
                 ->select('id, id_usuario, endereco_ip, agente_usuario')

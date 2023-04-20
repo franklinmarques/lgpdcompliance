@@ -26,7 +26,7 @@ class ComplianceThreatManagement extends Entity
 
     public function setRespostaRisco(?string $value = null): static
     {
-        $this->attributes['resposta_risco'] = ComplianceThreatRiskResponseEnum::tryFrom($value)->value ?? null;
+        $this->attributes['resposta_risco'] = ComplianceThreatRiskResponseEnum::tryFrom($value)?->value;
         return $this;
     }
 }

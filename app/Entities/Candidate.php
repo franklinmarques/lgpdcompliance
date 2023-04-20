@@ -49,25 +49,25 @@ class Candidate extends Entity implements AuthEntityInterface
 {
     public function setSexo(?string $value = null): static
     {
-        $this->attributes['sexo'] = GenderEnum::tryFrom($value)->value ?? null;
+        $this->attributes['sexo'] = GenderEnum::tryFrom($value)?->value;
         return $this;
     }
 
     public function setEstadoCivil(?int $value = null): static
     {
-        $this->attributes['estado_civil'] = UserRecruitmentMaritalStatusEnum::tryFrom($value)->value ?? null;
+        $this->attributes['estado_civil'] = UserRecruitmentMaritalStatusEnum::tryFrom($value)?->value;
         return $this;
     }
 
     public function setNivelAcesso(?int $value = null): static
     {
-        $this->attributes['nivel_acesso'] = CandidateAccessLevelEnum::tryFrom($value)->value ?? null;
+        $this->attributes['nivel_acesso'] = CandidateAccessLevelEnum::tryFrom($value)?->value;
         return $this;
     }
 
     public function setStatus(?string $value = null): static
     {
-        $this->attributes['status'] = CandidateStatusEnum::tryFrom($value)->value ?? null;
+        $this->attributes['status'] = CandidateStatusEnum::tryFrom($value)?->value;
         return $this;
     }
 }

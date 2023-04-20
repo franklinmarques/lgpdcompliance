@@ -55,7 +55,7 @@ class Threats extends BaseController
                 $row->nome,
                 $row->area,
                 $row->responsavel_risco,
-                ComplianceThreatSeverityEnum::tryFrom($row->grau_severidade)->value ?? null,
+                ComplianceThreatSeverityEnum::tryFrom($row->grau_severidade)?->value,
                 $row->referencia_gestao_riscos,
                 $row->gestao_riscos_aplicada,
                 $row->tipo,

@@ -22,6 +22,6 @@ class City extends Entity
 
     public function getFederativeUnit(): object|array|null
     {
-        return (new FederativeUnitModel)->find($this->attributes['cod_uf'] ?? null);
+        return (new FederativeUnitModel)->find($this->cod_uf);
     }
 }

@@ -90,7 +90,7 @@ class MyRules
         $client = Services::curlrequest();
         $response = $client->get('https://viacep.com.br/ws/' . $str . '/json/', ['http_errors' => false]);
         $body = json_decode($response->getBody());
-        return !($response->getStatusCode() >= 400 or $body->erro ?? false);
+        return !($response->getStatusCode() >= 400 or $body?->erro);
     }
 
     /**

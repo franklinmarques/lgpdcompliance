@@ -208,7 +208,7 @@ class Users extends BaseController
             'complemento' => $body->complemento,
             'bairro' => $body->bairro,
             'estado' => $state->cod_uf,
-            'numero' => $body->unidade ?? null,
+            'numero' => $body?->unidade,
             'cidade' => form_dropdown('', ['' => 'selecione...'] + $cities, $body->ibge),
         ];
         return json_encode($data);
