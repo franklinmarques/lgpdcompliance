@@ -28,15 +28,15 @@
             <div class="col">
                 <label class="control-label">Exibir: </label>
                 <div class="form-check form-check-inline">
-                    <input class="form-check-input toggle-vis" id="search_standard_description" type="checkbox" value="4" checked>
+                    <input class="form-check-input toggle-vis" id="search_standard_description" type="checkbox" value="4">
                     <label class="form-check-label" for="search_standard_description">Ref. gestão de ameaça?</label>
                 </div>
                 <div class="form-check form-check-inline">
-                    <input class="form-check-input toggle-vis" id="search_standard_mandatory_classification" type="checkbox" value="5" checked>
+                    <input class="form-check-input toggle-vis" id="search_standard_mandatory_classification" type="checkbox" value="5">
                     <label class="form-check-label" for="search_standard_mandatory_classification">Aplicada gestão de ameaças?</label>
                 </div>
                 <div class="form-check form-check-inline">
-                    <input class="form-check-input toggle-vis" id="search_legislative_norm" type="checkbox" value="6" checked>
+                    <input class="form-check-input toggle-vis" id="search_legislative_norm" type="checkbox" value="6">
                     <label class="form-check-label" for="search_legislative_norm">Tipo de ameaça</label>
                 </div>
             </div>
@@ -273,6 +273,10 @@
             {
                 width: '25%',
                 targets: [0, 1, 2, 4]
+            },
+            {
+                visible: false,
+                targets: [4, 5, 6]
             },
             {
                 className: 'text-center',

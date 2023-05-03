@@ -34,15 +34,15 @@
         <div class="row-col">
             <label class="control-label">Exibir: </label>
             <div class="form-check form-check-inline">
-                <input class="form-check-input toggle-vis" id="search_standard_description" type="checkbox" value="1" checked>
+                <input class="form-check-input toggle-vis" id="search_standard_description" type="checkbox" value="1">
                 <label class="form-check-label" for="search_standard_description">Descritivo da norma</label>
             </div>
             <div class="form-check form-check-inline">
-                <input class="form-check-input toggle-vis" id="search_standard_mandatory_classification" type="checkbox" value="2" checked>
+                <input class="form-check-input toggle-vis" id="search_standard_mandatory_classification" type="checkbox" value="2">
                 <label class="form-check-label" for="search_standard_mandatory_classification">Classificação</label>
             </div>
             <div class="form-check form-check-inline">
-                <input class="form-check-input toggle-vis" id="search_legislative_norm" type="checkbox" value="3" checked>
+                <input class="form-check-input toggle-vis" id="search_legislative_norm" type="checkbox" value="3">
                 <label class="form-check-label" for="search_legislative_norm">Norma legislativa</label>
             </div>
         </div>
@@ -226,6 +226,10 @@
             {
                 width: '40%',
                 targets: [1]
+            },
+            {
+                visible: false,
+                targets: [1, 2, 3]
             },
             {
                 mRender: data => {

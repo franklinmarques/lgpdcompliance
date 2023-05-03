@@ -18,12 +18,41 @@
     </header>
     <div class="card-body">
         <h5 class="card-title text-center">Mapa de controle e tratamento de vulnerabilidades</h5>
-        <div class="tab-content mt-4" id="myTabContent">
+        <div class="tab-content my-4" id="myTabContent">
             <div class="row my-4">
                 <div class="col-auto">
                     <button id="new_map" onclick="addMap()" class="btn btn-primary">
                         <i class="fa fa-plus"></i> Mapa de vulnerabilidade
                     </button>
+                </div>
+                <div class="col-auto">
+                    <label class="control-label">Exibir: </label>
+                </div>
+                <div class="col">
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input toggle-vis" id="search_year_identification" type="checkbox" value="1">
+                        <label class="form-check-label" for="search_year_identification">Ano da identificação</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input toggle-vis" id="search_date_identification" type="checkbox" value="2">
+                        <label class="form-check-label" for="search_date_identification">Data da identificação</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input toggle-vis" id="search_hour_identification" type="checkbox" value="3">
+                        <label class="form-check-label" for="search_hour_identification">Hora da identificação</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input toggle-vis" id="search_type_identification" type="checkbox" value="4">
+                        <label class="form-check-label" for="search_type_identification">Tipo da identificação</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input toggle-vis" id="search_origin_identification" type="checkbox" value="6">
+                        <label class="form-check-label" for="search_origin_identification">Origem da identificação</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input toggle-vis" id="search_severrity_classification" type="checkbox" value="7">
+                        <label class="form-check-label" for="search_severrity_classification">Classificação de severidade</label>
+                    </div>
                 </div>
             </div>
             <div class="table-responsive">
@@ -52,7 +81,7 @@
 
 <?= $this->section('modal') ?>
 <div class="modal fade" id="modal_map" tabindex="-1">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header text-center">
                 <h4 class="modal-title w-100">Adicionar mapa de vulnerabilidade</h4>
@@ -120,7 +149,7 @@
 </div>
 
 <div class="modal fade" id="modal_management" tabindex="-1">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header text-center">
                 <h4 class="modal-title w-100">Adicionar gestão de vulnerabilidade</h4>
@@ -143,33 +172,33 @@
                                class="form-control flatpickr text-center">
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-12 mb-3">
+                    <div class="col-12 col-sm-6 mb-3">
                         <label for="responsible_for_identification" class="form-label">Responsável pela
                             identificação</label>
                         <textarea id="responsible_for_identification" name="responsavel_identificacao"
                                   class="form-control"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-12 mb-3">
+                    <div class="col-12 col-sm-6 mb-3">
                         <label for="description_of_the_flaw_or_vulnerability" class="form-label">Descrição da falha ou
                             vulnerabilidade</label>
                         <textarea id="description_of_the_flaw_or_vulnerability" name="descricao_falha_vulnerabilidade"
                                   class="form-control"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-12 mb-3">
+                    <div class="col-12 col-sm-6 mb-3">
                         <label for="suggested_technical_fix" class="form-label">Correção técnica sugerida</label>
                         <textarea id="suggested_technical_fix" name="correcao_tecnica_sugerida"
                                   class="form-control"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-12 mb-3">
+                    <div class="col-12 col-sm-6 mb-3">
                         <label for="applied_technical_correction" class="form-label">Correção técnica aplicada</label>
                         <textarea id="applied_technical_correction" name="correcao_tecnica_aplicada"
                                   class="form-control"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-12 col-md-8 mb-3">
+                    <div class="col-12 col-sm-6 mb-3">
                         <label for="responsible_for_correction" class="form-label">Responsável técnico pela
                             correção</label>
                         <input id="responsible_for_correction" name="responsavel_correcao" class="form-control"
@@ -197,7 +226,7 @@
 </div>
 
 <div class="modal fade" id="modal_treatment" tabindex="-1">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header text-center">
                 <h4 class="modal-title w-100">Adicionar plano de tratamento de vulnerabilidade</h4>
@@ -206,56 +235,56 @@
             <div class="modal-body">
                 <form action="#" id="form_treatment" class="row">
                     <input type="hidden" name="id_vulnerabilidade">
-                    <div class="col-12 col-md-8 mb-3">
+                    <div class="col-12 col-md-6 mb-3">
                         <label for="title_vulnerability" class="form-label">Título da vulnerabilidade <i
                                 class="text-danger">*</i></label>
                         <input id="title_vulnerability" name="titulo_vulnerabilidade" class="form-control" value="">
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-12 col-md-4 mb-3">
+                    <div class="col-12 col-sm-3 mb-3">
                         <label for="plan_datetime_identification" class="form-label">Data/hora identificação<i
                                 class="text-danger">*</i></label>
                         <input id="plan_datetime_identification" name="data_hora_identificacao" type="text"
                                class="form-control flatpickr text-center">
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-12 col-md-auto mb-3">
+                    <div class="col-12 col-sm-3 col-md-auto mb-3">
                         <label for="identification_type" class="form-label">Tipo de identificação</label>
                         <?= form_dropdown('tipo_identificacao', ['' => 'selecione...'] + $identificationTypes, '', 'id="identification_type" class="form-select"') ?>
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-12 col-md-8 mb-3">
+                    <div class="col-12 col-sm-6 mb-3">
                         <label for="origin" class="form-label">Origem da identificação</label>
                         <input id="origin" name="origem" class="form-control" value="">
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-12 col-md-8 mb-3">
+                    <div class="col-12 col-sm-6 mb-3">
                         <label for="severity_rating" class="form-label">Classificação de severidade</label>
                         <input name="classificacao_severidade" id="severity_rating" class="form-control" value="">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 col-sm-6 mb-3">
+                        <label for="risk_response" class="form-label">Resposta ao risco</label>
+                        <textarea name="resposta_ao_risco" id="risk_response" class="form-control"></textarea>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 col-sm-6 mb-3">
+                        <label for="action_plan" class="form-label">plano de ação</label>
+                        <textarea id="action_plan" name="plano_acao"
+                                  class="form-control"></textarea>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 col-sm-6 mb-3">
+                        <label for="vulnerability_plan_report" class="form-label">Relatório do plano de
+                            vulnerabilidade</label>
+                        <textarea id="vulnerability_plan_report" name="relatório_plano_vulnerabilidade"
+                                  class="form-control"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-4 mb-3">
                         <label for="execution_date" class="form-label">Data de execução</label>
                         <input id="execution_date" name="data_execucao" type="text"
                                class="form-control flatpickr_date text-center">
-                        <div class="invalid-feedback"></div>
-                    </div>
-                    <div class="col-12 mb-3">
-                        <label for="risk_response" class="form-label">Resposta ao risco</label>
-                        <textarea name="resposta_ao_risco" id="risk_response" class="form-control"></textarea>
-                        <div class="invalid-feedback"></div>
-                    </div>
-                    <div class="col-12 mb-3">
-                        <label for="action_plan" class="form-label">plano de ação</label>
-                        <textarea id="action_plan" name="plano_acao"
-                                  class="form-control"></textarea>
-                        <div class="invalid-feedback"></div>
-                    </div>
-                    <div class="col-12 mb-3">
-                        <label for="vulnerability_plan_report" class="form-label">Relatório do plano de
-                            vulnerabilidade</label>
-                        <textarea id="vulnerability_plan_report" name="relatório_plano_vulnerabilidade"
-                                  class="form-control"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>
@@ -318,6 +347,10 @@
                 targets: [2]
             },
             {
+                visible: false,
+                targets: [1, 2, 3, 4, 6, 7]
+            },
+            {
                 className: 'text-center',
                 targets: [1, 2, 3, 5, 9]
             },
@@ -332,6 +365,10 @@
                 searchable: false
             }
         ]
+    });
+
+    $('input.toggle-vis').on('click', function () {
+        tableMap.column(this.value).visible(this.checked);
     });
 
     function addMap() {

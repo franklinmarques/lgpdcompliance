@@ -56,8 +56,8 @@ class Vulnerabilities extends BaseController
                 $row->resposta_ao_risco,
                 AffirmationNegationEnum::tryFrom($row->plano_acao_mapeado)?->label(),
                 '<button class="btn btn-sm btn-primary" onclick="editMap(\'' . url_to('vulnerabilities.edit', $row->id) . '\')" title="Editar mapa"><i class="fa fa-pencil"></i></button>
-                 <button class="btn btn-sm btn-primary" onclick="editManagement(\'' . url_to('vulnerabilities.edit_management', $row->id) . '\')">Gestão de vulnerabilidades</button>
-                 <button class="btn btn-sm btn-primary" onclick="editTreatment(\'' . url_to('vulnerabilities.edit_treatment', $row->id) . '\')">Planos de tratamento de vulnerabilidades</button>
+                 <button class="btn btn-sm btn-primary" onclick="editManagement(\'' . url_to('vulnerabilities.edit_management', $row->id) . '\')">Gestão da vulnerabilidade</button>
+                 <button class="btn btn-sm btn-primary" onclick="editTreatment(\'' . url_to('vulnerabilities.edit_treatment', $row->id) . '\')">Tratamento da vulnerabilidade</button>
                  <button class="btn btn-sm btn-danger" onclick="deleteMap(\'' . url_to('vulnerabilities.delete', $row->id) . "','" . $row->id . '\')" title="Excluir mapa"><i class="fa fa-trash"></i></button>',
             ];
         }
