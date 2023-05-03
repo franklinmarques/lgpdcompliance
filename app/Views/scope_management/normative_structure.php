@@ -18,10 +18,33 @@
     </header>
     <div class="card-body">
         <h5 class="card-title text-center">Estrutura Normativa</h5>
-        <div class="row-cols-auto my-3" id="standard_add_button">
-            <button id="new_standard" class="btn btn-primary" onclick="addStandard()"><i
-                    class="fa fa-plus"></i> Nova norma
-            </button>
+        <div class="row align-items-end">
+            <div class="col-auto my-3" id="standard_add_button">
+                <button id="new_standard" class="btn btn-primary" onclick="addStandard()"><i
+                        class="fa fa-plus"></i> Nova norma
+                </button>
+            </div>
+            <div class="col-4 mb-3">
+                <label for="search_standard_name" class="form-label">Selecionar norma</label>
+                <select id="search_standard_name" name="nome" class="form-select" onchange="tableStandard.draw()">
+                    <option value="">Todas</option>
+                </select>
+            </div>
+        </div>
+        <div class="row-col">
+            <label class="control-label">Exibir: </label>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input toggle-vis" id="search_standard_description" type="checkbox" value="1" checked>
+                <label class="form-check-label" for="search_standard_description">Descritivo da norma</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input toggle-vis" id="search_standard_mandatory_classification" type="checkbox" value="2" checked>
+                <label class="form-check-label" for="search_standard_mandatory_classification">Classificação</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input toggle-vis" id="search_legislative_norm" type="checkbox" value="3" checked>
+                <label class="form-check-label" for="search_legislative_norm">Norma legislativa</label>
+            </div>
         </div>
         <table id="table_standards" class="table table-bordered table-sm mt-5 w-100">
             <thead>
@@ -31,8 +54,8 @@
             <tr class="mt-3">
                 <th>Nome</th>
                 <th>Descritivo</th>
-                <th>Classificação</th>
-                <th>Norma legislativa</th>
+                <th>Classificação obrigatória?</th>
+                <th>Norma legislativa?</th>
                 <th class="text-center">Ações</th>
                 <th>Nome</th>
                 <th class="text-center">Ações</th>
@@ -45,7 +68,7 @@
 
 <?= $this->section('modal') ?>
 <div class="modal fade" id="modal_standard" tabindex="-1">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header text-center">
                 <h4 class="modal-title w-100">Adicionar norma</h4>
@@ -74,7 +97,7 @@
                             <input name="classificacao_obrigatoria" class="form-check-input" type="checkbox" value="1"
                                    id="standard_mandatory_classification">
                             <label class="form-check-label" for="standard_mandatory_classification">
-                                Classificação obrigatória
+                                Classificação obrigatória?
                             </label>
                             <div class="invalid-feedback"></div>
                         </div>
@@ -82,7 +105,7 @@
                             <input name="norma_legislativa" class="form-check-input" type="checkbox" value="1"
                                    id="legislative_norm">
                             <label class="form-check-label" for="legislative_norm">
-                                Norma legislativa
+                                Norma legislativa?
                             </label>
                             <div class="invalid-feedback"></div>
                         </div>
@@ -99,7 +122,7 @@
 </div>
 
 <div class="modal fade" id="modal_requirement" tabindex="-1">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header text-center">
                 <h4 class="modal-title w-100">Adicionar requerimento</h4>
@@ -108,17 +131,17 @@
             <div class="modal-body">
                 <form action="#" id="form_requirement" class="row">
                     <div class="col-12 mb-3">
-                        <label for="requirement_name" class="form-label">Nome <i class="text-danger">*</i></label>
+                        <label for="requirement_name" class="form-label">Nome da norma <i class="text-danger">*</i></label>
                         <input name="nome" id="requirement_name" class="form-control" value="">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="number" class="form-label">Número <i class="text-danger">*</i></label>
+                        <label for="number" class="form-label">Código da norma <i class="text-danger">*</i></label>
                         <input name="numero" id="number" class="form-control" value="">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="standard_id" class="form-label">Norma <i class="text-danger">*</i></label>
+                        <label for="standard_id" class="form-label">Tipo de norma <i class="text-danger">*</i></label>
                         <?= form_dropdown('id_norma', ['' => 'selecione...'] + $standards, '', 'id="standard_id" class="form-select"'); ?>
                         <div class="invalid-feedback"></div>
                     </div>
@@ -185,7 +208,14 @@
         paging: false,
         ajax: {
             url: '<?= url_to('normative_structure.list_standards') ?>',
-            type: 'POST'
+            type: 'POST',
+            data: {
+               standard_id: $('#search_standard_name').val()
+            },
+            dataSrc: json => {
+                $('#search_standard_name').html($(json.standards).html());
+                return json.data;
+            }
         },
         rowsGroup: [4, 0, 1, 2, 3, 6, 4, 5],
         columnDefs: [
@@ -198,7 +228,7 @@
                 targets: [1]
             },
             {
-                mRender: function (data) {
+                mRender: data => {
                     if (data === '1') {
                         data = '<i class="fa fa-check fw-bolder text-success"></i>';
                     } else if (data === '0') {
@@ -216,6 +246,10 @@
                 searchable: false
             }
         ]
+    });
+
+    $('input.toggle-vis').on('click', function() {
+        tableStandard.column(this.value).visible(this.checked);
     });
 
     function addStandard() {
@@ -238,7 +272,7 @@
             data: {
                 standard_id: standardId
             },
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'add';
                 $('#form_requirement')[0].reset();
                 $('#form_requirement [name="id"]').val('');
@@ -249,7 +283,7 @@
                 $('#modal_requirement .combo_nivel1').hide();
                 $('#modal_requirement .modal-title').text('Adicionar novo requisito');
             },
-            success: function (json) {
+            success: json => {
                 $('#standard_id').html($(json.standards).html());
                 requirementId = '';
                 modalRequirement.show();
@@ -262,7 +296,7 @@
             url: url,
             type: 'GET',
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'update';
                 $('#form_standard')[0].reset();
                 $('#form_standard').find('input, select, textarea').removeClass('is-invalid');
@@ -270,9 +304,9 @@
                 $('#form_standard.form-group').removeClass('has-error');
                 $('#form_standard .help-block').empty();
             },
-            success: function (json) {
+            success: json => {
                 standardId = json.id;
-                $.each(json, function (key, value) {
+                $.each(json, (key, value) => {
                     if ($('#form_standard [name="' + key + '"]').is(':checkbox') === false) {
                         $('#form_standard [name="' + key + '"]').val(value);
                     } else {
@@ -291,7 +325,7 @@
             url: url,
             type: 'GET',
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'update';
                 $('#form_requirement')[0].reset();
                 $('#form_requirement').find('input, select, textarea').removeClass('is-invalid');
@@ -299,9 +333,9 @@
                 $('#form_requirement.form-group').removeClass('has-error');
                 $('#form_requirement .help-block').empty();
             },
-            success: function (json) {
+            success: json => {
                 requirementId = json.id;
-                $.each(json, function (key, value) {
+                $.each(json, (key, value) => {
                     if ($('#form_requirement [name="' + key + '"]').is(':checkbox') === false) {
                         $('#form_requirement [name="' + key + '"]').val(value);
                     } else {
@@ -329,16 +363,16 @@
             type: type,
             data: $('#form_standard').serialize(),
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 $('#form_standard').find('input, select, textarea').removeClass('is-invalid');
                 $('#form_standard').find('div.invalid-feedback').html('');
                 $('#btnSaveStandard').text('Salvando...').attr('disabled', true);
             },
-            success: function () {
+            success: () => {
                 modalStandard.hide();
                 tableStandard.draw();
             },
-            error: function (event) {
+            error: event => {
                 if (event.status === 422) {
                     Object.entries(event.responseJSON).forEach(([field, message]) => {
                         $('#form_standard').find('[name="' + field + '"]').addClass('is-invalid');
@@ -346,7 +380,7 @@
                     });
                 }
             },
-            complete: function () {
+            complete: () => {
                 $('#btnSaveStandard').text('Salvar').attr('disabled', false);
             }
         });
@@ -367,16 +401,16 @@
             type: type,
             data: $('#form_requirement').serialize(),
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 $('#form_requirement').find('input, select, textarea').removeClass('is-invalid');
                 $('#form_requirement').find('div.invalid-feedback').html('');
                 $('#btnSaveRequirement').text('Salvando...').attr('disabled', true);
             },
-            success: function () {
+            success: () => {
                 modalRequirement.hide();
                 tableStandard.draw();
             },
-            error: function (event) {
+            error: event => {
                 if (event.status === 422) {
                     Object.entries(event.responseJSON).forEach(([field, message]) => {
                         $('#form_requirement').find('[name="' + field + '"]').addClass('is-invalid');
@@ -384,7 +418,7 @@
                     });
                 }
             },
-            complete: function () {
+            complete: () => {
                 $('#btnSaveRequirement').text('Salvar').attr('disabled', false);
             }
         });
@@ -397,7 +431,7 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: function () {
+                success: () => {
                     tableStandard.draw();
                 }
             });
@@ -410,7 +444,7 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: function () {
+                success: () => {
                     tableStandard.draw();
                 }
             });

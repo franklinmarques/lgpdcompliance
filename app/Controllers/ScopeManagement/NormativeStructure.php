@@ -62,6 +62,11 @@ class NormativeStructure extends BaseController
             ];
         }
         $output->data = $data;
+        $standards = (new CompanyStandardModel)
+            ->where('id_empresa', session('empresa'))
+            ->orderBy('nome')->findAll();
+        $standards = ['' => 'Todas'] + array_column($standards, 'nome', 'id');
+        $output->standards = form_dropdown('', $standards, $this->request->getGet('standard_id'));
         return json_encode($output);
     }
 
