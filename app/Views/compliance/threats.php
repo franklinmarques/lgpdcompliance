@@ -19,24 +19,38 @@
     </header>
     <div class="card-body">
         <h5 class="card-title text-center">Mapa de controle e tratamento de ameaças</h5>
-        <div class="row my-4">
+        <div class="row align-items-center my-4">
             <div class="col-auto">
                 <button id="new_map" onclick="addMap()" class="btn btn-primary">
                     <i class="fa fa-plus"></i> Mapa de ameaça
                 </button>
+            </div>
+            <div class="col">
+                <label class="control-label">Exibir: </label>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input toggle-vis" id="search_standard_description" type="checkbox" value="4" checked>
+                    <label class="form-check-label" for="search_standard_description">Ref. gestão de ameaça?</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input toggle-vis" id="search_standard_mandatory_classification" type="checkbox" value="5" checked>
+                    <label class="form-check-label" for="search_standard_mandatory_classification">Aplicada gestão de ameaças?</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input toggle-vis" id="search_legislative_norm" type="checkbox" value="6" checked>
+                    <label class="form-check-label" for="search_legislative_norm">Tipo de ameaça</label>
+                </div>
             </div>
         </div>
         <div class="table-responsive">
             <table id="table_map" class="table table-sm mt-5 w-100">
                 <thead>
                 <tr class="mt-3">
-                    <th>ID da ameaça</th>
                     <th>Identificação da ameaça</th>
                     <th>Área</th>
                     <th>Responsável pelo risco</th>
                     <th>Severidade da ameaça</th>
-                    <th>Ref. gestão de riscos</th>
-                    <th>Aplicada gestão de riscos?</th>
+                    <th>Ref. gestão de ameaças</th>
+                    <th>Aplicada gestão de ameaças?</th>
                     <th>Tipo da ameaça</th>
                     <th class="text-center">Ações</th>
                 </tr>
@@ -73,8 +87,8 @@
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-8 mb-3">
-                        <label for="map_responsible_for_risk" class="form-label">Responsável pelo risco</label>
-                        <input id="map_responsible_for_risk" name="responsavel_risco" class="form-control" value="">
+                        <label for="map_responsible_for_threat" class="form-label">Responsável pela ameaça</label>
+                        <input id="map_responsible_for_threat" name="responsavel_ameaca" class="form-control" value="">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-auto mb-3">
@@ -83,17 +97,17 @@
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="risk_management_reference" class="form-label">Ref. gestão de riscos</label>
-                        <textarea id="risk_management_reference" name="referencia_gestao_riscos"
+                        <label for="threat_management_reference" class="form-label">Ref. gestão de ameaças</label>
+                        <textarea id="threat_management_reference" name="referencia_gestao_ameacas"
                                   class="form-control"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="row-col">
                         <div class="form-check">
-                            <input id="applied_risk_management" name="gestao_riscos_aplicada" class="form-check-input"
+                            <input id="applied_threat_management" name="gestao_ameacas_aplicada" class="form-check-input"
                                    type="checkbox" value="1">
-                            <label for="applied_risk_management" class="form-check-label">
-                                Gestão de risco aplicada
+                            <label for="applied_threat_management" class="form-check-label">
+                                Gestão de ameaça aplicada
                             </label>
                             <div class="invalid-feedback"></div>
                         </div>
@@ -120,8 +134,8 @@
                 <form action="#" id="form_management" class="row">
                     <input type="hidden" name="id_ameaca">
                     <div class="col-12 mb-3">
-                        <label for="risk_factor" class="form-label">Fator de risco <i class="text-danger">*</i></label>
-                        <textarea id="risk_factor" name="fator_risco" class="form-control"></textarea>
+                        <label for="threat_factor" class="form-label">Fator de ameaça <i class="text-danger">*</i></label>
+                        <textarea id="threat_factor" name="fator_ameaca" class="form-control"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
@@ -130,8 +144,8 @@
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-auto mb-3">
-                        <label for="risk_response" class="form-label">Resposta ao risco</label>
-                        <?= form_dropdown('resposta_risco', ['' => 'selecione...'] + $riskResponses, '', 'id="risk_response" class="form-select"') ?>
+                        <label for="threat_response" class="form-label">Resposta à ameaça</label>
+                        <?= form_dropdown('resposta_ameaca', ['' => 'selecione...'] + $riskResponses, '', 'id="threat_response" class="form-select"') ?>
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>
@@ -245,11 +259,12 @@
     const modalTreatment = new bootstrap.Modal(document.getElementById('modal_treatment'));
 
     const tableMap = new DataTable('#table_map', {
-        info: true,
+        info: false,
         processing: true,
         serverSide: true,
         order: [],
         scrollX: true,
+        lengthChange: false,
         ajax: {
             url: '<?= url_to('threats.list') ?>',
             type: 'POST'
@@ -257,15 +272,11 @@
         columnDefs: [
             {
                 width: '25%',
-                targets: [1, 2, 3, 5]
+                targets: [0, 1, 2, 4]
             },
             {
                 className: 'text-center',
-                targets: [6]
-            },
-            {
-                className: 'text-right',
-                targets: [0]
+                targets: [5]
             },
             {
                 className: 'text-nowrap',
@@ -274,6 +285,10 @@
                 searchable: false
             }
         ]
+    });
+
+    $('input.toggle-vis').on('click', function () {
+        tableMap.column(this.value).visible(this.checked);
     });
 
     function addMap() {
@@ -293,7 +308,7 @@
             url: url,
             type: 'GET',
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'update';
                 $('#form_map')[0].reset();
                 $('#form_map').find('input, select, textarea').removeClass('is-invalid');
@@ -301,9 +316,9 @@
                 $('#form_map.form-group').removeClass('has-error');
                 $('#form_map .help-block').empty();
             },
-            success: function (json) {
+            success: json => {
                 threatId = json.id;
-                $.each(json, function (key, value) {
+                $.each(json, (key, value) => {
                     if ($('#form_map [name="' + key + '"]').is(':checkbox') === false) {
                         $('#form_map [name="' + key + '"]').val(value);
                     } else {
@@ -321,7 +336,7 @@
             url: url,
             type: 'GET',
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'update';
                 $('#form_management')[0].reset();
                 $('#form_management').find('input, select, textarea').removeClass('is-invalid');
@@ -329,9 +344,9 @@
                 $('#form_management.form-group').removeClass('has-error');
                 $('#form_management .help-block').empty();
             },
-            success: function (json) {
+            success: json => {
                 threatId = json.id_ameaca;
-                $.each(json, function (key, value) {
+                $.each(json, (key, value) => {
                     if ($('#form_management [name="' + key + '"]').is(':checkbox') === false) {
                         $('#form_management [name="' + key + '"]').val(value);
                     } else {
@@ -349,7 +364,7 @@
             url: url,
             type: 'GET',
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'update';
                 $('#form_treatment')[0].reset();
                 $('#form_treatment').find('input, select, textarea').removeClass('is-invalid');
@@ -357,9 +372,9 @@
                 $('#form_treatment.form-group').removeClass('has-error');
                 $('#form_treatment .help-block').empty();
             },
-            success: function (json) {
+            success: json => {
                 threatId = json.id_ameaca;
-                $.each(json, function (key, value) {
+                $.each(json, (key, value) => {
                     if (value !== null && typeof value === 'object') {
                         calendar.setDate(new Date(value.date));
                     } else if ($('#form_treatment [name="' + key + '"]').is(':checkbox') === false) {
@@ -389,18 +404,18 @@
             type: type,
             data: $('#form_map').serialize(),
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 clearErrors('#form_map');
                 $('#btnSaveMap').text('Salvando...').attr('disabled', true);
             },
-            success: function () {
+            success: () => {
                 modalMap.hide();
                 tableMap.draw();
             },
-            error: function (event) {
+            error: event => {
                 showErrors('#form_map', event);
             },
-            complete: function () {
+            complete: () => {
                 $('#btnSaveMap').text('Salvar').attr('disabled', false);
             }
         });
@@ -412,18 +427,18 @@
             type: 'POST',
             data: $('#form_management').serialize(),
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 clearErrors('#form_management');
                 $('#btnSaveManagement, #btnDeleteManagement').attr('disabled', true);
                 $('#btnSaveManagement').text('Salvando...');
             },
-            success: function () {
+            success: () => {
                 modalManagement.hide();
             },
-            error: function (event) {
+            error: event => {
                 showErrors('#form_management', event);
             },
-            complete: function () {
+            complete: () => {
                 $('#btnSaveManagement, #btnDeleteManagement').attr('disabled', false);
                 $('#btnSaveManagement').text('Salvar');
             }
@@ -436,18 +451,18 @@
             type: 'POST',
             data: $('#form_treatment').serialize(),
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 clearErrors('#form_treatment');
                 $('#btnSaveTreatment, #btnDeleteTreatment').attr('disabled', true);
                 $('#btnSaveTreatment').text('Salvando...');
             },
-            success: function () {
+            success: () => {
                 modalTreatment.hide();
             },
-            error: function (event) {
+            error: event => {
                 showErrors('#form_treatment', event);
             },
-            complete: function () {
+            complete: () => {
                 $('#btnSaveTreatment, #btnDeleteTreatment').attr('disabled', false);
                 $('#btnSaveTreatment').text('Salvar');
             }
@@ -460,7 +475,7 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: function () {
+                success: () => {
                     tableMap.draw();
                 }
             });
@@ -473,15 +488,15 @@
                 url: ('<?= url_to('threats.delete_management', 0) ?>').replace('0', threatId),
                 type: 'DELETE',
                 dataType: 'json',
-                beforeSend: function () {
+                beforeSend: () => {
                     clearErrors('#form_management');
                     $('#btnSaveManagement, #btnDeleteManagement').attr('disabled', true);
                     $('#btnDeleteManagement').text('Limpando...');
                 },
-                success: function () {
+                success: () => {
                     modalManagement.hide();
                 },
-                complete: function () {
+                complete: () => {
                     $('#btnSaveManagement, #btnDeleteManagement').attr('disabled', false);
                     $('#btnDeleteManagement').text('Limpar');
                 }
@@ -495,15 +510,15 @@
                 url: ('<?= url_to('threats.delete_treatment', 0) ?>').replace('0', threatId),
                 type: 'DELETE',
                 dataType: 'json',
-                beforeSend: function () {
+                beforeSend: () => {
                     clearErrors('#form_treatment');
                     $('#btnSaveTreatment, #btnDeleteTreatment').attr('disabled', true);
                     $('#btnDeleteTreatment').text('Limpando...');
                 },
-                success: function () {
+                success: () => {
                     modalTreatment.hide();
                 },
-                complete: function () {
+                complete: () => {
                     $('#btnSaveTreatment, #btnDeleteTreatment').attr('disabled', false);
                     $('#btnDeleteTreatment').text('Limpar');
                 }

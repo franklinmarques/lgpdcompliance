@@ -12,9 +12,9 @@ use CodeIgniter\Entity\Entity;
  * @property string|null $tipo
  * @property string|null $area
  * @property int|null $grau_severidade
- * @property string|null $responsavel_risco
- * @property string|null $referencia_gestao_riscos
- * @property int|null $gestao_riscos_aplicada
+ * @property string|null $responsavel_ameaca
+ * @property string|null $referencia_gestao_ameacas
+ * @property int|null $gestao_ameacas_aplicada
  */
 class ComplianceThreat extends Entity
 {
@@ -27,9 +27,9 @@ class ComplianceThreat extends Entity
         'tipo' => '?string',
         'area' => '?string',
         'grau_severidade' => '?int',
-        'responsavel_risco' => '?string',
-        'referencia_gestao_riscos' => '?string',
-        'gestao_riscos_aplicada' => '?int',
+        'responsavel_ameaca' => '?string',
+        'referencia_gestao_ameacas' => '?string',
+        'gestao_ameacas_aplicada' => '?int',
     ];
 
     public function setGrauSeveridade(?int $value = null): static

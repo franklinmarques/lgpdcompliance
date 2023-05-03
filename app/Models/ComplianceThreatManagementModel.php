@@ -17,8 +17,8 @@ class ComplianceThreatManagementModel extends Model
     protected $protectFields = true;
     protected $allowedFields = [
         'id_ameaca',
-        'fator_risco',
-        'resposta_risco',
+        'fator_ameaca',
+        'resposta_ameaca',
         'controles',
     ];
 

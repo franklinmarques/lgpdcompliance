@@ -22,9 +22,9 @@ class ComplianceThreatModel extends Model
         'tipo',
         'area',
         'grau_severidade',
-        'responsavel_risco',
-        'referencia_gestao_riscos',
-        'gestao_riscos_aplicada',
+        'responsavel_ameaca',
+        'referencia_gestao_ameacas',
+        'gestao_ameacas_aplicada',
     ];
 
     // Dates

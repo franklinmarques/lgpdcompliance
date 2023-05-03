@@ -248,7 +248,7 @@
         ]
     });
 
-    $('input.toggle-vis').on('click', function() {
+    $('input.toggle-vis').on('click', function () {
         tableStandard.column(this.value).visible(this.checked);
     });
 

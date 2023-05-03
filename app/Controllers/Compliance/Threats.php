@@ -34,25 +34,24 @@ class Threats extends BaseController
     {
         $sql = db_connect()
             ->table('conformidade_ameacas')
-            ->select('id, nome, area, responsavel_risco, grau_severidade', false)
-            ->select('referencia_gestao_riscos, gestao_riscos_aplicada, tipo')
+            ->select('nome, area, responsavel_ameaca, grau_severidade', false)
+            ->select('referencia_gestao_ameacas, gestao_ameacas_aplicada, tipo, id')
             ->where('id_empresa', session('empresa'))
             ->getCompiledSelect();
         $output = (new DataTables)->query($sql);
         $data = [];
         foreach ($output->data as $row) {
             $data[] = [
-                $row->id,
                 $row->nome,
                 $row->area,
-                $row->responsavel_risco,
+                $row->responsavel_ameaca,
                 ComplianceThreatSeverityEnum::tryFrom($row->grau_severidade)?->value,
-                $row->referencia_gestao_riscos,
-                $row->gestao_riscos_aplicada,
+                $row->referencia_gestao_ameacas,
+                $row->gestao_ameacas_aplicada,
                 $row->tipo,
                 '<button class="btn btn-sm btn-primary" onclick="editMap(\'' . url_to('threats.edit', $row->id) . '\')" title="Editar mapa"><i class="fa fa-pencil"></i></button>
-                 <button class="btn btn-sm btn-primary" onclick="editManagement(\'' . url_to('threats.edit_management', $row->id) . '\')">Gestão de vulnerabilidades</button>
-                 <button class="btn btn-sm btn-primary" onclick="editTreatment(\'' . url_to('threats.edit_treatment', $row->id) . '\')">Planos de tratamento de vulnerabilidades</button>
+                 <button class="btn btn-sm btn-primary" onclick="editManagement(\'' . url_to('threats.edit_management', $row->id) . '\')">Gestão da ameaça</button>
+                 <button class="btn btn-sm btn-primary" onclick="editTreatment(\'' . url_to('threats.edit_treatment', $row->id) . '\')">Tratamento da ameaça</button>
                  <button class="btn btn-sm btn-danger" onclick="deleteMap(\'' . url_to('threats.delete', $row->id) . "','" . $row->id . '\')" title="Excluir mapa"><i class="fa fa-trash"></i></button>',
             ];
         }
