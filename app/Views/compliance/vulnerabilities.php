@@ -388,7 +388,7 @@
             url: url,
             type: 'GET',
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'update';
                 $('#form_map')[0].reset();
                 $('#form_map').find('input, select, textarea').removeClass('is-invalid');
@@ -396,9 +396,9 @@
                 $('#form_map.form-group').removeClass('has-error');
                 $('#form_map .help-block').empty();
             },
-            success: function (json) {
+            success: json => {
                 vulnerabilityId = json.id;
-                $.each(json, function (key, value) {
+                $.each(json, (key, value) => {
                     if (value !== null && typeof value === 'object') {
                         const id = $('#form_map [name="' + key + '"]').prop('id');
                         const calendar = calendars_datetime.find((e) => e.input.id === id);
@@ -422,7 +422,7 @@
             url: url,
             type: 'GET',
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'update';
                 $('#form_management')[0].reset();
                 $('#form_management').find('input, select, textarea').removeClass('is-invalid');
@@ -430,9 +430,9 @@
                 $('#form_management.form-group').removeClass('has-error');
                 $('#form_management .help-block').empty();
             },
-            success: function (json) {
+            success: json => {
                 vulnerabilityId = json.id_vulnerabilidade;
-                $.each(json, function (key, value) {
+                $.each(json, (key, value) => {
                     if (value !== null && typeof value === 'object') {
                         const id = $('#form_management [name="' + key + '"]').prop('id');
                         const calendar = calendars_datetime.find((e) => e.input.id === id);
@@ -460,7 +460,7 @@
             url: url,
             type: 'GET',
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'update';
                 $('#form_treatment')[0].reset();
                 $('#form_treatment').find('input, select, textarea').removeClass('is-invalid');
@@ -468,9 +468,9 @@
                 $('#form_treatment.form-group').removeClass('has-error');
                 $('#form_treatment .help-block').empty();
             },
-            success: function (json) {
+            success: json => {
                 vulnerabilityId = json.id_vulnerabilidade;
-                $.each(json, function (key, value) {
+                $.each(json, (key, value) => {
                     if (value !== null && typeof value === 'object') {
                         const id = $('#form_treatment [name="' + key + '"]').prop('id');
                         const calendar = calendars_datetime.find((e) => e.input.id === id);
@@ -506,20 +506,16 @@
             type: type,
             data: $('#form_map').serialize(),
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 clearErrors('#form_map');
                 $('#btnSaveMap').text('Salvando...').attr('disabled', true);
             },
-            success: function () {
+            success: () => {
                 modalMap.hide();
                 tableMap.draw();
             },
-            error: function (event) {
-                showErrors('#form_map', event);
-            },
-            complete: function () {
-                $('#btnSaveMap').text('Salvar').attr('disabled', false);
-            }
+            error: event => { showErrors('#form_map', event) },
+            complete: () => { $('#btnSaveMap').text('Salvar').attr('disabled', false) }
         });
     }
 
@@ -529,18 +525,14 @@
             type: 'POST',
             data: $('#form_management').serialize(),
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 clearErrors('#form_management');
                 $('#btnSaveManagement, #btnDeleteManagement').attr('disabled', true);
                 $('#btnSaveManagement').text('Salvando...');
             },
-            success: function () {
-                modalManagement.hide();
-            },
-            error: function (event) {
-                showErrors('#form_management', event);
-            },
-            complete: function () {
+            success: () => { modalManagement.hide() },
+            error: event => { showErrors('#form_management', event) },
+            complete: () => {
                 $('#btnSaveManagement, #btnDeleteManagement').attr('disabled', false);
                 $('#btnSaveManagement').text('Salvar');
             }
@@ -553,18 +545,14 @@
             type: 'POST',
             data: $('#form_treatment').serialize(),
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 clearErrors('#form_treatment');
                 $('#btnSaveTreatment, #btnDeleteTreatment').attr('disabled', true);
                 $('#btnSaveTreatment').text('Salvando...');
             },
-            success: function () {
-                modalTreatment.hide();
-            },
-            error: function (event) {
-                showErrors('#form_treatment', event);
-            },
-            complete: function () {
+            success: () => { modalTreatment.hide() },
+            error: event => { showErrors('#form_treatment', event) },
+            complete: () => {
                 $('#btnSaveTreatment, #btnDeleteTreatment').attr('disabled', false);
                 $('#btnSaveTreatment').text('Salvar');
             }
@@ -577,9 +565,7 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: function () {
-                    tableMap.draw();
-                }
+                success: () => { tableMap.draw() }
             });
         })
     }
@@ -590,15 +576,13 @@
                 url: ('<?= url_to('vulnerabilities.delete_management', 0) ?>').replace('0', vulnerabilityId),
                 type: 'DELETE',
                 dataType: 'json',
-                beforeSend: function () {
+                beforeSend: () => {
                     clearErrors('#form_management');
                     $('#btnSaveManagement, #btnDeleteManagement').attr('disabled', true);
                     $('#btnDeleteManagement').text('Limpando...');
                 },
-                success: function () {
-                    modalManagement.hide();
-                },
-                complete: function () {
+                success: () => { modalManagement.hide() },
+                complete: () => {
                     $('#btnSaveManagement, #btnDeleteManagement').attr('disabled', false);
                     $('#btnDeleteManagement').text('Limpar');
                 }
@@ -612,15 +596,13 @@
                 url: ('<?= url_to('vulnerabilities.delete_treatment', 0) ?>').replace('0', vulnerabilityId),
                 type: 'DELETE',
                 dataType: 'json',
-                beforeSend: function () {
+                beforeSend: () => {
                     clearErrors('#form_treatment');
                     $('#btnSaveTreatment, #btnDeleteTreatment').attr('disabled', true);
                     $('#btnDeleteTreatment').text('Limpando...');
                 },
-                success: function () {
-                    modalTreatment.hide();
-                },
-                complete: function () {
+                success: () => { modalTreatment.hide() },
+                complete: () => {
                     $('#btnSaveTreatment, #btnDeleteTreatment').attr('disabled', false);
                     $('#btnDeleteTreatment').text('Limpar');
                 }

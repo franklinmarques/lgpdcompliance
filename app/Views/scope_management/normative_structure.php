@@ -273,9 +273,7 @@
             url: '<?= url_to('normative_structure.new_requirement') ?>',
             type: 'GET',
             dataType: 'json',
-            data: {
-                standard_id: standardId
-            },
+            data: { standard_id: standardId },
             beforeSend: () => {
                 save_method = 'add';
                 $('#form_requirement')[0].reset();
@@ -384,9 +382,7 @@
                     });
                 }
             },
-            complete: () => {
-                $('#btnSaveStandard').text('Salvar').attr('disabled', false);
-            }
+            complete: () => { $('#btnSaveStandard').text('Salvar').attr('disabled', false) }
         });
     }
 
@@ -422,9 +418,7 @@
                     });
                 }
             },
-            complete: () => {
-                $('#btnSaveRequirement').text('Salvar').attr('disabled', false);
-            }
+            complete: () => { $('#btnSaveRequirement').text('Salvar').attr('disabled', false) }
         });
     }
 
@@ -435,9 +429,7 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: () => {
-                    tableStandard.draw();
-                }
+                success: () => { tableStandard.draw() }
             });
         })
     }
@@ -448,9 +440,7 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: () => {
-                    tableStandard.draw();
-                }
+                success: () => { tableStandard.draw() }
             });
         })
     }

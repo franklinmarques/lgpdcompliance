@@ -68,9 +68,9 @@
             <thead>
             <tr class="mt-3">
                 <th>Processo</th>
-                <th>Dados pessoais</th>
-                <th>Dados sensíveis</th>
-                <th>Mapeamento de dados</th>
+                <th>Processo possui dados pessoais?</th>
+                <th>Processo possui dados sensíveis?</th>
+                <th>Mapeamento de dados realizado?</th>
                 <th class="text-center">Ações</th>
             </tr>
             </thead>
@@ -175,6 +175,9 @@
             <div class="modal-body">
                 <form id="form_data_mapping">
                     <input type="hidden" name="id_processo" value="">
+                    <div class="alert alert-primary" role="alert">
+                        <i class="fa fa-info-circle"></i> Obs.: selecione as abas para preenchimento do mapeamento de dados
+                    </div>
                     <ul class="nav nav-tabs nav-justified mt-5" id="myTab" role="tablist">
                         <li class="nav-item" role="presentation">
                             <button class="nav-link fw-bold active" id="identification-tab" data-bs-toggle="tab"
@@ -187,8 +190,7 @@
                             <button class="nav-link fw-bold" id="legal_base-tab" data-bs-toggle="tab"
                                     data-bs-target="#legal_base-tab-pane"
                                     type="button" role="tab" aria-controls="legal_base-tab-pane" aria-selected="false">
-                                Base
-                                Legal
+                                Base Legal
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
@@ -466,7 +468,7 @@
         paging: false,
         ajax: {
             url: '<?= url_to('processual_structure.list') ?>',
-            data: function (d) {
+            data: d => {
                 Object.assign(d, $('#process_search').serializeArray().map(function (x) {
                     this[x.name] = x.value;
                     return this;
@@ -499,18 +501,14 @@
             type: 'GET',
             dataType: 'json',
             data: $('#process_search').serialize(),
-            beforeSend: function () {
-                $('#clearFilter').prop('disabled', true);
-            },
-            success: function (json) {
-                $.each(json, function (key, value) {
+            beforeSend: () => { $('#clearFilter').prop('disabled', true) },
+            success: json => {
+                $.each(json, (key, value) => {
                     $('#process_search [name="' + key + '"]').html($(value).html());
                 });
                 tableProcess.draw();
             },
-            complete: function () {
-                $('#clearFilter').prop('disabled', false);
-            }
+            complete: () => { $('#clearFilter').prop('disabled', false) }
         });
     }
 
@@ -522,11 +520,9 @@
             type: 'GET',
             dataType: 'json',
             data: form,
-            beforeSend: function () {
-                $('#form_process select').prop('disabled', true);
-            },
-            success: function (json) {
-                $.each(json, function (key, value) {
+            beforeSend: () => { $('#form_process select').prop('disabled', true) },
+            success: json => {
+                $.each(json, (key, value) => {
                     if ($('#form_process [name="' + key + '"]').is(':checkbox') === false) {
                         $('#form_process select[name="' + key + '"]').html($(value).html());
                     } else {
@@ -534,9 +530,7 @@
                     }
                 });
             },
-            complete: function () {
-                $('#form_process select').prop('disabled', false);
-            }
+            complete: () => { $('#form_process select').prop('disabled', false) }
         });
     }
 
@@ -547,7 +541,7 @@
             type: 'GET',
             dataType: 'json',
             data: $('#process_search').serialize(),
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'add';
                 $('#form_process')[0].reset();
                 $('#form_process').find('input, select, textarea').removeClass('is-invalid');
@@ -555,8 +549,8 @@
                 $('#form_process.form-group').removeClass('has-error');
                 $('#form_process .help-block').empty();
             },
-            success: function (json) {
-                $.each(json, function (key, value) {
+            success: json => {
+                $.each(json, (key, value) => {
                     $('#form_process select[name="' + key + '"]').html($(value).html());
                 });
                 $('#modal_process .modal-title').text('Adicionar novo processo');
@@ -571,7 +565,7 @@
             url: url,
             type: 'GET',
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'update';
                 $('#form_process')[0].reset();
                 $('#form_process').find('input, select, textarea').removeClass('is-invalid');
@@ -579,11 +573,11 @@
                 $('#form_process.form-group').removeClass('has-error');
                 $('#form_process .help-block').empty();
             },
-            success: function (json) {
-                $.each(json, function (key, value) {
+            success: json => {
+                $.each(json, (key, value) => {
                     $('#form_process [name="' + key + '"]').val(value);
                 });
-                $.each(json.dropdowns, function (key, value) {
+                $.each(json.dropdowns, (key, value) => {
                     $('#form_process select[name="' + key + '"]').html($(value).html());
                 });
                 processId = json.id;
@@ -608,16 +602,16 @@
             type: type,
             data: $('#form_process').serialize(),
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 $('#form_process').find('input, select, textarea').removeClass('is-invalid');
                 $('#form_process').find('div.invalid-feedback').html('');
                 $('#btnSaveProcess').text('Salvando...').attr('disabled', true);
             },
-            success: function () {
+            success: () => {
                 modalProcess.hide();
                 tableProcess.draw();
             },
-            error: function (event) {
+            error: event => {
                 if (event.status === 422) {
                     Object.entries(event.responseJSON).forEach(([field, message]) => {
                         $('#form_process').find('[name="' + field + '"]').addClass('is-invalid');
@@ -625,9 +619,7 @@
                     });
                 }
             },
-            complete: function () {
-                $('#btnSaveProcess').text('Salvar').attr('disabled', false);
-            }
+            complete: () => { $('#btnSaveProcess').text('Salvar').attr('disabled', false) }
         });
     }
 
@@ -638,9 +630,7 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: function () {
-                    tableProcess.draw();
-                }
+                success: () => { tableProcess.draw() }
             });
         })
     }
@@ -651,18 +641,18 @@
             url: url,
             type: 'GET',
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 $('#form_data_mapping')[0].reset();
                 $('#form_data_mapping').find('input, select, textarea').removeClass('is-invalid');
                 $('#form_data_mapping').find('div.invalid-feedback').html('');
                 $('#form_data_mapping.form-group').removeClass('has-error');
                 $('#form_data_mapping .help-block').empty();
             },
-            success: function (json) {
-                $.each(json, function (key, value) {
+            success: json => {
+                $.each(json, (key, value) => {
                     $('#form_data_mapping [name="' + key + '"]').val(value);
                 });
-                $.each(json.dropdowns, function (key, value) {
+                $.each(json.dropdowns, (key, value) => {
                     $('#form_process select[name="' + key + '"]').html($(value).html());
                 });
                 modalDataMapping.show();
@@ -677,16 +667,14 @@
             type: 'POST',
             data: $('#form_data_mapping').serialize(),
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 $('#form_data_mapping').find('input, select, textarea').removeClass('is-invalid');
                 $('#form_data_mapping').find('div.invalid-feedback').html('');
                 $('#btnSaveDataMapping, #btnDeleteDataMapping').attr('disabled', true);
                 $('#btnSaveDataMapping').text('Salvando...');
             },
-            success: function () {
-                modalDataMapping.hide();
-            },
-            error: function (event) {
+            success: () => { modalDataMapping.hide() },
+            error: event => {
                 if (event.status === 422) {
                     Object.entries(event.responseJSON).forEach(([field, message]) => {
                         $('#form_data_mapping').find('[name="' + field + '"]').addClass('is-invalid');
@@ -694,7 +682,7 @@
                     });
                 }
             },
-            complete: function () {
+            complete: () => {
                 $('#btnSaveDataMapping, #btnDeleteDataMapping').attr('disabled', false);
                 $('#btnSaveDataMapping').text('Salvar');
             }
@@ -709,14 +697,12 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                beforeSend: function () {
+                beforeSend: () => {
                     $('#btnSaveDataMapping, #btnDeleteDataMapping').attr('disabled', true);
                     $('#btnDeleteDataMapping').text('Limpando...');
                 },
-                success: function () {
-                    modalDataMapping.hide();
-                },
-                complete: function () {
+                success: () => { modalDataMapping.hide() },
+                complete: () => {
                     $('#btnSaveDataMapping, #btnDeleteDataMapping').attr('disabled', false);
                     $('#btnDeleteDataMapping').text('Limpar');
                 },

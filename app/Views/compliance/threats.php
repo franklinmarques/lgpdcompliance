@@ -416,12 +416,8 @@
                 modalMap.hide();
                 tableMap.draw();
             },
-            error: event => {
-                showErrors('#form_map', event);
-            },
-            complete: () => {
-                $('#btnSaveMap').text('Salvar').attr('disabled', false);
-            }
+            error: event => { showErrors('#form_map', event) },
+            complete: () => { $('#btnSaveMap').text('Salvar').attr('disabled', false) }
         });
     }
 
@@ -436,12 +432,8 @@
                 $('#btnSaveManagement, #btnDeleteManagement').attr('disabled', true);
                 $('#btnSaveManagement').text('Salvando...');
             },
-            success: () => {
-                modalManagement.hide();
-            },
-            error: event => {
-                showErrors('#form_management', event);
-            },
+            success: () => { modalManagement.hide() },
+            error: event => { showErrors('#form_management', event) },
             complete: () => {
                 $('#btnSaveManagement, #btnDeleteManagement').attr('disabled', false);
                 $('#btnSaveManagement').text('Salvar');
@@ -460,12 +452,8 @@
                 $('#btnSaveTreatment, #btnDeleteTreatment').attr('disabled', true);
                 $('#btnSaveTreatment').text('Salvando...');
             },
-            success: () => {
-                modalTreatment.hide();
-            },
-            error: event => {
-                showErrors('#form_treatment', event);
-            },
+            success: () => { modalTreatment.hide() },
+            error: event => { showErrors('#form_treatment', event) },
             complete: () => {
                 $('#btnSaveTreatment, #btnDeleteTreatment').attr('disabled', false);
                 $('#btnSaveTreatment').text('Salvar');
@@ -479,9 +467,7 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: () => {
-                    tableMap.draw();
-                }
+                success: () => { tableMap.draw() }
             });
         })
     }
@@ -497,9 +483,7 @@
                     $('#btnSaveManagement, #btnDeleteManagement').attr('disabled', true);
                     $('#btnDeleteManagement').text('Limpando...');
                 },
-                success: () => {
-                    modalManagement.hide();
-                },
+                success: () => { modalManagement.hide() },
                 complete: () => {
                     $('#btnSaveManagement, #btnDeleteManagement').attr('disabled', false);
                     $('#btnDeleteManagement').text('Limpar');
@@ -519,9 +503,7 @@
                     $('#btnSaveTreatment, #btnDeleteTreatment').attr('disabled', true);
                     $('#btnDeleteTreatment').text('Limpando...');
                 },
-                success: () => {
-                    modalTreatment.hide();
-                },
+                success: () => { modalTreatment.hide() },
                 complete: () => {
                     $('#btnSaveTreatment, #btnDeleteTreatment').attr('disabled', false);
                     $('#btnDeleteTreatment').text('Limpar');
