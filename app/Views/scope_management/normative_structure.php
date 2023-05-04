@@ -209,8 +209,9 @@
         ajax: {
             url: '<?= url_to('normative_structure.list_standards') ?>',
             type: 'POST',
-            data: {
-               standard_id: $('#search_standard_name').val()
+            data: d => {
+               d.standard_id = $('#search_standard_name').val();
+               return d;
             },
             dataSrc: json => {
                 $('#search_standard_name').html($(json.standards).html());

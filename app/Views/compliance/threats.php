@@ -22,7 +22,7 @@
         <div class="row align-items-center my-4">
             <div class="col-auto">
                 <button id="new_map" onclick="addMap()" class="btn btn-primary">
-                    <i class="fa fa-plus"></i> Mapa de ameaça
+                    <i class="fa fa-plus"></i> Nova ameaça
                 </button>
             </div>
             <div class="col">
@@ -46,8 +46,8 @@
                 <thead>
                 <tr class="mt-3">
                     <th>Identificação da ameaça</th>
-                    <th>Área</th>
-                    <th>Responsável pelo risco</th>
+                    <th>Área responsável por tratar a ameaça</th>
+                    <th>Responsável por tratar a ameaça</th>
                     <th>Severidade da ameaça</th>
                     <th>Ref. gestão de ameaças</th>
                     <th>Aplicada gestão de ameaças?</th>

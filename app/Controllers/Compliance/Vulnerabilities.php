@@ -31,7 +31,7 @@ class Vulnerabilities extends BaseController
 
     public function list(): bool|string
     {
-        $sql = db_connect()
+        $qb = db_connect()
             ->table('conformidade_vulnerabilidades')
             ->select('titulo, data_hora_identificacao AS data1, data_hora_identificacao AS data2', false)
             ->select('data_hora_identificacao AS hora1, id, tipo_identificacao, origem_identificacao', false)
@@ -39,8 +39,11 @@ class Vulnerabilities extends BaseController
             ->select("YEAR(data_hora_identificacao) AS ano", false)
             ->select("DATE_FORMAT(data_hora_identificacao, '%d/%m/%Y') AS data", false)
             ->select("DATE_FORMAT(data_hora_identificacao, '%H:%i') AS hora", false)
-            ->where('id_empresa', session('empresa'))
-            ->getCompiledSelect();
+            ->where('id_empresa', session('empresa'));
+        if ($vulnerabilityId = $this->request->getPost('vulnerability_id')) {
+            $qb->where('id', $vulnerabilityId);
+        }
+        $sql = $qb->getCompiledSelect();
         $output = (new DataTables)->query($sql);
         $data = [];
         foreach ($output->data as $row) {
@@ -56,12 +59,17 @@ class Vulnerabilities extends BaseController
                 $row->resposta_ao_risco,
                 AffirmationNegationEnum::tryFrom($row->plano_acao_mapeado)?->label(),
                 '<button class="btn btn-sm btn-primary" onclick="editMap(\'' . url_to('vulnerabilities.edit', $row->id) . '\')" title="Editar mapa"><i class="fa fa-pencil"></i></button>
-                 <button class="btn btn-sm btn-primary" onclick="editManagement(\'' . url_to('vulnerabilities.edit_management', $row->id) . '\')">Gestão da vulnerabilidade</button>
-                 <button class="btn btn-sm btn-primary" onclick="editTreatment(\'' . url_to('vulnerabilities.edit_treatment', $row->id) . '\')">Tratamento da vulnerabilidade</button>
+                 <button class="btn btn-sm btn-primary" onclick="editManagement(\'' . url_to('vulnerabilities.edit_management', $row->id) . '\')">Gestão</button>
+                 <button class="btn btn-sm btn-primary" onclick="editTreatment(\'' . url_to('vulnerabilities.edit_treatment', $row->id) . '\')">Tratamento</button>
                  <button class="btn btn-sm btn-danger" onclick="deleteMap(\'' . url_to('vulnerabilities.delete', $row->id) . "','" . $row->id . '\')" title="Excluir mapa"><i class="fa fa-trash"></i></button>',
             ];
         }
         $output->data = $data;
+        $vulnerabilities = (new ComplianceVulnerabilityModel)
+            ->where('id_empresa', session('empresa'))
+            ->orderBy('id')->findAll();
+        $vulnerabilities = ['' => 'Todas'] + array_column($vulnerabilities, 'titulo', 'id');
+        $output->vulnerabilities = form_dropdown('', $vulnerabilities, $vulnerabilityId);
         return json_encode($output);
     }
 

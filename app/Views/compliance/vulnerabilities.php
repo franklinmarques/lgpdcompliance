@@ -19,12 +19,20 @@
     <div class="card-body">
         <h5 class="card-title text-center">Mapa de controle e tratamento de vulnerabilidades</h5>
         <div class="tab-content my-4" id="myTabContent">
-            <div class="row my-4">
+            <div class="row align-items-end">
                 <div class="col-auto">
                     <button id="new_map" onclick="addMap()" class="btn btn-primary">
                         <i class="fa fa-plus"></i> Mapa de vulnerabilidade
                     </button>
                 </div>
+                <div class="col-4">
+                    <label for="search_vulnerability_id" class="form-label">Vulnerabilidade</label>
+                    <select id="search_vulnerability_id" name="vulnerability_id" class="form-select" onchange="tableMap.draw()">
+                        <option value="">Todas</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row my-4">
                 <div class="col-auto">
                     <label class="control-label">Exibir: </label>
                 </div>
@@ -64,12 +72,12 @@
                         <th>Data de identificação</th>
                         <th>Hora de identificação</th>
                         <th>ID da vulnerabilidade</th>
-                        <th>Identificação interna ou externa</th>
+                        <th>Identificação<br>interna ou externa</th>
                         <th>Origem da identificação</th>
                         <th>Classificação de severidade</th>
                         <th>Resposta ao risco</th>
                         <th>Plano de ação mapeado?</th>
-                        <th class="text-center">Ações</th>
+                        <th class="text-center">Ações junto à vulnerabilidade</th>
                     </tr>
                     </thead>
                 </table>
@@ -328,14 +336,23 @@
     const modalTreatment = new bootstrap.Modal(document.getElementById('modal_treatment'));
 
     const tableMap = new DataTable('#table_map', {
-        info: true,
+        info: false,
         processing: true,
         serverSide: true,
         order: [],
         scrollX: true,
+        lengthChange: false,
         ajax: {
             url: '<?= url_to('vulnerabilities.list') ?>',
-            type: 'POST'
+            type: 'POST',
+            data: d => {
+                d.vulnerability_id = $('#search_vulnerability_id').val();
+                return d;
+            },
+            dataSrc: json => {
+                $('#search_vulnerability_id').html($(json.vulnerabilities).html());
+                return json.data;
+            }
         },
         columnDefs: [
             {

@@ -36,6 +36,9 @@ class NormativeStructure extends BaseController
             ->join('empresa_departamentos b', 'b.id = a.id_departamento_responsavel', 'left')
             ->join('empresa_requisitos c', 'c.id_norma = a.id', 'left')
             ->where('a.id_empresa', session('empresa'));
+        if ($standardId = $this->request->getPost('standard_id')) {
+            $qb->where('a.id', $standardId);
+        }
         $sql = $qb->getCompiledSelect();
         $output = (new DataTables)->query($sql);
         $data = [];
@@ -66,7 +69,7 @@ class NormativeStructure extends BaseController
             ->where('id_empresa', session('empresa'))
             ->orderBy('nome')->findAll();
         $standards = ['' => 'Todas'] + array_column($standards, 'nome', 'id');
-        $output->standards = form_dropdown('', $standards, $this->request->getGet('standard_id'));
+        $output->standards = form_dropdown('', $standards, $standardId);
         return json_encode($output);
     }
 

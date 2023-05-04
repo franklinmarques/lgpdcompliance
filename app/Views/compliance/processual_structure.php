@@ -68,8 +68,8 @@
             <thead>
             <tr class="mt-3">
                 <th>Processo</th>
-                <th>Processo possui dados pessoais?</th>
-                <th>Processo possui dados sensíveis?</th>
+                <th>Possui dados pessoais?</th>
+                <th>Possui dados sensíveis?</th>
                 <th>Mapeamento de dados realizado?</th>
                 <th class="text-center">Ações</th>
             </tr>
@@ -156,11 +156,6 @@
                     </div>
                 </form>
             </div>
-            <!--<div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-success" id="btnSaveProcess" onclick="saveProcess()">Salvar
-                </button>
-            </div>-->
         </div>
     </div>
 </div>
@@ -458,7 +453,7 @@
     const modalDataMapping = new bootstrap.Modal(document.getElementById('modal_data_mapping'));
 
     const tableProcess = new DataTable('#table_process', {
-        info: true,
+        info: false,
         processing: true,
         serverSide: true,
         order: [],
@@ -482,7 +477,7 @@
                 targets: [0]
             },
             {
-                className: 'text-center',
+                className: 'text-center text-nowrap',
                 targets: [1, 2, 3]
             },
             {
