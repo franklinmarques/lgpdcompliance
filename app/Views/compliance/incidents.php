@@ -24,11 +24,25 @@
                     <i class="fa fa-plus"></i> Novo incidente
                 </button>
             </div>
+            <div class="col">
+                <label class="control-label">Exibir: </label>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input toggle-vis" id="search_year" type="checkbox" value="1">
+                    <label class="form-check-label" for="search_year">Ano</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input toggle-vis" id="search_datetime" type="checkbox" value="2">
+                    <label class="form-check-label" for="search_datetime">Data/hora</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input toggle-vis" id="search_origin" type="checkbox" value="3">
+                    <label class="form-check-label" for="search_origin">Origem</label>
+                </div>
+            </div>
         </div>
         <table id="table_incident" class="table table-sm mt-5 w-100">
             <thead>
             <tr class="mt-3">
-                <th>ID</th>
                 <th>Descrição</th>
                 <th>Ano</th>
                 <th>Data/hora</th>
@@ -189,7 +203,9 @@
     const modalDetails = new bootstrap.Modal(document.getElementById('modal_details'));
 
     const tableIncident = new DataTable('#table_incident', {
-        info: true,
+        info: false,
+        lengthChange: false,
+        iDisplayLength: -1,
         processing: true,
         serverSide: true,
         order: [],
@@ -199,16 +215,20 @@
         },
         columnDefs: [
             {
-                width: '25%',
-                targets: [1, 4, 5, 6]
-            },
-            {
-                className: 'text-right',
+                width: '34%',
                 targets: [0]
             },
             {
+                width: '33%',
+                targets: [3, 4, 5]
+            },
+            {
                 className: 'text-center',
-                targets: [2, 3]
+                targets: [1, 2]
+            },
+            {
+                visible: false,
+                targets: [1, 2, 3]
             },
             {
                 className: 'text-nowrap',
@@ -217,6 +237,10 @@
                 searchable: false
             }
         ]
+    });
+
+    $('input.toggle-vis').on('click', function () {
+        tableIncident.column(this.value).visible(this.checked);
     });
 
     function addIncident() {
@@ -236,7 +260,7 @@
             url: url,
             type: 'GET',
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'update';
                 $('#form_incident')[0].reset();
                 $('#form_incident').find('input, select, textarea').removeClass('is-invalid');
@@ -244,9 +268,9 @@
                 $('#form_incident.form-group').removeClass('has-error');
                 $('#form_incident .help-block').empty();
             },
-            success: function (json) {
+            success: json => {
                 incidentId = json.id;
-                $.each(json, function (key, value) {
+                $.each(json, (key, value) => {
                     if (value !== null && typeof value === 'object') {
                         const id = $('#form_incident [name="' + key + '"]').prop('id');
                         const calendar = calendars.find((e) => e.input.id === id);
@@ -268,7 +292,7 @@
             url: url,
             type: 'GET',
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'update';
                 $('#form_details')[0].reset();
                 $('#form_details [name="id_incidente"]').val('');
@@ -277,9 +301,9 @@
                 $('#form_details.form-group').removeClass('has-error');
                 $('#form_details .help-block').empty();
             },
-            success: function (json) {
+            success: json => {
                 incidentId = json.id_incidente;
-                $.each(json, function (key, value) {
+                $.each(json, (key, value) => {
                     if (value !== null && typeof value === 'object') {
                         const id = $('#form_details [name="' + key + '"]').prop('id');
                         const calendar = calendars.find((e) => e.input.id === id);
@@ -311,20 +335,16 @@
             type: type,
             data: $('#form_incident').serialize(),
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 clearErrors('#form_incident');
                 $('#btnSaveIncident').text('Salvando...').attr('disabled', true);
             },
-            success: function () {
+            success: () => {
                 modalincident.hide();
                 tableIncident.draw();
             },
-            error: function (event) {
-                showErrors('#form_incident', event);
-            },
-            complete: function () {
-                $('#btnSaveIncident').text('Salvar').attr('disabled', false);
-            }
+            error: event => { showErrors('#form_incident', event) },
+            complete: () => { $('#btnSaveIncident').text('Salvar').attr('disabled', false) }
         });
     }
 
@@ -334,18 +354,14 @@
             type: 'POST',
             data: $('#form_details').serialize(),
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 clearErrors('#form_details');
                 $('#btnSaveDetails, #btnDeleteDetails').attr('disabled', true);
                 $('#btnSaveDetails').text('Salvando...');
             },
-            success: function () {
-                modalDetails.hide();
-            },
-            error: function (event) {
-                showErrors('#form_details', event);
-            },
-            complete: function () {
+            success: () => { modalDetails.hide() },
+            error: event => { showErrors('#form_details', event) },
+            complete: () => {
                 $('#btnSaveDetails, #btnDeleteDetails').attr('disabled', false);
                 $('#btnSaveDetails').text('Salvar');
             }
@@ -358,9 +374,7 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: function () {
-                    tableIncident.draw();
-                }
+                success: () => { tableIncident.draw() }
             });
         })
     }
@@ -372,15 +386,13 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                beforeSend: function () {
+                beforeSend: () => {
                     clearErrors('#form_details');
                     $('#btnSaveDetails, #btnDeleteDetails').attr('disabled', true);
                     $('#btnDeleteDetails').text('Limpando...');
                 },
-                success: function () {
-                    modalDetails.hide();
-                },
-                complete: function () {
+                success: () => { modalDetails.hide() },
+                complete: () => {
                     $('#btnSaveDetails, #btnDeleteDetails').attr('disabled', false);
                     $('#btnDeleteDetails').text('Limpar');
                 }

@@ -260,11 +260,12 @@
 
     const tableMap = new DataTable('#table_map', {
         info: false,
+        lengthChange: false,
+        iDisplayLength: -1,
         processing: true,
         serverSide: true,
         order: [],
         scrollX: true,
-        lengthChange: false,
         ajax: {
             url: '<?= url_to('threats.list') ?>',
             type: 'POST'

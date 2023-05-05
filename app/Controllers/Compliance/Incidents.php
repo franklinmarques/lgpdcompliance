@@ -29,8 +29,8 @@ class Incidents extends BaseController
     {
         $sql = db_connect()
             ->table('conformidade_incidentes')
-            ->select('id, descricao, ano, data_hora, origem')
-            ->select('departamento_responsavel, departamentos_afetados')
+            ->select('descricao, ano, data_hora, origem')
+            ->select('departamento_responsavel, departamentos_afetados, id')
             ->select("DATE_FORMAT(data_hora, '%d/%m/%Y %H:%i') AS data_hora_de", false)
             ->where('id_empresa', session('empresa'))
             ->getCompiledSelect();
@@ -38,7 +38,6 @@ class Incidents extends BaseController
         $data = [];
         foreach ($output->data as $row) {
             $data[] = [
-                $row->id,
                 $row->descricao,
                 $row->ano,
                 $row->data_hora_de,
