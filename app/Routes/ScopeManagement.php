@@ -9,6 +9,7 @@ use App\Controllers\ScopeManagement\DepartmentalStructure;
 use App\Controllers\ScopeManagement\FunctionalStructure;
 use App\Controllers\ScopeManagement\JobStructure;
 use App\Controllers\ScopeManagement\NormativeStructure;
+use App\Controllers\ScopeManagement\ResponsibilityMatrixes;
 use CodeIgniter\Router\RouteCollection;
 
 $routes->group('', ['filter' => ['empresa']], static function ($routes) {
@@ -103,6 +104,20 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
         $routes->put('requisito/update/(:num)', [NormativeStructure::class, 'updateRequirement'], ['as' => 'normative_structure.update_requirement']);
         $routes->delete('norma/delete/(:num)', [NormativeStructure::class, 'deleteStandard'], ['as' => 'normative_structure.delete_standard']);
         $routes->delete('requisito/delete/(:num)', [NormativeStructure::class, 'deleteRequirement'], ['as' => 'normative_structure.delete_requirement']);
+    });
+
+    $routes->group('matriz-de-responsabilidades', static function ($routes) {
+        $routes->get('/', [ResponsibilityMatrixes::class, 'index'], ['as' => 'responsibility_matrixes']);
+        $routes->post('listar', [ResponsibilityMatrixes::class, 'list'], ['as' => 'responsibility_matrixes.list']);
+        $routes->get('novo', [ResponsibilityMatrixes::class, 'new'], ['as' => 'responsibility_matrixes.new']);
+        $routes->get('editar/(:num)', [ResponsibilityMatrixes::class, 'edit'], ['as' => 'responsibility_matrixes.edit']);
+        $routes->get('estruturas', [ResponsibilityMatrixes::class, 'getStructures'], ['as' => 'responsibility_matrixes.get_structures']);
+        $routes->get('atribuicoes/(:num)', [ResponsibilityMatrixes::class, 'setAssignments'], ['as' => 'responsibility_matrixes.set_assignments']);
+        $routes->post('add', [ResponsibilityMatrixes::class, 'create'], ['as' => 'responsibility_matrixes.create']);
+        $routes->put('update/(:num)', [ResponsibilityMatrixes::class, 'update'], ['as' => 'responsibility_matrixes.update']);
+        $routes->put('atribuicoes/(:num)', [ResponsibilityMatrixes::class, 'saveAssignments'], ['as' => 'responsibility_matrixes.save_assignments']);
+        $routes->delete('delete/(:num)', [ResponsibilityMatrixes::class, 'delete'], ['as' => 'responsibility_matrixes.delete']);
+        $routes->delete('atribuicoes/(:num)', [ResponsibilityMatrixes::class, 'deleteAssignments'], ['as' => 'responsibility_matrixes.delete_assignments']);
     });
 
 });

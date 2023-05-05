@@ -74,6 +74,22 @@ class DataTables
     private int $offset = 0;
 
     /**
+     * Query result returned.
+     *
+     * @var array
+     * @access private
+     */
+    private array $queryResult = [];
+
+    /**
+     * Query filtered result returned.
+     *
+     * @var array
+     * @access private
+     */
+    private array $queryFilteredResult = [];
+
+    /**
      * Number of total fields returned.
      *
      * @var integer
@@ -319,6 +335,16 @@ class DataTables
         return $this->generate($dbResult, $reset);
     }
 
+    public function getResult()
+    {
+        return $this->queryResult;
+    }
+
+    public function getFilteredResult()
+    {
+        return $this->queryFilteredResult;
+    }
+
     // -------------------------------------------------------------------------
 
     /**
@@ -346,6 +372,7 @@ class DataTables
         }
 
         // Set number of total fields returned
+        $this->queryResult = $query->getResultObject();
         $this->recordsTotal = $query->getNumRows();
 
         // Prepare select fields
@@ -409,8 +436,11 @@ class DataTables
         if ($search) {
             $sql .= ' WHERE ' . implode(' OR ', $search);
             // Set number of filtered fields returned
-            $this->recordsFiltered = $this->db->query($sql)->getNumRows();
+            $queryFiltered = $this->db->query($sql);
+            $this->queryFilteredResult = $queryFiltered->getResultObject();
+            $this->recordsFiltered = $queryFiltered->getNumRows();
         } else {
+            $this->queryFilteredResult = $this->queryResult;
             $this->recordsFiltered = $this->recordsTotal;
         }
         if ($orderBy) {
