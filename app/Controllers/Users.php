@@ -270,6 +270,7 @@ class Users extends BaseController
     {
         $data = new User($this->request->getPost());
         $data->id_empresa = session('empresa');
+        $data->tipo = 'Funcionário';
         $data->confirmar_senha = (new Auth)->encryptPassword($data->confirmar_senha);
         $model = new UserModel;
         $model->setValidationRule('cpf', 'required|valid_cpf');
