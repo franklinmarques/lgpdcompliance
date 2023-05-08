@@ -184,7 +184,46 @@
             </div>
             <div class="modal-body">
                 <form action="#" id="form_assignments" class="row">
-                    <div class="row-col mb-3">
+                <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="responsible-tab" data-bs-toggle="tab" data-bs-target="#responsible-tab-pane" type="button" role="tab" aria-controls="responsible-tab-pane" aria-selected="true">Responsável</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="approved_authority-tab" data-bs-toggle="tab" data-bs-target="#approved_authority-tab-pane" type="button" role="tab" aria-controls="papproved_authority-tab-pane" aria-selected="false">Aprovador/autoridade</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="consulted-tab" data-bs-toggle="tab" data-bs-target="#consulted-tab-pane" type="button" role="tab" aria-controls="consulted-tab-pane" aria-selected="false">Consultado</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="informed-tab" data-bs-toggle="tab" data-bs-target="#informed-tab-pane" type="button" role="tab" aria-controls="informed-tab-pane" aria-selected="false">Informado</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="support-tab" data-bs-toggle="tab" data-bs-target="#support-tab-pane" type="button" role="tab" aria-controls="support-tab-pane" aria-selected="false">Suporte</button>
+                    </li>
+                </ul>
+                <div class="tab-content" id="myTabContent">
+                    <div class="tab-pane fade show active" id="responsible-tab-pane" role="tabpanel" aria-labelledby="responsible-tab" tabindex="0">
+                        <select id="user_responsible" name="responsavel[]" multiple class="form-control demo2"></select>
+                    </div>
+                    <div class="tab-pane fade" id="approved_authority-tab-pane" role="tabpanel" aria-labelledby="approved_authority-tab" tabindex="0">
+                        <select id="user_approved_authority" name="aprovador_autoridade[]" multiple class="form-control demo2"></select>
+                    </div>
+                    <div class="tab-pane fade" id="consulted-tab-pane" role="tabpanel" aria-labelledby="consulted-tab" tabindex="0">
+                        <select id="user_consulted" name="consultado[]" multiple class="form-control demo2"></select>
+                    </div>
+                    <div class="tab-pane fade" id="informed-tab-pane" role="tabpanel" aria-labelledby="informed-tab" tabindex="0">
+                        <select id="user_informed" name="informado[]" multiple class="form-control demo2"></select>
+                    </div>
+                    <div class="tab-pane fade" id="support-tab-pane" role="tabpanel" aria-labelledby="support-tab" tabindex="0">
+                        <select id="user_support" name="suporte[]" multiple class="form-control demo2"></select>
+                    </div>
+                </div>
+
+
+
+
+
+                    <!--<div class="row-col mb-3">
                         <div class="form-check form-check-inline" title="Responsável">
                             <input for="responsible" class="form-check-input" type="checkbox" value="1">
                             <label id="responsible" class="form-check-label" name="responsavel">Responsável</label>
@@ -209,7 +248,7 @@
                     <div class="col-12 mb-3">
                         <select id="user_id" name="id_usuario[]" multiple class="form-control demo2"></select>
                         <div class="invalid-feedback"></div>
-                    </div>
+                    </div>-->
                 </form>
             </div>
             <div class="modal-footer">
@@ -233,7 +272,7 @@
     const modalResponsibilityMatrix = new bootstrap.Modal(document.getElementById('modal_responsibility_matrix'));
     const modalAssignments = new bootstrap.Modal(document.getElementById('modal_assignments'));
 
-    const demo1 = $('#user_id').bootstrapDualListbox({
+    const demo1 = $('.demo2').bootstrapDualListbox({
             filterPlaceHolder: 'Filtrar',
             moveOnSelect: false,
             preserveSelectionOnMove: 'moved',
@@ -373,9 +412,9 @@
         });
     }
 
-    function setAssignments(responsibilityMatrixId) {
+    function setAssignments(id) {
         $.ajax({
-            url: ('<?= url_to('responsibility_matrixes.set_assignments', 0) ?>').replace('0', responsibilityMatrixId),
+            url: ('<?= url_to('responsibility_matrixes.set_assignments', 0) ?>').replace('0', id),
             type: 'GET',
             dataType: 'json',
             beforeSend: () => {
@@ -389,10 +428,12 @@
                 $('#modal_assignments .combo_nivel1').hide();
             },
             success: json => {
-                $('#user_id').html($(json.users).html());
+                $.each(json, (key, value) => {
+                    $('#' + key).html($(value).html());
+                });
                 demo1.bootstrapDualListbox('refresh', true);
-                assignmentId = '';
                 modalAssignments.show();
+                responsibilityMatrixId = id;
             }
         });
     }

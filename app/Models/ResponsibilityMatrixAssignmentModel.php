@@ -26,7 +26,7 @@ class ResponsibilityMatrixAssignmentModel extends Model
     ];
 
     // Dates
-    protected $useTimestamps = false;
+    protected $useTimestamps = true;
     protected $dateFormat    = 'datetime';
     protected $createdField  = 'created_at';
     protected $updatedField  = 'updated_at';
@@ -43,9 +43,37 @@ class ResponsibilityMatrixAssignmentModel extends Model
     protected $beforeInsert   = [];
     protected $afterInsert    = [];
     protected $beforeUpdate   = [];
-    protected $afterUpdate    = [];
+    protected $afterUpdate    = ['deleteUnusedAssignmet'];
     protected $beforeFind     = [];
     protected $afterFind      = [];
     protected $beforeDelete   = [];
     protected $afterDelete    = [];
+
+    public function deleteUnusedAssignmet(array $data)
+    {
+        if (!$this->checkIfAnAssignments($data['data'])) {
+            $this->delete($data['id']);
+        }
+        return $data;
+    }
+
+    private function checkIfAnAssignments(array $data): bool
+    {
+        if (!empty($data['responsavel'])) {
+            return true;
+        }
+        if (!empty($data['aprovador_autoridade'])) {
+            return true;
+        }
+        if (!empty($data['consultado'])) {
+            return true;
+        }
+        if (!empty($data['informado'])) {
+            return true;
+        }
+        if (!empty($data['suporte'])) {
+            return true;
+        }
+        return false;
+    }
 }

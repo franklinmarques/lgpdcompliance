@@ -115,7 +115,7 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
         $routes->get('atribuicoes/(:num)', [ResponsibilityMatrixes::class, 'setAssignments'], ['as' => 'responsibility_matrixes.set_assignments']);
         $routes->post('add', [ResponsibilityMatrixes::class, 'create'], ['as' => 'responsibility_matrixes.create']);
         $routes->put('update/(:num)', [ResponsibilityMatrixes::class, 'update'], ['as' => 'responsibility_matrixes.update']);
-        $routes->put('atribuicoes/(:num)', [ResponsibilityMatrixes::class, 'saveAssignments'], ['as' => 'responsibility_matrixes.save_assignments']);
+        $routes->post('atribuicoes/(:num)', [ResponsibilityMatrixes::class, 'saveAssignments'], ['as' => 'responsibility_matrixes.save_assignments']);
         $routes->delete('delete/(:num)', [ResponsibilityMatrixes::class, 'delete'], ['as' => 'responsibility_matrixes.delete']);
         $routes->delete('atribuicoes/(:num)', [ResponsibilityMatrixes::class, 'deleteAssignments'], ['as' => 'responsibility_matrixes.delete_assignments']);
     });

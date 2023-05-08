@@ -9,11 +9,13 @@ use App\Entities\CompanyGroup;
 use App\Entities\CompanySector;
 use App\Entities\CompanyUnit;
 use App\Entities\ResponsibilityMatrix;
+use App\Entities\ResponsibilityMatrixAssignment;
 use App\Enums\ResponsibilityMatrixClassificationEnum;
 use App\Libraries\DataTables;
 use App\Models\CommiteeComplianceModel;
 use App\Models\CompanyGroupModel;
 use App\Models\CompanyStandardModel;
+use App\Models\ResponsibilityMatrixAssignmentModel;
 use App\Models\ResponsibilityMatrixModel;
 use App\Models\UserModel;
 
@@ -200,27 +202,76 @@ class ResponsibilityMatrixes extends BaseController
 
     public function setAssignments($id)
     {
-        $data = (new ResponsibilityMatrixModel)->find($id);
+        $data = (new ResponsibilityMatrixAssignmentModel)->where('id_matriz_responsabilidade', $id)->findAll();
         $users = (new UserModel)->where('id_empresa', session('empresa'))->findAll();
         $users = array_column($users, 'nome', 'id');
+        $responsibles = array_filter(array_column($data, 'id_usuario', 'responsavel'), fn($k) => $k, ARRAY_FILTER_USE_KEY);
+        $approvedSuthorities = array_filter(array_column($data, 'id_usuario', 'aprovador_autoridade'), fn($k) => $k, ARRAY_FILTER_USE_KEY);
+        $consulted = array_filter(array_column($data, 'id_usuario', 'consultado'), fn($k) => $k, ARRAY_FILTER_USE_KEY);
+        $informed = array_filter(array_column($data, 'id_usuario', 'informado'), fn($k) => $k, ARRAY_FILTER_USE_KEY);
+        $supports = array_filter(array_column($data, 'id_usuario', 'suporte'), fn($k) => $k, ARRAY_FILTER_USE_KEY);
         $data = [
-            'users' => form_multiselect('', $users, []),
+            'user_responsible' => form_multiselect('', $users, $responsibles),
+            'user_approved_authority' => form_multiselect('', $users, $approvedSuthorities),
+            'user_consulted' => form_multiselect('', $users, $consulted),
+            'user_informed' => form_multiselect('', $users, $informed),
+            'user_support' => form_multiselect('', $users, $supports),
         ];
         return json_encode($data);
     }
 
     public function saveAssignments($id)
     {
-
+        $responsibles = $this->request->getPost('responsavel') ?: [];
+        $approvedAuthorities = $this->request->getPost('aprovador_autoridade') ?: [];
+        $consulteds = $this->request->getPost('consultado') ?: [];
+        $informeds = $this->request->getPost('informado') ?: [];
+        $supports = $this->request->getPost('suporte') ?: [];
+        $users = array_unique(array_merge(...[$responsibles, $approvedAuthorities, $consulteds, $informeds, $supports]));
+        $model = new ResponsibilityMatrixAssignmentModel;
+        $assignments = $model->where('id_matriz_responsabilidade', $id)->findAll();
+        $assignments = array_column($assignments, 'id_usuario', 'id');
+        $db = db_connect();
+        $db->transStart();
+        $model->where('id_matriz_responsabilidade', $id)->whereNotIn('id_usuario', $users)->delete();
+        foreach($users as $user) {
+            $assignmentId = array_search($user, $assignments);
+            $responsible = (int)in_array($user, $responsibles);
+            $approvedAuthority = (int)in_array($user, $approvedAuthorities);
+            $consulted = (int)in_array($user, $consulteds);
+            $informed = (int)in_array($user, $informeds);
+            $support = (int)in_array($user, $supports);
+            if (empty(array_filter([$responsible, $approvedAuthority, $consulted, $informed, $support]))) {
+                $model->delete($assignmentId);
+                continue;
+            }
+            $data = new ResponsibilityMatrixAssignment([
+                'id' => $assignmentId,
+                'id_matriz_responsabilidade' => $id,
+                'id_usuario' => $user,
+                'responsavel' => $responsible,
+                'aprovador_autoridade' => $approvedAuthority,
+                'consultado' => $consulted,
+                'informado' => $informed,
+                'suporte' => $support,
+            ]);
+            if (!$model->save($data)) {
+                return $this->response->setJSON($model->errors())->setStatusCode(422);
+            }
+        }
+        $db->transComplete();
+        return $this->response->setJSON(['message' => 'Atribuições salvas com sucesso']);
     }
 
     public function delete($id)
     {
-
+        (new ResponsibilityMatrixModel)->delete($id);
+        return $this->response->setJSON(['message' => 'Matriz de responsabilidade removido com sucesso']);
     }
 
-    public function deleteAssignments($id)
+    public function deleteAssignments($responsibilityMatrixId)
     {
-
+        (new ResponsibilityMatrixAssignmentModel)->where('id_matriz_responsabilidade', $responsibilityMatrixId)->delete();
+        return $this->response->setJSON(['message' => 'Atribuições removidas com sucesso']);
     }
 }
