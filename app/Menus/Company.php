@@ -132,11 +132,32 @@ return [
                         'title' => 'Matriz de Riscos',
                         'url' => 'matriz-de-riscos',
                     ],
+                    [
+                        'title' => 'Plano de Continuidade',
+                        'url' => 'plano-de-continuidade',
+                    ],
+                    [
+                        'title' => 'Gestão de Contratos',
+                        'url' => 'gestao-de-contratos',
+                    ],
                 ],
             ],
             [
-                'title' => 'Auditoria de Terceiros',
-                'url' => 'auditoria-de-terceiros',
+                'title' => 'Gestão de Auditorias',
+                'children' => [
+                    [
+                        'title' => 'Auditorias Recebidas',
+                        'url' => 'auditorias-recebidas',
+                    ],
+                    [
+                        'title' => 'Auditorias',
+                        'url' => 'auditorias',
+                    ],
+                ],
+            ],
+            [
+                'title' => 'Gestão de Direitos Titulares',
+                'url' => 'gestao-de-direitos-titulares',
             ],
             [
                 'title' => 'Programas de Capacitação',
