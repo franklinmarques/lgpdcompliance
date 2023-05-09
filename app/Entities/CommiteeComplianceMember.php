@@ -7,6 +7,7 @@ use CodeIgniter\I18n\Time;
 /**
  * @property int $id
  * @property int $id_usuario
+ * @property string $tipo
  * @property int|null $id_grupo
  * @property int|null $id_unidade
  * @property int|null $id_departamento
@@ -23,6 +24,7 @@ class CommiteeComplianceMember extends AbstractEntity
     protected $casts = [
         'id' => 'int',
         'id_usuario' => 'int',
+        'tipo' => 'string',
         'id_grupo' => '?int',
         'id_unidade' => '?int',
         'id_departamento' => '?int',

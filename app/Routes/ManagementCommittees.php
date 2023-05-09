@@ -12,7 +12,7 @@ use CodeIgniter\Router\RouteCollection;
 
 $routes->group('', ['filter' => ['empresa']], static function ($routes) {
 
-    $routes->group('comite-de-compliance', static function ($routes) {
+    $routes->group('comite', static function ($routes) {
         $routes->get('/', [ComplianceCommittees::class, 'index'], ['as' => 'compliance_committees']);
 //        $routes->group('api', static function ($routes) {
         $routes->post('listar', [ComplianceCommittees::class, 'list'], ['as' => 'compliance_committees.list']);
@@ -43,7 +43,7 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
         $routes->delete('pauta/(:num)', [SgsiCommittees::class, 'deleteSchedule'], ['as' => 'sgsi_committees.delete_schedule']);
     });
 
-    $routes->group('comite-de-compliance/estrutura', static function ($routes) {
+    $routes->group('comite/estrutura', static function ($routes) {
         $routes->get('/', [MembersCompliance::class, 'index'], ['as' => 'compliance_committees_members']);
         $routes->post('listar', [MembersCompliance::class, 'list'], ['as' => 'compliance_committees_members.list']);
         $routes->get('(:num)', [MembersCompliance::class, 'edit'], ['as' => 'compliance_committees_members.edit']);

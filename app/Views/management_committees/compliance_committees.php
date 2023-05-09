@@ -2,6 +2,7 @@
 /**
  * @var array $departments
  * @var array $standards
+ * @var array $types
  */
 ?>
 
@@ -19,22 +20,29 @@
 <div id="alert"></div>
 <section class="card border-default">
     <header class="card-header text-bg-default d-flex align-items-center">
-        <span><i class="fa fa-users"></i> Comitês de Compliance</span>
+        <span><i class="fa fa-users"></i> Comitês de Compliance/SGSI</span>
         <span class="tools d-flex ms-auto">
                 <a href="#" class="disabled"><i class="fa fa-question-circle"></i></a>
             </span>
     </header>
     <div class="card-body">
-        <h5 class="card-title text-center">Comitês de Compliance</h5>
-        <div class="row-cols-auto my-3">
-            <button id="new_meeting" class="btn btn-primary" onclick="addMeeting()"><i
-                    class="fa fa-plus"></i> Nova reunião
-            </button>
+        <h5 class="card-title text-center">Comitês de Compliance/SGSI</h5>
+        <div class="row align-items-end">
+            <div class="col-auto">
+                <button id="new_meeting" class="btn btn-primary" onclick="addMeeting()"><i
+                        class="fa fa-plus"></i> Nova reunião
+                </button>
+            </div>
+            <div class="col-auto">
+                <label for="search_type" class="form-label">Tipo</label>
+                <?= form_dropdown('tipo', ['' => 'Todos'] + $types, '', 'id="search_type" class="form-select" onchange="tableMeeting.draw()"') ?>
+            </div>
         </div>
         <table id="table_meetings" class="table table-sm mt-5 w-100">
             <thead>
             <tr class="mt-3">
                 <th>Reunião</th>
+                <th>Tipo</th>
                 <th>Data/hora</th>
                 <th>Classificação</th>
                 <th class="text-center">Ações</th>
@@ -58,6 +66,11 @@
                     <div class="col-12 mb-3">
                         <label for="title" class="form-label">Título <i class="text-danger">*</i></label>
                         <input name="titulo" id="title" class="form-control">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-auto mb-3">
+                        <label for="type" class="form-label">Tipo <i class="text-danger">*</i></label>
+                        <?= form_dropdown('tipo', ['' => 'selecione...'] + $types, '', 'id="type" class="form-select"') ?>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-auto mb-3">
@@ -91,21 +104,21 @@
             <div class="modal-body">
                 <form action="#" id="form_schedule" class="row">
                     <div class="col-12 mb-3">
-                        <label for="schedule_meeting" class="form-label">Nome da reunião:</label>
+                        <label for="schedule_meeting" class="form-label fw-bold">Título da reunião:</label>
                         <input id="schedule_meeting" name="titulo" type="text" readonly class="form-control-plaintext">
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="schedule" class="form-label">Pauta <i class="text-danger">*</i></label>
+                        <label for="schedule" class="form-label fw-bold">Pauta <i class="text-danger">*</i></label>
                         <textarea id="schedule" name="pauta" class="form-control"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="participants" class="form-label">Participantes</label>
+                        <label for="participants" class="form-label fw-bold">Participantes</label>
                         <textarea id="participants" name="participantes" class="form-control"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="next-steps" class="form-label">Próximos passos</label>
+                        <label for="next-steps" class="form-label fw-bold">Próximos passos</label>
                         <textarea id="next-steps" name="proximos_passos" class="form-control"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
@@ -121,7 +134,7 @@
 </div>
 
 <div class="modal fade" id="modal_view_schedule" tabindex="-1">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header text-center">
                 <h4 class="modal-title w-100">Visualizar pauta</h4>
@@ -130,19 +143,19 @@
             <div class="modal-body">
                 <form action="#" id="form_view_schedule" class="row">
                     <div class="col-12 mb-3">
-                        <label for="schedule_meeting" class="form-label">Nome da reunião:</label>
+                        <label for="schedule_meeting" class="form-label fw-bold">Título da reunião:</label>
                         <input id="schedule_meeting" name="titulo" type="text" readonly class="form-control-plaintext">
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="schedule" class="form-label">Nome da pauta:</label>
+                        <label for="schedule" class="form-label fw-bold">Pauta:</label>
                         <input id="schedule" name="pauta" readonly class="form-control-plaintext">
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="participants" class="form-label">Participantes:</label>
+                        <label for="participants" class="form-label fw-bold">Participantes:</label>
                         <input id="participants" name="participantes" readonly class="form-control-plaintext">
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="next-steps" class="form-label">Próximos passos:</label>
+                        <label for="next-steps" class="form-label fw-bold">Próximos passos:</label>
                         <input id="next-steps" name="proximos_passos" readonly class="form-control-plaintext">
                     </div>
                 </form>
@@ -174,7 +187,7 @@
     const modalViewSchedule = new bootstrap.Modal(document.getElementById('modal_view_schedule'));
 
     const tableMeeting = new DataTable('#table_meetings', {
-        info: true,
+        info: false,
         processing: true,
         serverSide: true,
         order: [],
@@ -184,7 +197,11 @@
         paging: false,
         ajax: {
             url: '<?= url_to('compliance_committees.list') ?>',
-            type: 'POST'
+            type: 'POST',
+            data: d => {
+                d.type = $('#search_type').val();
+                return d;
+            }
         },
         columnDefs: [
             {
@@ -193,7 +210,7 @@
             },
             {
                 className: 'text-center',
-                targets: [1]
+                targets: [1, 2]
             },
             {
                 className: 'text-nowrap',

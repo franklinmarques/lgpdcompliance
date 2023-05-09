@@ -15,36 +15,19 @@ return [
                 'url' => 'canais-de-comunicacao',
             ],
             [
-                'title' => 'Comitê de Compliance',
+                'title' => 'Comitê de Compliance/SGSI',
                 'children' => [
                     [
                         'title' => 'Missão',
-                        'url' => 'comite-de-compliance/missao',
+                        'url' => 'comite/missao',
                     ],
                     [
                         'title' => 'Estrutura',
-                        'url' => 'comite-de-compliance/estrutura',
+                        'url' => 'comite/estrutura',
                     ],
                     [
                         'title' => 'Reuniões',
-                        'url' => 'comite-de-compliance',
-                    ],
-                ],
-            ],
-            [
-                'title' => 'Comitê de SGSI',
-                'children' => [
-                    [
-                        'title' => 'Missão',
-                        'url' => 'comite-de-sgsi/missao',
-                    ],
-                    [
-                        'title' => 'Estrutura',
-                        'url' => 'comite-de-sgsi/estrutura',
-                    ],
-                    [
-                        'title' => 'Reuniões',
-                        'url' => 'comite-de-sgsi',
+                        'url' => 'comite',
                     ],
                 ],
             ],

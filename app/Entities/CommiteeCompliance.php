@@ -9,6 +9,7 @@ use CodeIgniter\I18n\Time;
  * @property int $id
  * @property int $id_empresa
  * @property string $titulo
+ * @property string $tipo
  * @property Time $data_hora
  * @property string|null $classificacao
  * @property string|null $pauta
@@ -23,6 +24,7 @@ class CommiteeCompliance extends Entity
         'id' => 'int',
         'id_empresa' => 'int',
         'titulo' => 'string',
+        'tipo' => 'string',
         'data_hora' => 'datetime',
         'classificacao' => '?string',
         'pauta' => '?string',

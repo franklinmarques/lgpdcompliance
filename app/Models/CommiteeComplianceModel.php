@@ -19,6 +19,7 @@ class CommiteeComplianceModel extends Model
         'id',
         'id_empresa',
         'titulo',
+        'tipo',
         'data_hora',
         'classificacao',
         'pauta',
@@ -37,6 +38,7 @@ class CommiteeComplianceModel extends Model
     protected $validationRules = [
         'id_empresa' => 'required|max_length[11]',
         'titulo' => 'required|max_length[255]',
+        'tipo' => 'required',
         'data_hora' => 'required|valid_date',
         'classificacao' => 'permit_empty|max_length[255]',
         'pauta' => 'permit_empty|max_length[65535]',

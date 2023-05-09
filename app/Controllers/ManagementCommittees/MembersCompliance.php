@@ -10,6 +10,7 @@ use App\Entities\CompanyGroup;
 use App\Entities\CompanySector;
 use App\Entities\CompanyUnit;
 use App\Enums\CommiteeMemberFunctionEnum;
+use App\Enums\CommiteeTypeEnum;
 use App\Libraries\DataTables;
 use App\Models\CommiteeComplianceMemberModel;
 use App\Models\CompanyGroupModel;
@@ -30,6 +31,7 @@ class MembersCompliance extends BaseController
             ->orderBy('nome', 'asc')
             ->findAll();
         $data = [
+            'types' => CommiteeTypeEnum::labels(),
             'groups' => ['' => 'selecione...'] + array_column($groups, 'nome', 'id'),
             'users' => ['' => 'selecione...'] + array_column($users, 'nome', 'id'),
             'functions' => ['' => 'selecione...'] + CommiteeMemberFunctionEnum::labels(),
@@ -39,8 +41,8 @@ class MembersCompliance extends BaseController
 
     public function list(): bool|string
     {
-        $sql = (new CommiteeComplianceMemberModel)->builder()
-            ->select('b.nome AS usuario, c.nome AS grupo, d.nome AS unidade')
+        $qb = (new CommiteeComplianceMemberModel)->builder()
+            ->select('b.nome AS usuario, a.tipo, c.nome AS grupo, d.nome AS unidade')
             ->select('e.nome AS departamento, f.nome AS area, g.nome AS setor')
             ->select('a.data_adesao, a.data_desligamento, a.id')
             ->select("DATE_FORMAT(a.data_adesao, '%d/%m/%Y') AS data_adesao_de", false)
@@ -52,13 +54,17 @@ class MembersCompliance extends BaseController
             ->join('empresa_departamentos e', 'e.id = a.id_departamento', 'left')
             ->join('empresa_areas f', 'f.id = a.id_area', 'left')
             ->join('empresa_setores g', 'g.id = a.id_setor', 'left')
-            ->where('b.id_empresa', session('empresa'))
-            ->getCompiledSelect();
+            ->where('b.id_empresa', session('empresa'));
+        if ($type = $this->request->getPost('type')) {
+            $qb->where('a.tipo', $type);
+        }
+        $sql = $qb->getCompiledSelect();
         $output = (new DataTables)->query($sql);
         $data = [];
         foreach ($output->data as $row) {
             $data[] = [
                 $row->usuario,
+                $row->tipo,
                 $row->grupo,
                 $row->unidade,
                 $row->departamento,

@@ -4,6 +4,7 @@ namespace App\Controllers\ManagementCommittees;
 
 use App\Controllers\BaseController;
 use App\Entities\CommiteeCompliance;
+use App\Enums\CommiteeTypeEnum;
 use App\Libraries\DataTables;
 use App\Models\CommiteeComplianceModel;
 use CodeIgniter\HTTP\ResponseInterface;
@@ -13,21 +14,26 @@ class ComplianceCommittees extends BaseController
 {
     public function index(): string
     {
-        return view('management_committees/compliance_committees');
+        $data = ['types' => CommiteeTypeEnum::labels()];
+        return view('management_committees/compliance_committees', $data);
     }
 
     public function list(): bool|string
     {
-        $sql = (new CommiteeComplianceModel)->builder()
-            ->select('titulo, data_hora, classificacao, id')
+        $qb = (new CommiteeComplianceModel)->builder()
+            ->select('titulo, tipo, data_hora, classificacao, id')
             ->select("DATE_FORMAT(data_hora, '%d/%m/%Y %H:%i') AS data_hora_de", false)
-            ->where('id_empresa', session('empresa'))
-            ->getCompiledSelect();
+            ->where('id_empresa', session('empresa'));
+        if ($type = $this->request->getPost('type')) {
+            $qb->where('tipo', $type);
+        }
+        $sql = $qb->getCompiledSelect();
         $output = (new DataTables)->query($sql);
         $data = [];
         foreach ($output->data as $row) {
             $data[] = [
                 $row->titulo,
+                $row->tipo,
                 $row->data_hora_de,
                 $row->classificacao,
                 '<button class="btn btn-sm btn-primary" onclick="editMeeting(\'' . url_to('compliance_committees.edit_meeting', $row->id) . '\')" title="Editar reunião"><i class="fa fa-pencil"></i></button>

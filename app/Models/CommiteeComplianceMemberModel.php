@@ -17,6 +17,7 @@ class CommiteeComplianceMemberModel extends Model
     protected $protectFields = true;
     protected $allowedFields = [
         'id_usuario',
+        'tipo',
         'id_grupo',
         'id_unidade',
         'id_departamento',
@@ -37,6 +38,7 @@ class CommiteeComplianceMemberModel extends Model
     // Validation
     protected $validationRules = [
         'id_usuario' => 'required|is_natural_no_zero|max_length[11]',
+        'tipo' => 'required',
         'id_grupo' => 'permit_empty|is_natural_no_zero|max_length[11]',
         'id_unidade' => 'permit_empty|is_natural_no_zero|max_length[11]',
         'id_departamento' => 'permit_empty|is_natural_no_zero|max_length[11]',

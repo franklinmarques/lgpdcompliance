@@ -2,6 +2,7 @@
 /**
  * @var array $groups
  * @var array $users
+ * @var array $types
  * @var array $functions
  */
 ?>
@@ -20,22 +21,42 @@
 <div id="alert"></div>
 <section class="card border-default">
     <header class="card-header text-bg-default d-flex align-items-center">
-        <span><i class="fa fa-users"></i> Membros do Comitê de Compliance</span>
+        <span><i class="fa fa-users"></i> Membros do Comitê de Compliance/SGSI</span>
         <span class="tools d-flex ms-auto">
                 <a href="#" class="disabled"><i class="fa fa-question-circle"></i></a>
             </span>
     </header>
     <div class="card-body">
-        <h5 class="card-title text-center">Membros do Comitê de Compliance</h5>
-        <div class="row-cols-auto my-3">
-            <button id="new_member" class="btn btn-primary" onclick="addMember()"><i
+        <h5 class="card-title text-center">Membros do Comitê de Compliance/SGSI</h5>
+        <div class="row align-items-end">
+            <div class="col-auto">
+                <button id="new_member" class="btn btn-primary" onclick="addMember()"><i
                     class="fa fa-plus"></i> Novo membro do comitê
-            </button>
+                </button>
+            </div>
+            <div class="col-auto">
+                <label for="search_type" class="form-label">Tipo</label>
+                <?= form_dropdown('tipo', ['' => 'Todos'] + $types, '', 'id="search_type" class="form-select" onchange="tableMember.draw()"') ?>
+            </div>
+            <div class="col-auto">
+                <label class="control-label">Exibir: </label>
+            </div>
+            <div class="col">
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input toggle-vis" id="search_year_identification" type="checkbox" value="2">
+                    <label class="form-check-label" for="search_year_identification">Grupo</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input toggle-vis" id="search_date_identification" type="checkbox" value="3">
+                    <label class="form-check-label" for="search_date_identification">Unidade</label>
+                </div>
+            </div>
         </div>
         <table id="table_member" class="table table-sm mt-5 w-100">
             <thead>
             <tr class="mt-3">
                 <th>Membro</th>
+                <th>Tipo</th>
                 <th>Grupo</th>
                 <th>Unidade</th>
                 <th>Departamento</th>
@@ -100,17 +121,22 @@
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-auto mb-3">
+                        <label for="type" class="form-label">Tipo</label>
+                        <?= form_dropdown('tipo', ['' => 'selecione...'] + $types, '', 'id="type" class="form-select"') ?>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 col-md-auto mb-3">
                         <label for="function" class="form-label">Função</label>
                         <?= form_dropdown('funcao', $functions, '', 'id="function" class="form-select"') ?>
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-6 col-md-3 mb-3">
+                    <div class="col-6 col-md mb-3">
                         <label for="accession_date" class="form-label">Data de adesão</label>
                         <input id="accession_date" name="data_adesao" type="text"
                                class="form-control flatpickr text-center">
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-6 col-md-3 mb-3">
+                    <div class="col-6 col-md mb-3">
                         <label for="shutdown_date" class="form-label">Data de desligamento</label>
                         <input id="shutdown_date" name="data_desligamento" type="text"
                                class="form-control flatpickr text-center">
@@ -154,7 +180,11 @@
         paging: false,
         ajax: {
             url: '<?= url_to('compliance_committees_members.list') ?>',
-            type: 'POST'
+            type: 'POST',
+            data: d => {
+                d.type = $('#search_type').val();
+                return d;
+            }
         },
         columnDefs: [
             {
@@ -163,11 +193,15 @@
             },
             {
                 width: '16%',
-                targets: [1, 2, 3, 4, 5]
+                targets: [2, 3, 4, 5, 6]
             },
             {
                 className: 'text-center',
-                targets: [6, 7]
+                targets: [1, 7, 8]
+            },
+            {
+                visible: false,
+                targets: [2, 3]
             },
             {
                 className: 'text-nowrap',
@@ -178,6 +212,10 @@
         ]
     });
 
+    $('input.toggle-vis').on('click', function () {
+        tableMember.column(this.value).visible(this.checked);
+    });
+
     function addMember() {
         save_method = 'add';
         $('#form_member')[0].reset();
@@ -185,7 +223,7 @@
         $('#form_member').find('div.invalid-feedback').html('');
         $('#form_member.form-group').removeClass('has-error');
         $('#form_member .help-block').empty();
-        $('#modal_member .modal-title').text('Adicionar novo membro de comitê de compliance');
+        $('#modal_member .modal-title').text('Adicionar novo membro de comitê');
         memberId = '';
         modalMember.show();
     }
@@ -215,7 +253,7 @@
                         $('#form_member [name="' + key + '"]').val(value);
                     }
                 });
-                $('#modal_member .modal-title').text('Editar membro de comitê de compliance');
+                $('#modal_member .modal-title').text('Editar membro de comitê');
                 modalMember.show();
             }
         });
@@ -275,7 +313,7 @@
     }
 
     function deleteMember(url, label) {
-        confirmDeletion('Deseja remover o membro de comitê de compliance "' + label + '"?', () => {
+        confirmDeletion('Deseja remover o membro de comitê "' + label + '"?', () => {
             $.ajax({
                 url: url,
                 type: 'DELETE',
