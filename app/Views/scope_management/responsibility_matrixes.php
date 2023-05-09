@@ -184,77 +184,44 @@
             </div>
             <div class="modal-body">
                 <form action="#" id="form_assignments" class="row">
-                <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link active" id="responsible-tab" data-bs-toggle="tab" data-bs-target="#responsible-tab-pane" type="button" role="tab" aria-controls="responsible-tab-pane" aria-selected="true">Responsável</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="approved_authority-tab" data-bs-toggle="tab" data-bs-target="#approved_authority-tab-pane" type="button" role="tab" aria-controls="papproved_authority-tab-pane" aria-selected="false">Aprovador/autoridade</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="consulted-tab" data-bs-toggle="tab" data-bs-target="#consulted-tab-pane" type="button" role="tab" aria-controls="consulted-tab-pane" aria-selected="false">Consultado</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="informed-tab" data-bs-toggle="tab" data-bs-target="#informed-tab-pane" type="button" role="tab" aria-controls="informed-tab-pane" aria-selected="false">Informado</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="support-tab" data-bs-toggle="tab" data-bs-target="#support-tab-pane" type="button" role="tab" aria-controls="support-tab-pane" aria-selected="false">Suporte</button>
-                    </li>
-                </ul>
-                <div class="tab-content" id="myTabContent">
-                    <div class="tab-pane fade show active" id="responsible-tab-pane" role="tabpanel" aria-labelledby="responsible-tab" tabindex="0">
-                        <select id="user_responsible" name="responsavel[]" multiple class="form-control demo2"></select>
-                    </div>
-                    <div class="tab-pane fade" id="approved_authority-tab-pane" role="tabpanel" aria-labelledby="approved_authority-tab" tabindex="0">
-                        <select id="user_approved_authority" name="aprovador_autoridade[]" multiple class="form-control demo2"></select>
-                    </div>
-                    <div class="tab-pane fade" id="consulted-tab-pane" role="tabpanel" aria-labelledby="consulted-tab" tabindex="0">
-                        <select id="user_consulted" name="consultado[]" multiple class="form-control demo2"></select>
-                    </div>
-                    <div class="tab-pane fade" id="informed-tab-pane" role="tabpanel" aria-labelledby="informed-tab" tabindex="0">
-                        <select id="user_informed" name="informado[]" multiple class="form-control demo2"></select>
-                    </div>
-                    <div class="tab-pane fade" id="support-tab-pane" role="tabpanel" aria-labelledby="support-tab" tabindex="0">
-                        <select id="user_support" name="suporte[]" multiple class="form-control demo2"></select>
-                    </div>
-                </div>
-
-
-
-
-
-                    <!--<div class="row-col mb-3">
-                        <div class="form-check form-check-inline" title="Responsável">
-                            <input for="responsible" class="form-check-input" type="checkbox" value="1">
-                            <label id="responsible" class="form-check-label" name="responsavel">Responsável</label>
+                    <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="responsible-tab" data-bs-toggle="tab" data-bs-target="#responsible-tab-pane" type="button" role="tab" aria-controls="responsible-tab-pane" aria-selected="true">Responsável</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="approved_authority-tab" data-bs-toggle="tab" data-bs-target="#approved_authority-tab-pane" type="button" role="tab" aria-controls="papproved_authority-tab-pane" aria-selected="false">Aprovador/autoridade</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="consulted-tab" data-bs-toggle="tab" data-bs-target="#consulted-tab-pane" type="button" role="tab" aria-controls="consulted-tab-pane" aria-selected="false">Consultado</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="informed-tab" data-bs-toggle="tab" data-bs-target="#informed-tab-pane" type="button" role="tab" aria-controls="informed-tab-pane" aria-selected="false">Informado</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="support-tab" data-bs-toggle="tab" data-bs-target="#support-tab-pane" type="button" role="tab" aria-controls="support-tab-pane" aria-selected="false">Suporte</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="myTabContent">
+                        <div class="tab-pane show active" id="responsible-tab-pane" role="tabpanel" aria-labelledby="responsible-tab" tabindex="0">
+                            <select id="user_responsible" name="responsavel[]" multiple class="form-control demo2"></select>
                         </div>
-                        <div class="form-check form-check-inline" title="Responsável">
-                            <input for="approved_authority" class="form-check-input" type="checkbox" value="1">
-                            <label id="approved_authority" class="form-check-label" name="aprovador_autoridade">Aprovador/autoridade</label>
+                        <div class="tab-pane" id="approved_authority-tab-pane" role="tabpanel" aria-labelledby="approved_authority-tab" tabindex="0">
+                            <select id="user_approved_authority" name="aprovador_autoridade[]" multiple class="form-control demo2"></select>
                         </div>
-                        <div class="form-check form-check-inline" title="Responsável">
-                            <input for="consulted" class="form-check-input" type="checkbox" value="1">
-                            <label id="consulted" class="form-check-label" name="consultado">Consultado</label>
+                        <div class="tab-pane" id="consulted-tab-pane" role="tabpanel" aria-labelledby="consulted-tab" tabindex="0">
+                            <select id="user_consulted" name="consultado[]" multiple class="form-control demo2"></select>
                         </div>
-                        <div class="form-check form-check-inline" title="Responsável">
-                            <input for="informed" class="form-check-input" type="checkbox" value="1">
-                            <label id="informed" class="form-check-label" name="informado">Informado</label>
+                        <div class="tab-pane" id="informed-tab-pane" role="tabpanel" aria-labelledby="informed-tab" tabindex="0">
+                            <select id="user_informed" name="informado[]" multiple class="form-control demo2"></select>
                         </div>
-                        <div class="form-check form-check-inline" title="Responsável">
-                            <input for="support" class="form-check-input" type="checkbox" value="1">
-                            <label id="support" class="form-check-label" name="suporte">Suporte</label>
+                        <div class="tab-pane" id="support-tab-pane" role="tabpanel" aria-labelledby="support-tab" tabindex="0">
+                            <select id="user_support" name="suporte[]" multiple class="form-control demo2"></select>
                         </div>
                     </div>
-                    <div class="col-12 mb-3">
-                        <select id="user_id" name="id_usuario[]" multiple class="form-control demo2"></select>
-                        <div class="invalid-feedback"></div>
-                    </div>-->
                 </form>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-danger" id="btnDeleteAssignments" onclick="deleteAssignments()">Limpar
-                </button>
                 <button type="button" class="btn btn-success" id="btnSaveAssignments" onclick="saveAssignments()">Salvar
                 </button>
             </div>
@@ -308,14 +275,13 @@
                 return json.data;
             }
         },
-        rowsGroup: [4, 0, 1, 2, 3, 6, 4, 5],
         columnDefs: [
             {
-                width: '16%',
+                width: '40%',
                 targets: [2]
             },
             {
-                width: '14%',
+                width: '30%',
                 targets: [0, 3, 4 , 5, 6, 7]
             },
             {
@@ -509,26 +475,6 @@
                 type: 'DELETE',
                 dataType: 'json',
                 success: () => { tableResponsibilityMatrix.draw() }
-            });
-        })
-    }
-
-    function deleteAssignments() {
-        confirmDeletion('Deseja limpar as atribuições ao item "' + responsibilityMatrixId + '"?', () => {
-            $.ajax({
-                url: ('<?= url_to('responsibility_matrixes.delete_assignments', 0) ?>').replace('0', responsibilityMatrixId),
-                type: 'DELETE',
-                dataType: 'json',
-                beforeSend: () => {
-                    clearErrors('#form_assignments');
-                    $('#btnSaveAssignment, #btnDeleteAssignment').attr('disabled', true);
-                    $('#btnDeleteAssignment').text('Limpando...');
-                },
-                success: () => { modalAssignments.hide() },
-                complete: () => {
-                    $('#btnSaveAssignment, #btnDeleteAssignment').attr('disabled', false);
-                    $('#btnDeleteAssignment').text('Limpar');
-                }
             });
         })
     }

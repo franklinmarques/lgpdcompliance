@@ -205,11 +205,11 @@ class ResponsibilityMatrixes extends BaseController
         $data = (new ResponsibilityMatrixAssignmentModel)->where('id_matriz_responsabilidade', $id)->findAll();
         $users = (new UserModel)->where('id_empresa', session('empresa'))->findAll();
         $users = array_column($users, 'nome', 'id');
-        $responsibles = array_filter(array_column($data, 'id_usuario', 'responsavel'), fn($k) => $k, ARRAY_FILTER_USE_KEY);
-        $approvedSuthorities = array_filter(array_column($data, 'id_usuario', 'aprovador_autoridade'), fn($k) => $k, ARRAY_FILTER_USE_KEY);
-        $consulted = array_filter(array_column($data, 'id_usuario', 'consultado'), fn($k) => $k, ARRAY_FILTER_USE_KEY);
-        $informed = array_filter(array_column($data, 'id_usuario', 'informado'), fn($k) => $k, ARRAY_FILTER_USE_KEY);
-        $supports = array_filter(array_column($data, 'id_usuario', 'suporte'), fn($k) => $k, ARRAY_FILTER_USE_KEY);
+        $responsibles = array_keys(array_filter(array_column($data, 'responsavel', 'id_usuario')));
+        $approvedSuthorities = array_keys(array_filter(array_column($data, 'aprovador_autoridade', 'id_usuario')));
+        $consulted = array_keys(array_filter(array_column($data, 'consultado', 'id_usuario')));
+        $informed = array_keys(array_filter(array_column($data, 'informado', 'id_usuario')));
+        $supports = array_keys(array_filter(array_column($data, 'suporte', 'id_usuario')));
         $data = [
             'user_responsible' => form_multiselect('', $users, $responsibles),
             'user_approved_authority' => form_multiselect('', $users, $approvedSuthorities),
@@ -267,11 +267,5 @@ class ResponsibilityMatrixes extends BaseController
     {
         (new ResponsibilityMatrixModel)->delete($id);
         return $this->response->setJSON(['message' => 'Matriz de responsabilidade removido com sucesso']);
-    }
-
-    public function deleteAssignments($responsibilityMatrixId)
-    {
-        (new ResponsibilityMatrixAssignmentModel)->where('id_matriz_responsabilidade', $responsibilityMatrixId)->delete();
-        return $this->response->setJSON(['message' => 'Atribuições removidas com sucesso']);
     }
 }
