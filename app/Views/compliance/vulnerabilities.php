@@ -392,8 +392,7 @@
     function addMap() {
         save_method = 'add';
         $('#form_map')[0].reset();
-        $('#form_map').find('input, select, textarea').removeClass('is-invalid');
-        $('#form_map').find('div.invalid-feedback').html('');
+        clearErrors('#form_map');
         $('#form_map.form-group').removeClass('has-error');
         $('#form_map .help-block').empty();
         $('#modal_map .modal-title').text('Adicionar mapa de vulnerabilidade');
@@ -409,8 +408,7 @@
             beforeSend: () => {
                 save_method = 'update';
                 $('#form_map')[0].reset();
-                $('#form_map').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_map').find('div.invalid-feedback').html('');
+                clearErrors('#form_map');
                 $('#form_map.form-group').removeClass('has-error');
                 $('#form_map .help-block').empty();
             },
@@ -443,8 +441,7 @@
             beforeSend: () => {
                 save_method = 'update';
                 $('#form_management')[0].reset();
-                $('#form_management').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_management').find('div.invalid-feedback').html('');
+                clearErrors('#form_management');
                 $('#form_management.form-group').removeClass('has-error');
                 $('#form_management .help-block').empty();
             },
@@ -481,8 +478,7 @@
             beforeSend: () => {
                 save_method = 'update';
                 $('#form_treatment')[0].reset();
-                $('#form_treatment').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_treatment').find('div.invalid-feedback').html('');
+                clearErrors('#form_treatment');
                 $('#form_treatment.form-group').removeClass('has-error');
                 $('#form_treatment .help-block').empty();
             },

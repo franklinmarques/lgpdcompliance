@@ -539,8 +539,7 @@
             beforeSend: () => {
                 save_method = 'add';
                 $('#form_process')[0].reset();
-                $('#form_process').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_process').find('div.invalid-feedback').html('');
+                clearErrors('#form_process');
                 $('#form_process.form-group').removeClass('has-error');
                 $('#form_process .help-block').empty();
             },
@@ -563,8 +562,7 @@
             beforeSend: () => {
                 save_method = 'update';
                 $('#form_process')[0].reset();
-                $('#form_process').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_process').find('div.invalid-feedback').html('');
+                clearErrors('#form_process');
                 $('#form_process.form-group').removeClass('has-error');
                 $('#form_process .help-block').empty();
             },
@@ -598,22 +596,14 @@
             data: $('#form_process').serialize(),
             dataType: 'json',
             beforeSend: () => {
-                $('#form_process').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_process').find('div.invalid-feedback').html('');
+                clearErrors('#form_process');
                 $('#btnSaveProcess').text('Salvando...').attr('disabled', true);
             },
             success: () => {
                 modalProcess.hide();
                 tableProcess.draw();
             },
-            error: event => {
-                if (event.status === 422) {
-                    Object.entries(event.responseJSON).forEach(([field, message]) => {
-                        $('#form_process').find('[name="' + field + '"]').addClass('is-invalid');
-                        $('#form_process').find('[name="' + field + '"] + div.invalid-feedback').html(message.replace(field, '').replace('O campo', 'Este campo'));
-                    });
-                }
-            },
+            error: event => { showErrors('#form_process', event) },
             complete: () => { $('#btnSaveProcess').text('Salvar').attr('disabled', false) }
         });
     }
@@ -638,8 +628,7 @@
             dataType: 'json',
             beforeSend: () => {
                 $('#form_data_mapping')[0].reset();
-                $('#form_data_mapping').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_data_mapping').find('div.invalid-feedback').html('');
+                clearErrors('#form_data_mapping');
                 $('#form_data_mapping.form-group').removeClass('has-error');
                 $('#form_data_mapping .help-block').empty();
             },
@@ -663,20 +652,12 @@
             data: $('#form_data_mapping').serialize(),
             dataType: 'json',
             beforeSend: () => {
-                $('#form_data_mapping').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_data_mapping').find('div.invalid-feedback').html('');
+                clearErrors('#form_data_mapping');
                 $('#btnSaveDataMapping, #btnDeleteDataMapping').attr('disabled', true);
                 $('#btnSaveDataMapping').text('Salvando...');
             },
             success: () => { modalDataMapping.hide() },
-            error: event => {
-                if (event.status === 422) {
-                    Object.entries(event.responseJSON).forEach(([field, message]) => {
-                        $('#form_data_mapping').find('[name="' + field + '"]').addClass('is-invalid');
-                        $('#form_data_mapping').find('[name="' + field + '"] + div.invalid-feedback').html(message.replace(field, '').replace('O campo', 'Este campo'));
-                    });
-                }
-            },
+            error: event => { showErrors('#form_data_mapping', event) },
             complete: () => {
                 $('#btnSaveDataMapping, #btnDeleteDataMapping').attr('disabled', false);
                 $('#btnSaveDataMapping').text('Salvar');

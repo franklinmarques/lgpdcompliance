@@ -227,8 +227,7 @@
     function addRisk() {
         save_method = 'add';
         $('#form_risk')[0].reset();
-        $('#form_risk').find('input, select, textarea').removeClass('is-invalid');
-        $('#form_risk').find('div.invalid-feedback').html('');
+        clearErrors('#form_risk');
         $('#form_risk.form-group').removeClass('has-error');
         $('#form_risk .help-block').empty();
         $('#modal_risk .modal-title').text('Adicionar risco');
@@ -244,8 +243,7 @@
             beforeSend: function () {
                 save_method = 'update';
                 $('#form_risk')[0].reset();
-                $('#form_risk').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_risk').find('div.invalid-feedback').html('');
+                clearErrors('#form_risk');
                 $('#form_risk.form-group').removeClass('has-error');
                 $('#form_risk .help-block').empty();
             },
@@ -273,8 +271,7 @@
                 save_method = 'update';
                 $('#form_details')[0].reset();
                 $('#form_details [name="id_risco"]').val('');
-                $('#form_details').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_details').find('div.invalid-feedback').html('');
+                clearErrors('#form_details');
                 $('#form_details.form-group').removeClass('has-error');
                 $('#form_details .help-block').empty();
             },

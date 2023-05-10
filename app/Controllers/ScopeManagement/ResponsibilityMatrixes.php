@@ -76,15 +76,15 @@ class ResponsibilityMatrixes extends BaseController
             ];
         }
         $output->data = $data;
-        $standards = ['' => 'Todas'] + array_column($dt->getResult(), 'norma', 'id_norma');
-        $activities = ['' => 'Todas'] + array_column($dt->getResult(), 'atividade', 'atividade');
-        $committees = ['' => 'Todas'] + array_column($dt->getResult(), 'comite', 'id_comite');
+        $standards = array_column($dt->getResult(), 'norma', 'id_norma');
+        $activities = array_column($dt->getResult(), 'atividade', 'atividade');
+        $committees = array_column($dt->getResult(), 'comite', 'id_comite');
         asort($standards);
         asort($activities);
         asort($committees);
-        $output->standards = form_dropdown('', $standards, $standardId);
-        $output->activitries = form_dropdown('', $activities, $activity);
-        $output->committees = form_dropdown('', $committees, $committeeId);
+        $output->standards = form_dropdown('', ['' => 'Todas'] + $standards, $standardId);
+        $output->activitries = form_dropdown('', ['' => 'Todas'] + $activities, $activity);
+        $output->committees = form_dropdown('', ['' => 'Todas'] + $committees, $committeeId);
         return json_encode($output);
     }
 

@@ -246,8 +246,7 @@
     function addIncident() {
         save_method = 'add';
         $('#form_incident')[0].reset();
-        $('#form_incident').find('input, select, textarea').removeClass('is-invalid');
-        $('#form_incident').find('div.invalid-feedback').html('');
+        clearErrors('#form_incident');
         $('#form_incident.form-group').removeClass('has-error');
         $('#form_incident .help-block').empty();
         $('#modal_incident .modal-title').text('Adicionar incidente');
@@ -263,8 +262,7 @@
             beforeSend: () => {
                 save_method = 'update';
                 $('#form_incident')[0].reset();
-                $('#form_incident').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_incident').find('div.invalid-feedback').html('');
+                clearErrors('#form_incident');
                 $('#form_incident.form-group').removeClass('has-error');
                 $('#form_incident .help-block').empty();
             },
@@ -296,8 +294,7 @@
                 save_method = 'update';
                 $('#form_details')[0].reset();
                 $('#form_details [name="id_incidente"]').val('');
-                $('#form_details').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_details').find('div.invalid-feedback').html('');
+                clearErrors('#form_details');
                 $('#form_details.form-group').removeClass('has-error');
                 $('#form_details .help-block').empty();
             },

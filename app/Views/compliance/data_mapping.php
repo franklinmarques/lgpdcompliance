@@ -333,15 +333,15 @@
             type: 'GET',
             dataType: 'json',
             data: data,
-            beforeSend: function () {
+            beforeSend: () => {
                 $('#data_mapping_search .form-select, #clearFilter').prop('disabled', true);
             },
-            success: function (json) {
-                $.each(json, function (key, value) {
+            success: json => {
+                $.each(json, (key, value) => {
                     $('#data_mapping_search [name="' + key + '"]').html($(value).html());
                 });
             },
-            complete: function () {
+            complete: () => {
                 $('#data_mapping_search .form-select, #clearFilter').prop('disabled', false);
             }
         });
@@ -355,19 +355,16 @@
             data: {
                 process_id: $('#process').val()
             },
-            beforeSend: function () {
+            beforeSend: () => {
                 $('#form_data_mapping')[0].reset();
-                $('#form_data_mapping').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_data_mapping').find('div.invalid-feedback').html('');
+                clearErrors('#form_data_mapping');
                 $('#form_data_mapping.form-group').removeClass('has-error');
                 $('#form_data_mapping .help-block').empty();
-                // $('#edit_data_mapping').html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Carregando dados...').attr('disabled', true);
-                // $('#save_data_mapping, #delete_data_mapping').prop('disabled', true);
                 $('#save_data_mapping, #delete_data_mapping').prop('disabled', true);
             },
-            success: function (json) {
+            success: json => {
                 $('#form_data_mapping [name="id_processo"]').val($('#process').val());
-                $.each(json, function (key, value) {
+                $.each(json, (key, value) => {
                     if ($('#form_data_mapping [name="' + key + '"]').is(':checkbox') === false) {
                         $('#form_data_mapping [name="' + key + '"]').val(value);
                     } else {
@@ -375,8 +372,7 @@
                     }
                 });
             },
-            complete: function () {
-                // $('#edit_data_mapping').html('<i class="fa fa-edit"></i> Editar dados').attr('disabled', false);
+            complete: () => {
                 $('#save_data_mapping, #delete_data_mapping').prop('disabled', $('#process').val().length === 0);
             }
         });
@@ -388,27 +384,19 @@
             type: 'POST',
             data: $('#form_data_mapping').serialize(),
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 $('#alert').html('');
-                $('#form_data_mapping').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_data_mapping').find('div.invalid-feedback').html('');
+                clearErrors('#form_data_mapping');
                 $('#save_data_mapping').html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Salvando dados...').attr('disabled', true);
                 $('#edit_data_mapping, #delete_data_mapping').prop('disabled', true);
             },
-            success: function (json) {
+            success: json => {
                 if (json.message !== null && json.message !== undefined) {
                     $('#alert').html('<div class="alert alert-success"><i class="fa fa-circle-check"></i> ' + json.message + '</div>').hide().slideDown('slow').delay(3000).slideUp('slow');
                 }
             },
-            error: function (event) {
-                if (event.status === 422) {
-                    Object.entries(event.responseJSON).forEach(([field, message]) => {
-                        $('#form_data_mapping').find('[name="' + field + '"]').addClass('is-invalid');
-                        $('#form_data_mapping').find('[name="' + field + '"] + div.invalid-feedback').html(message.replace(field, '').replace('O campo', 'Este campo'));
-                    });
-                }
-            },
-            complete: function () {
+            error: event => { showErrors('#form_data_mapping', event) },
+            complete: () => {
                 $('#edit_data_mapping, #delete_data_mapping').prop('disabled', false);
                 $('#save_data_mapping').html('<i class="fa fa-save"></i> Salvar dados').attr('disabled', false);
             }
@@ -423,12 +411,12 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                beforeSend: function () {
+                beforeSend: () => {
                     $('#alert').html('');
                     $('#edit_data_mapping, #save_data_mapping').prop('disabled', true);
                     $('#delete_data_mapping').html('<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Limpando dados...').attr('disabled', true);
                 },
-                success: function (json) {
+                success: json => {
                     $('#form_data_mapping')[0].reset();
                     $('#form_data_mapping [name="id_processo"]').val($('#process').val());
                     $('#form_data_mapping').find('input, select, textarea').removeClass('is-invalid');
@@ -437,7 +425,7 @@
                         $('#alert').html('<div class="alert alert-success"><i class="fa fa-check-circle"></i> ' + json.message + '</div>').hide().slideDown('slow').delay(3000).slideUp('slow');
                     }
                 },
-                complete: function () {
+                complete: () => {
                     $('#edit_data_mapping, #save_data_mapping').prop('disabled', false);
                     $('#delete_data_mapping').html('<i class="fa fa-delete-left"></i> Limpar dados').attr('disabled', true);
                 },

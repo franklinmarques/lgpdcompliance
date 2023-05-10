@@ -255,8 +255,7 @@
             beforeSend: () => {
                 save_method = 'update';
                 $('#form_right_holder')[0].reset();
-                $('#form_right_holder').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_right_holder').find('div.invalid-feedback').html('');
+                clearErrors('#form_right_holder');
                 $('#form_right_holder.form-group').removeClass('has-error');
                 $('#form_right_holder .help-block').empty();
             },
@@ -297,22 +296,14 @@
             data: $('#form_right_holder').serialize(),
             dataType: 'json',
             beforeSend: () => {
-                $('#form_right_holder').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_right_holder').find('div.invalid-feedback').html('');
+                clearErrors('#form_right_holder');
                 $('#btnSaveRightHolder').text('Salvando...').attr('disabled', true);
             },
             success: () => {
                 modalRightHolder.hide();
                 tableRightHolder.draw();
             },
-            error: event => {
-                if (event.status === 422) {
-                    Object.entries(event.responseJSON).forEach(([field, message]) => {
-                        $('#form_right_holder').find('[name="' + field + '"]').addClass('is-invalid');
-                        $('#form_right_holder').find('[name="' + field + '"] + div.invalid-feedback').html(message.replace(field, '').replace('O campo', 'Este campo'));
-                    });
-                }
-            },
+            error: event => { showErrors('#form_right_holder', event) },
             complete: () => { $('#btnSaveRightHolder').text('Salvar').attr('disabled', false) }
         });
     }
