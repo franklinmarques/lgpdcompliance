@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum CommiteeTypeEnum: string
+enum CommitteeTypeEnum: string
 {
     use EnumLabelsTrait;
 

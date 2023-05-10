@@ -2,21 +2,22 @@
 
 namespace App\Models;
 
-use App\Entities\CommiteeSgsiMember;
+use App\Entities\CommitteeMember;
 use CodeIgniter\Model;
 
-class CommiteeSgsiMemberModel extends Model
+class CommitteeMemberModel extends Model
 {
     protected $DBGroup = 'default';
-    protected $table = 'comite_sgsi_membros';
+    protected $table = 'comite_membros';
     protected $primaryKey = 'id';
     protected $useAutoIncrement = true;
     protected $insertID = 0;
-    protected $returnType = CommiteeSgsiMember::class;
+    protected $returnType = CommitteeMember::class;
     protected $useSoftDeletes = false;
     protected $protectFields = true;
     protected $allowedFields = [
         'id_usuario',
+        'tipo_comite',
         'id_grupo',
         'id_unidade',
         'id_departamento',
@@ -37,6 +38,7 @@ class CommiteeSgsiMemberModel extends Model
     // Validation
     protected $validationRules = [
         'id_usuario' => 'required|is_natural_no_zero|max_length[11]',
+        'tipo_comite' => 'required',
         'id_grupo' => 'permit_empty|is_natural_no_zero|max_length[11]',
         'id_unidade' => 'permit_empty|is_natural_no_zero|max_length[11]',
         'id_departamento' => 'permit_empty|is_natural_no_zero|max_length[11]',

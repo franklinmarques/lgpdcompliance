@@ -36,8 +36,8 @@
                 </select>
             </div>
             <div class="col mb-3">
-                <label for="search_commitee" class="form-label">Comitê</label>
-                <select id="search_commitee" name="nome" class="form-select" onchange="tableResponsibilityMatrix.draw()">
+                <label for="search_committee" class="form-label">Comitê</label>
+                <select id="search_committee" name="nome" class="form-select" onchange="tableResponsibilityMatrix.draw()">
                     <option value="">Todos</option>
                 </select>
             </div>
@@ -49,8 +49,8 @@
                 <label class="form-check-label" for="toggle_vis_classification">Classificação</label>
             </div>
             <div class="form-check form-check-inline">
-                <input class="form-check-input toggle-vis" id="toggle_vis_commitee" type="checkbox" value="4">
-                <label class="form-check-label" for="toggle_vis_commitee">Comitê</label>
+                <input class="form-check-input toggle-vis" id="toggle_vis_committee" type="checkbox" value="4">
+                <label class="form-check-label" for="toggle_vis_committee">Comitê</label>
             </div>
             <label class="control-label">RACIS: </label>
             <div class="form-check form-check-inline" title="Responsável">
@@ -158,8 +158,8 @@
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-4 mb-3">
-                        <label for="commitee_id" class="form-label">Comitê responsável</label>
-                        <select id="commitee_id" name="id_comite" class="form-select">
+                        <label for="committee_id" class="form-label">Comitê responsável</label>
+                        <select id="committee_id" name="id_comite" class="form-select">
                             <option value="">Todos</option>
                         </select>
                         <div class="invalid-feedback"></div>
@@ -265,13 +265,13 @@
             data: d => {
                d.standard_id = $('#search_standard').val();
                d.activity = $('#search_activity').val();
-               d.commitee_id = $('#search_commitee').val();
+               d.committee_id = $('#search_committee').val();
                return d;
             },
             dataSrc: json => {
                 $('#search_standard').html($(json.standards).html());
                 $('#search_activity').html($(json.activities).html());
-                $('#search_commitee').html($(json.commitees).html());
+                $('#search_committee').html($(json.committees).html());
                 return json.data;
             }
         },
@@ -317,7 +317,7 @@
             success: json => {
                 $('#group_id').html($(json.groups).html());
                 $('#standard_id').html($(json.standards).html());
-                $('#commitee_id').html($(json.commitees).html());
+                $('#committee_id').html($(json.committees).html());
                 responsibilityMatrixId = '';
                 $('#modal_responsibility_matrix .modal-title').text('Adicionar nova atividade');
                 modalResponsibilityMatrix.show();
@@ -349,7 +349,7 @@
                 $('#area_id').html($(json.areas).html());
                 $('#sector_id').html($(json.sectors).html());
                 $('#standard_id').html($(json.standards).html());
-                $('#commitee_id').html($(json.commitees).html());
+                $('#committee_id').html($(json.committees).html());
                 $('#modal_responsibility_matrix .modal-title').text('Editar atividade');
                 modalResponsibilityMatrix.show();
             }

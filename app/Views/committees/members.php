@@ -1,8 +1,8 @@
 <?php
 /**
+ * @var array $committeeTypes
  * @var array $groups
  * @var array $users
- * @var array $types
  * @var array $functions
  */
 ?>
@@ -35,8 +35,8 @@
                 </button>
             </div>
             <div class="col-auto">
-                <label for="search_type" class="form-label">Tipo</label>
-                <?= form_dropdown('tipo', ['' => 'Todos'] + $types, '', 'id="search_type" class="form-select" onchange="tableMember.draw()"') ?>
+                <label for="search_committee_type" class="form-label">Comitê</label>
+                <?= form_dropdown('tipo_comite', ['' => 'Todos'] + $committeeTypes, '', 'id="search_committee_type" class="form-select" onchange="tableMember.draw()"') ?>
             </div>
             <div class="col-auto">
                 <label class="control-label">Exibir: </label>
@@ -56,7 +56,7 @@
             <thead>
             <tr class="mt-3">
                 <th>Membro</th>
-                <th>Tipo</th>
+                <th>Comitie</th>
                 <th>Grupo</th>
                 <th>Unidade</th>
                 <th>Departamento</th>
@@ -121,8 +121,8 @@
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-auto mb-3">
-                        <label for="type" class="form-label">Tipo</label>
-                        <?= form_dropdown('tipo', ['' => 'selecione...'] + $types, '', 'id="type" class="form-select"') ?>
+                        <label for="committee_type" class="form-label">Tipo de comitê</label>
+                        <?= form_dropdown('tipo_comite', ['' => 'selecione...'] + $committeeTypes, '', 'id="committee_type" class="form-select"') ?>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-auto mb-3">
@@ -179,10 +179,10 @@
         searching: false,
         paging: false,
         ajax: {
-            url: '<?= url_to('compliance_committees_members.list') ?>',
+            url: '<?= url_to('committee_members.list') ?>',
             type: 'POST',
             data: d => {
-                d.type = $('#search_type').val();
+                d.committee_type = $('#search_committee_type').val();
                 return d;
             }
         },
@@ -262,7 +262,7 @@
     function getUser() {
         const data = $('#form_member .form-select').serialize();
         $.ajax({
-            url: '<?= url_to('compliance_committees_members.get_user') ?>',
+            url: '<?= url_to('committee_members.get_user') ?>',
             type: 'GET',
             dataType: 'json',
             data: data,
@@ -284,10 +284,10 @@
         let url;
         let type;
         if (save_method === 'add') {
-            url = '<?= url_to('compliance_committees_members.create') ?>'
+            url = '<?= url_to('committee_members.create') ?>'
             type = 'POST';
         } else {
-            url = ('<?= url_to('compliance_committees_members.update', 0) ?>').replace('0', memberId);
+            url = ('<?= url_to('committee_members.update', 0) ?>').replace('0', memberId);
             type = 'PUT';
         }
         $.ajax({

@@ -1,5 +1,6 @@
 <?php
 /**
+ * @var array $committeeTypes
  * @var array $departments
  * @var array $standards
  */
@@ -19,24 +20,31 @@
 <div id="alert"></div>
 <section class="card border-default">
     <header class="card-header text-bg-default d-flex align-items-center">
-        <span><i class="fa fa-users"></i> Comitês de SGSI</span>
+        <span><i class="fa fa-users"></i> Reuniões do Comitês de Compliance/SGSI</span>
         <span class="tools d-flex ms-auto">
                 <a href="#" class="disabled"><i class="fa fa-question-circle"></i></a>
             </span>
     </header>
     <div class="card-body">
-        <h5 class="card-title text-center">Comitês de SGSI</h5>
-        <div class="row-cols-auto my-3">
-            <button id="new_meeting" class="btn btn-primary" onclick="addMeeting()"><i
-                    class="fa fa-plus"></i> Nova reunião
-            </button>
+        <h5 class="card-title text-center">Reuniões do Comitês de Compliance/SGSI</h5>
+        <div class="row align-items-end">
+            <div class="col-auto">
+                <button id="new_meeting" class="btn btn-primary" onclick="addMeeting()"><i
+                        class="fa fa-plus"></i> Nova reunião
+                </button>
+            </div>
+            <div class="col-auto">
+                <label for="search_committee_type" class="form-label">Selecionar comitê</label>
+                <?= form_dropdown('tipo_comite', ['' => 'Todos'] + $committeeTypes, '', 'id="search_committee_type" class="form-select" onchange="tableMeeting.draw()"') ?>
+            </div>
         </div>
         <table id="table_meetings" class="table table-sm mt-5 w-100">
             <thead>
             <tr class="mt-3">
                 <th>Reunião</th>
-                <th>Data/hora</th>
-                <th>Classificação</th>
+                <th>Comitê</th>
+                <th nowrap>Data/hora<br>da reunião</th>
+                <th>Tipo de reunião</th>
                 <th class="text-center">Ações</th>
             </tr>
             </thead>
@@ -60,14 +68,19 @@
                         <input name="titulo" id="title" class="form-control">
                         <div class="invalid-feedback"></div>
                     </div>
+                    <div class="col-12 col-md mb-3">
+                        <label for="committee_type" class="form-label">Tipo de comitê <i class="text-danger">*</i></label>
+                        <?= form_dropdown('tipo_comite', ['' => 'selecione...'] + $committeeTypes, '', 'id="committee_type" class="form-select"') ?>
+                        <div class="invalid-feedback"></div>
+                    </div>
                     <div class="col-auto mb-3">
                         <label for="date_time" class="form-label">Data/hora <i class="text-danger">*</i></label>
                         <input id="date_time" name="data_hora" type="text" class="form-control flatpickr text-center">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="classification" class="form-label">Classificação</label>
-                        <input id="classification" name="classificacao" type="text" class="form-control">
+                        <label for="meeting_type" class="form-label">Tipo de reunião</label>
+                        <input id="meeting_type" name="tipo_reuniao" type="text" class="form-control">
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>
@@ -81,31 +94,31 @@
     </div>
 </div>
 
-<div class="modal fade" id="modal_schedule" tabindex="-1">
+<div class="modal fade" id="modal_minute" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header text-center">
-                <h4 class="modal-title w-100">Editar pauta</h4>
+                <h4 class="modal-title w-100">Editar ata</h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form action="#" id="form_schedule" class="row">
+                <form action="#" id="form_minute" class="row">
                     <div class="col-12 mb-3">
-                        <label for="schedule_meeting" class="form-label">Nome da reunião:</label>
-                        <input id="schedule_meeting" name="titulo" type="text" readonly class="form-control-plaintext">
+                        <label for="minute_meeting" class="form-label fw-bold">Título da reunião:</label>
+                        <input id="minute_meeting" name="titulo" type="text" readonly class="form-control-plaintext">
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="schedule" class="form-label">Pauta <i class="text-danger">*</i></label>
-                        <textarea id="schedule" name="pauta" class="form-control"></textarea>
+                        <label for="minute" class="form-label fw-bold">Ata <i class="text-danger">*</i></label>
+                        <textarea id="minute" name="ata" class="form-control"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="participants" class="form-label">Participantes</label>
+                        <label for="participants" class="form-label fw-bold">Participantes</label>
                         <textarea id="participants" name="participantes" class="form-control"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="next-steps" class="form-label">Próximos passos</label>
+                        <label for="next-steps" class="form-label fw-bold">Próximos passos</label>
                         <textarea id="next-steps" name="proximos_passos" class="form-control"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
@@ -113,36 +126,36 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-success" id="btnSaveSchedule" onclick="saveSchedule()">Salvar
+                <button type="button" class="btn btn-success" id="btnSaveMinute" onclick="saveMinute()">Salvar
                 </button>
             </div>
         </div>
     </div>
 </div>
 
-<div class="modal fade" id="modal_view_schedule" tabindex="-1">
-    <div class="modal-dialog">
+<div class="modal fade" id="modal_view_minute" tabindex="-1">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header text-center">
-                <h4 class="modal-title w-100">Visualizar pauta</h4>
+                <h4 class="modal-title w-100">Visualizar ata</h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form action="#" id="form_view_schedule" class="row">
+                <form action="#" id="form_view_minute" class="row">
                     <div class="col-12 mb-3">
-                        <label for="schedule_meeting" class="form-label">Nome da reunião:</label>
-                        <input id="schedule_meeting" name="titulo" type="text" readonly class="form-control-plaintext">
+                        <label for="minute_meeting" class="form-label fw-bold">Título da reunião:</label>
+                        <input id="minute_meeting" name="titulo" type="text" readonly class="form-control-plaintext">
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="schedule" class="form-label">Nome da pauta:</label>
-                        <input id="schedule" name="pauta" readonly class="form-control-plaintext">
+                        <label for="minute" class="form-label fw-bold">Ata:</label>
+                        <input id="minute" name="ata" readonly class="form-control-plaintext">
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="participants" class="form-label">Participantes:</label>
+                        <label for="participants" class="form-label fw-bold">Participantes:</label>
                         <input id="participants" name="participantes" readonly class="form-control-plaintext">
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="next-steps" class="form-label">Próximos passos:</label>
+                        <label for="next-steps" class="form-label fw-bold">Próximos passos:</label>
                         <input id="next-steps" name="proximos_passos" readonly class="form-control-plaintext">
                     </div>
                 </form>
@@ -170,11 +183,11 @@
     });
 
     const modalMeeting = new bootstrap.Modal(document.getElementById('modal_meeting'));
-    const modalSchedule = new bootstrap.Modal(document.getElementById('modal_schedule'));
-    const modalViewSchedule = new bootstrap.Modal(document.getElementById('modal_view_schedule'));
+    const modalMinute = new bootstrap.Modal(document.getElementById('modal_minute'));
+    const modalViewMinute = new bootstrap.Modal(document.getElementById('modal_view_minute'));
 
     const tableMeeting = new DataTable('#table_meetings', {
-        info: true,
+        info: false,
         processing: true,
         serverSide: true,
         order: [],
@@ -183,17 +196,21 @@
         searching: false,
         paging: false,
         ajax: {
-            url: '<?= url_to('sgsi_committees.list') ?>',
-            type: 'POST'
+            url: '<?= url_to('committee_meetings.list') ?>',
+            type: 'POST',
+            data: d => {
+                d.committee_type = $('#search_committee_type').val();
+                return d;
+            }
         },
         columnDefs: [
             {
-                width: '100%',
-                targets: [0]
+                width: '50%',
+                targets: [0, 3]
             },
             {
                 className: 'text-center',
-                targets: [1]
+                targets: [1, 2]
             },
             {
                 className: 'text-nowrap',
@@ -244,56 +261,56 @@
         });
     }
 
-    function editSchedule(url) {
+    function editMinute(url) {
         $.ajax({
             url: url,
             type: 'GET',
             dataType: 'json',
             beforeSend: function () {
                 save_method = 'update';
-                $('#form_schedule')[0].reset();
-                $('#form_schedule').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_schedule').find('div.invalid-feedback').html('');
-                $('#form_schedule.form-group').removeClass('has-error');
-                $('#form_schedule .help-block').empty();
+                $('#form_minute')[0].reset();
+                $('#form_minute').find('input, select, textarea').removeClass('is-invalid');
+                $('#form_minute').find('div.invalid-feedback').html('');
+                $('#form_minute.form-group').removeClass('has-error');
+                $('#form_minute .help-block').empty();
             },
             success: function (json) {
                 meetingId = json.id;
                 $.each(json, function (key, value) {
-                    if ($('#form_schedule [name="' + key + '"]').is(':checkbox') === false) {
-                        $('#form_schedule [name="' + key + '"]').val(value);
+                    if ($('#form_minute [name="' + key + '"]').is(':checkbox') === false) {
+                        $('#form_minute [name="' + key + '"]').val(value);
                     } else {
-                        $('#form_schedule [name="' + key + '"][value="' + value + '"]').prop('checked', value === 1);
+                        $('#form_minute [name="' + key + '"][value="' + value + '"]').prop('checked', value === 1);
                     }
                 });
-                modalSchedule.show();
+                modalMinute.show();
             }
         });
     }
 
-    function viewSchedule(url) {
+    function viewMinute(url) {
         $.ajax({
             url: url,
             type: 'GET',
             dataType: 'json',
             beforeSend: function () {
                 save_method = 'update';
-                $('#form_view_schedule')[0].reset();
-                $('#form_view_schedule').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_view_schedule').find('div.invalid-feedback').html('');
-                $('#form_view_schedule.form-group').removeClass('has-error');
-                $('#form_view_schedule .help-block').empty();
+                $('#form_view_minute')[0].reset();
+                $('#form_view_minute').find('input, select, textarea').removeClass('is-invalid');
+                $('#form_view_minute').find('div.invalid-feedback').html('');
+                $('#form_view_minute.form-group').removeClass('has-error');
+                $('#form_view_minute .help-block').empty();
             },
             success: function (json) {
                 meetingId = json.id;
                 $.each(json, function (key, value) {
-                    if ($('#form_view_schedule [name="' + key + '"]').is(':checkbox') === false) {
-                        $('#form_view_schedule [name="' + key + '"]').val(value);
+                    if ($('#form_view_minute [name="' + key + '"]').is(':checkbox') === false) {
+                        $('#form_view_minute [name="' + key + '"]').val(value);
                     } else {
-                        $('#form_view_schedule [name="' + key + '"][value="' + value + '"]').prop('checked', value === 1);
+                        $('#form_view_minute [name="' + key + '"][value="' + value + '"]').prop('checked', value === 1);
                     }
                 });
-                modalViewSchedule.show();
+                modalViewMinute.show();
             }
         });
     }
@@ -302,10 +319,10 @@
         let url;
         let type;
         if (save_method === 'add') {
-            url = '<?= url_to('sgsi_committees.create_meeting') ?>'
+            url = '<?= url_to('committee_meetings.create') ?>'
             type = 'POST';
         } else {
-            url = ('<?= url_to('sgsi_committees.update_meeting', 0) ?>').replace('0', meetingId);
+            url = ('<?= url_to('committee_meetings.update', 0) ?>').replace('0', meetingId);
             type = 'PUT';
         }
         $.ajax({
@@ -336,30 +353,30 @@
         });
     }
 
-    function saveSchedule() {
+    function saveMinute() {
         $.ajax({
-            url: ('<?= url_to('compliance_committees.save_schedule', 0) ?>').replace('0', meetingId),
+            url: ('<?= url_to('committee_meetings.save_minute', 0) ?>').replace('0', meetingId),
             type: 'PUT',
-            data: $('#form_schedule').serialize(),
+            data: $('#form_minute').serialize(),
             dataType: 'json',
             beforeSend: function () {
-                $('#form_schedule').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_schedule').find('div.invalid-feedback').html('');
-                $('#btnSaveSchedule').text('Salvando...').attr('disabled', true);
+                $('#form_minute').find('input, select, textarea').removeClass('is-invalid');
+                $('#form_minute').find('div.invalid-feedback').html('');
+                $('#btnSaveMinute').text('Salvando...').attr('disabled', true);
             },
             success: function () {
-                modalSchedule.hide();
+                modalMinute.hide();
             },
             error: function (event) {
                 if (event.status === 422) {
                     Object.entries(event.responseJSON).forEach(([field, message]) => {
-                        $('#form_schedule').find('[name="' + field + '"]').addClass('is-invalid');
-                        $('#form_schedule').find('[name="' + field + '"] + div.invalid-feedback').html(message.replace(field, '').replace('O campo', 'Este campo'));
+                        $('#form_minute').find('[name="' + field + '"]').addClass('is-invalid');
+                        $('#form_minute').find('[name="' + field + '"] + div.invalid-feedback').html(message.replace(field, '').replace('O campo', 'Este campo'));
                     });
                 }
             },
             complete: function () {
-                $('#btnSaveSchedule').text('Salvar').attr('disabled', false);
+                $('#btnSaveMinute').text('Salvar').attr('disabled', false);
             }
         });
     }
@@ -378,8 +395,8 @@
         })
     }
 
-    function deleteSchedule(url, label) {
-        confirmDeletion('Deseja remover a pauta "' + label + '"?', () => {
+    function deleteMinute(url, label) {
+        confirmDeletion('Deseja remover a ata "' + label + '"?', () => {
             $.ajax({
                 url: url,
                 type: 'DELETE',

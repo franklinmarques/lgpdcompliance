@@ -22,12 +22,12 @@ return [
                         'url' => 'comite/missao',
                     ],
                     [
-                        'title' => 'Estrutura',
-                        'url' => 'comite/estrutura',
+                        'title' => 'Membros',
+                        'url' => 'comite/membros',
                     ],
                     [
                         'title' => 'Reuniões',
-                        'url' => 'comite',
+                        'url' => 'comite/reunioes',
                     ],
                 ],
             ],
@@ -115,15 +115,15 @@ return [
                         'title' => 'Matriz de Riscos',
                         'url' => 'matriz-de-riscos',
                     ],
-                    [
-                        'title' => 'Plano de Continuidade',
-                        'url' => 'plano-de-continuidade',
-                    ],
-                    [
-                        'title' => 'Gestão de Contratos',
-                        'url' => 'gestao-de-contratos',
-                    ],
                 ],
+            ],
+            [
+                'title' => 'Plano de Continuidade',
+                'url' => 'plano-de-continuidade',
+            ],
+            [
+                'title' => 'Gestão de Contratos',
+                'url' => 'gestao-de-contratos',
             ],
             [
                 'title' => 'Gestão de Auditorias',
@@ -133,14 +133,26 @@ return [
                         'url' => 'auditorias-recebidas',
                     ],
                     [
-                        'title' => 'Auditorias',
-                        'url' => 'auditorias',
+                        'title' => 'Auditorias de Terceiros',
+                        'url' => 'auditorias-de-terceiros',
+                    ],
+                    [
+                        'title' => 'Auditorias de Fornecedores',
+                        'url' => 'auditorias-de-fornecedores',
+                    ],
+                    [
+                        'title' => 'Auditorias Internas',
+                        'url' => 'auditorias-internas',
+                    ],
+                    [
+                        'title' => 'Auditorias Independentes',
+                        'url' => 'auditorias-independentes',
+                    ],
+                    [
+                        'title' => 'Pentestes',
+                        'url' => 'pentestes',
                     ],
                 ],
-            ],
-            [
-                'title' => 'Gestão de Direitos Titulares',
-                'url' => 'gestao-de-direitos-titulares',
             ],
             [
                 'title' => 'Programas de Capacitação',

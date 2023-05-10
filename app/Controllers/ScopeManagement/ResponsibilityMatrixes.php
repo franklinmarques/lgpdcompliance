@@ -12,7 +12,7 @@ use App\Entities\ResponsibilityMatrix;
 use App\Entities\ResponsibilityMatrixAssignment;
 use App\Enums\ResponsibilityMatrixClassificationEnum;
 use App\Libraries\DataTables;
-use App\Models\CommiteeComplianceModel;
+use App\Models\CommitteeMeetingModel;
 use App\Models\CompanyGroupModel;
 use App\Models\CompanyStandardModel;
 use App\Models\ResponsibilityMatrixAssignmentModel;
@@ -51,8 +51,8 @@ class ResponsibilityMatrixes extends BaseController
         if ($activity = $this->request->getPost('activity')) {
             $qb->where('a.atividade', $activity);
         }
-        if ($commiteeId = $this->request->getPost('commitee_id')) {
-            $qb->where('a.id_comite', $commiteeId);
+        if ($committeeId = $this->request->getPost('committee_id')) {
+            $qb->where('a.id_comite', $committeeId);
         }
         $sql = $qb->groupBy('a.id')->getCompiledSelect();
         $dt = new DataTables;
@@ -78,13 +78,13 @@ class ResponsibilityMatrixes extends BaseController
         $output->data = $data;
         $standards = ['' => 'Todas'] + array_column($dt->getResult(), 'norma', 'id_norma');
         $activities = ['' => 'Todas'] + array_column($dt->getResult(), 'atividade', 'atividade');
-        $commitees = ['' => 'Todas'] + array_column($dt->getResult(), 'comite', 'id_comite');
+        $committees = ['' => 'Todas'] + array_column($dt->getResult(), 'comite', 'id_comite');
         asort($standards);
         asort($activities);
-        asort($commitees);
+        asort($committees);
         $output->standards = form_dropdown('', $standards, $standardId);
         $output->activitries = form_dropdown('', $activities, $activity);
-        $output->commitees = form_dropdown('', $commitees, $commiteeId);
+        $output->committees = form_dropdown('', $committees, $committeeId);
         return json_encode($output);
     }
 
@@ -98,14 +98,14 @@ class ResponsibilityMatrixes extends BaseController
             ->where('id_empresa', session('empresa'))
             ->orderBy('nome')->findAll();
         $standards = ['' => 'selecione...'] + array_column($standards, 'nome', 'id');
-        $commitees = (new CommiteeComplianceModel)
+        $committees = (new CommitteeMeetingModel)
             ->where('id_empresa', session('empresa'))
             ->orderBy('titulo')->findAll();
-        $commitees = ['' => 'selecione...'] + array_column($commitees, 'titulo', 'id');
+        $committees = ['' => 'selecione...'] + array_column($committees, 'titulo', 'id');
         $data = [
             'groups' => form_dropdown('', $groups, ''),
             'standards' => form_dropdown('', $standards, ''),
-            'commitees' => form_dropdown('', $commitees, ''),
+            'committees' => form_dropdown('', $committees, ''),
         ];
         return json_encode($data);
     }
@@ -121,13 +121,13 @@ class ResponsibilityMatrixes extends BaseController
             ->where('id_empresa', session('empresa'))
             ->orderBy('nome')->findAll();
         $standards = ['' => 'selecione...'] + array_column($standards, 'nome', 'id');
-        $commitees = (new CommiteeComplianceModel)
+        $committees = (new CommitteeMeetingModel)
             ->where('id_empresa', session('empresa'))
             ->orderBy('titulo')->findAll();
-        $commitees = ['' => 'selecione...'] + array_column($commitees, 'titulo', 'id');
+        $committees = ['' => 'selecione...'] + array_column($committees, 'titulo', 'id');
         $data->groups = form_dropdown('', $groups, $data->id_grupo);
         $data->standards = form_dropdown('', $standards, $data->id_norma);
-        $data->commitees = form_dropdown('', $commitees, $data->id_comite);
+        $data->committees = form_dropdown('', $committees, $data->id_comite);
 
         $group = new CompanyGroup(['id' => $data->id_grupo]);
         $unit = new CompanyUnit(['id' => $group->id ? $data->id_unidade : null]);

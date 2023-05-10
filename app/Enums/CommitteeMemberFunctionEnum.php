@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum CommiteeMemberFunctionEnum: int
+enum CommitteeMemberFunctionEnum: int
 {
     use EnumLabelsTrait;
 

@@ -1,24 +1,24 @@
 <?php
 
-namespace App\Controllers\ManagementCommittees;
+namespace App\Controllers\Committees;
 
 use App\Controllers\BaseController;
-use App\Entities\CommiteeComplianceMember;
+use App\Entities\CommitteeMember;
 use App\Entities\CompanyArea;
 use App\Entities\CompanyDepartment;
 use App\Entities\CompanyGroup;
 use App\Entities\CompanySector;
 use App\Entities\CompanyUnit;
-use App\Enums\CommiteeMemberFunctionEnum;
-use App\Enums\CommiteeTypeEnum;
+use App\Enums\CommitteeMemberFunctionEnum;
+use App\Enums\CommitteeTypeEnum;
 use App\Libraries\DataTables;
-use App\Models\CommiteeComplianceMemberModel;
+use App\Models\CommitteeMemberModel;
 use App\Models\CompanyGroupModel;
 use App\Models\UserModel;
 use CodeIgniter\HTTP\ResponseInterface;
 use ReflectionException;
 
-class MembersCompliance extends BaseController
+class Members extends BaseController
 {
     public function index(): string
     {
@@ -31,23 +31,23 @@ class MembersCompliance extends BaseController
             ->orderBy('nome', 'asc')
             ->findAll();
         $data = [
-            'types' => CommiteeTypeEnum::labels(),
+            'committeeTypes' => CommitteeTypeEnum::labels(),
             'groups' => ['' => 'selecione...'] + array_column($groups, 'nome', 'id'),
             'users' => ['' => 'selecione...'] + array_column($users, 'nome', 'id'),
-            'functions' => ['' => 'selecione...'] + CommiteeMemberFunctionEnum::labels(),
+            'functions' => ['' => 'selecione...'] + CommitteeMemberFunctionEnum::labels(),
         ];
-        return view('management_committees/members_compliance', $data);
+        return view('committees/members', $data);
     }
 
     public function list(): bool|string
     {
-        $qb = (new CommiteeComplianceMemberModel)->builder()
-            ->select('b.nome AS usuario, a.tipo, c.nome AS grupo, d.nome AS unidade')
+        $qb = (new CommitteeMemberModel)->builder()
+            ->select('b.nome AS usuario, a.tipo_comite, c.nome AS grupo, d.nome AS unidade')
             ->select('e.nome AS departamento, f.nome AS area, g.nome AS setor')
             ->select('a.data_adesao, a.data_desligamento, a.id')
             ->select("DATE_FORMAT(a.data_adesao, '%d/%m/%Y') AS data_adesao_de", false)
             ->select("DATE_FORMAT(a.data_desligamento, '%d/%m/%Y') AS data_desligamento_de", false)
-            ->from('comite_compliance_membros a')
+            ->from('comite_membros a')
             ->join('usuarios b', 'b.id = a.id_usuario')
             ->join('empresa_grupos c', 'c.id = a.id_grupo', 'left')
             ->join('empresa_unidades d', 'd.id = a.id_unidade', 'left')
@@ -55,8 +55,8 @@ class MembersCompliance extends BaseController
             ->join('empresa_areas f', 'f.id = a.id_area', 'left')
             ->join('empresa_setores g', 'g.id = a.id_setor', 'left')
             ->where('b.id_empresa', session('empresa'));
-        if ($type = $this->request->getPost('type')) {
-            $qb->where('a.tipo', $type);
+        if ($committeeType = $this->request->getPost('committee_type')) {
+            $qb->where('a.tipo_comite', $committeeType);
         }
         $sql = $qb->getCompiledSelect();
         $output = (new DataTables)->query($sql);
@@ -64,7 +64,7 @@ class MembersCompliance extends BaseController
         foreach ($output->data as $row) {
             $data[] = [
                 $row->usuario,
-                $row->tipo,
+                $row->tipo_comite,
                 $row->grupo,
                 $row->unidade,
                 $row->departamento,
@@ -72,8 +72,8 @@ class MembersCompliance extends BaseController
                 $row->setor,
                 $row->data_adesao_de,
                 $row->data_desligamento_de,
-                '<button class="btn btn-sm btn-primary" onclick="editMember(\'' . url_to('compliance_committees_members.edit', $row->id) . '\')" title="Editar membro de comitê"><i class="fa fa-pencil"></i></button>
-                 <button class="btn btn-sm btn-danger" onclick="deleteMember(\'' . url_to('compliance_committees_members.delete', $row->id) . "','" . $row->usuario . '\')" title="Excluir membro de comitê"><i class="fa fa-trash"></i></button>',
+                '<button class="btn btn-sm btn-primary" onclick="editMember(\'' . url_to('committee_members.edit', $row->id) . '\')" title="Editar membro de comitê"><i class="fa fa-pencil"></i></button>
+                 <button class="btn btn-sm btn-danger" onclick="deleteMember(\'' . url_to('committee_members.delete', $row->id) . "','" . $row->usuario . '\')" title="Excluir membro de comitê"><i class="fa fa-trash"></i></button>',
             ];
         }
         $output->data = $data;
@@ -82,7 +82,7 @@ class MembersCompliance extends BaseController
 
     public function edit($id): bool|string
     {
-        $data = (new CommiteeComplianceMemberModel)->find($id);
+        $data = (new CommitteeMemberModel)->find($id);
         return json_encode($data);
     }
 
@@ -137,8 +137,8 @@ class MembersCompliance extends BaseController
      */
     public function create(): ResponseInterface
     {
-        $data = new CommiteeComplianceMember($this->request->getPost());
-        $model = new CommiteeComplianceMemberModel;
+        $data = new CommitteeMember($this->request->getPost());
+        $model = new CommitteeMemberModel;
         if (!$model->insert($data)) {
             return $this->response->setJSON($model->errors())->setStatusCode(422);
         }
@@ -150,8 +150,8 @@ class MembersCompliance extends BaseController
      */
     public function update($id)
     {
-        $data = new CommiteeComplianceMember($this->request->getRawInput());
-        $model = new CommiteeComplianceMemberModel;
+        $data = new CommitteeMember($this->request->getRawInput());
+        $model = new CommitteeMemberModel;
         if (!$model->update($id, $data)) {
             return $this->response->setJSON($model->errors())->setStatusCode(422);
         }
@@ -160,7 +160,7 @@ class MembersCompliance extends BaseController
 
     public function delete($id): ResponseInterface
     {
-        (new CommiteeComplianceMemberModel)->delete($id);
+        (new CommitteeMemberModel)->delete($id);
         return $this->response->setJSON(['message' => 'Membro de comitê removido com sucesso']);
     }
 }

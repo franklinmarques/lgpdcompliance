@@ -2,27 +2,27 @@
 
 namespace App\Models;
 
-use App\Entities\CommiteeCompliance;
+use App\Entities\CommitteeMeeting;
 use CodeIgniter\Model;
 
-class CommiteeComplianceModel extends Model
+class CommitteeMeetingModel extends Model
 {
     protected $DBGroup = 'default';
-    protected $table = 'comite_compliance';
+    protected $table = 'comite_reunioes';
     protected $primaryKey = 'id';
     protected $useAutoIncrement = true;
     protected $insertID = 0;
-    protected $returnType = CommiteeCompliance::class;
+    protected $returnType = CommitteeMeeting::class;
     protected $useSoftDeletes = false;
     protected $protectFields = true;
     protected $allowedFields = [
         'id',
         'id_empresa',
         'titulo',
-        'tipo',
+        'tipo_comite',
         'data_hora',
-        'classificacao',
-        'pauta',
+        'tipo_reuniao',
+        'ata',
         'participantes',
         'proximos_passos',
     ];
@@ -38,10 +38,10 @@ class CommiteeComplianceModel extends Model
     protected $validationRules = [
         'id_empresa' => 'required|max_length[11]',
         'titulo' => 'required|max_length[255]',
-        'tipo' => 'required',
+        'tipo_comite' => 'required',
         'data_hora' => 'required|valid_date',
-        'classificacao' => 'permit_empty|max_length[255]',
-        'pauta' => 'permit_empty|max_length[65535]',
+        'tipo_reuniao' => 'permit_empty|max_length[255]',
+        'ata' => 'permit_empty|max_length[65535]',
         'participantes' => 'permit_empty|max_length[65535]',
         'proximos_passos' => 'permit_empty|max_length[65535]',
     ];
