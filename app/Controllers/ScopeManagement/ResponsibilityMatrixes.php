@@ -40,7 +40,7 @@ class ResponsibilityMatrixes extends BaseController
             ->select(["GROUP_CONCAT((CASE e.informado WHEN 1 THEN f.nome END) ORDER BY f.nome ASC SEPARATOR '<br>') AS colaborador_informado"], false)
             ->select(["GROUP_CONCAT((CASE e.suporte WHEN 1 THEN f.nome END) ORDER BY f.nome ASC SEPARATOR '<br>') AS colaborador_suporte, a.id"], false)
             ->join('empresa_normas b', 'b.id = a.id_norma', 'left')
-            ->join('comite_compliance c', 'c.id = a.id_comite', 'left')
+            ->join('comite_reunioes c', 'c.id = a.id_comite', 'left')
             ->join('empresa_areas d', 'd.id = a.id_area', 'left')
             ->join('matrizes_responsabilidade_atribuicoes e', 'e.id_matriz_responsabilidade = a.id', 'left')
             ->join('usuarios f', 'f.id = e.id_usuario', 'left')
