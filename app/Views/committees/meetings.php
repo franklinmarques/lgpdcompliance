@@ -205,10 +205,11 @@
         },
         columnDefs: [
             {
-                width: '50%',
+                width: '30%',
                 targets: [0, 3]
             },
             {
+                width: '20%',
                 className: 'text-center',
                 targets: [1, 2]
             },

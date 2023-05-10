@@ -26,7 +26,7 @@
                     </button>
                 </div>
                 <div class="col-4">
-                    <label for="search_vulnerability_id" class="form-label">Vulnerabilidade</label>
+                    <label for="search_vulnerability_id" class="form-label">Selecionar vulnerabilidade</label>
                     <select id="search_vulnerability_id" name="vulnerability_id" class="form-select" onchange="tableMap.draw()">
                         <option value="">Todas</option>
                     </select>

@@ -52,7 +52,7 @@
                     <th>Ref. gestão de ameaças</th>
                     <th>Aplicada gestão de ameaças?</th>
                     <th>Tipo da ameaça</th>
-                    <th class="text-center">Ações</th>
+                    <th class="text-center">Ações afetas à ameaça</th>
                 </tr>
                 </thead>
             </table>

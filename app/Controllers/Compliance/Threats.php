@@ -50,8 +50,8 @@ class Threats extends BaseController
                 $row->gestao_ameacas_aplicada,
                 $row->tipo,
                 '<button class="btn btn-sm btn-primary" onclick="editMap(\'' . url_to('threats.edit', $row->id) . '\')" title="Editar mapa"><i class="fa fa-pencil"></i></button>
-                 <button class="btn btn-sm btn-primary" onclick="editManagement(\'' . url_to('threats.edit_management', $row->id) . '\')">Gestão da ameaça</button>
-                 <button class="btn btn-sm btn-primary" onclick="editTreatment(\'' . url_to('threats.edit_treatment', $row->id) . '\')">Tratamento da ameaça</button>
+                 <button class="btn btn-sm btn-primary" onclick="editManagement(\'' . url_to('threats.edit_management', $row->id) . '\')">Gestão</button>
+                 <button class="btn btn-sm btn-primary" onclick="editTreatment(\'' . url_to('threats.edit_treatment', $row->id) . '\')">Tratamento</button>
                  <button class="btn btn-sm btn-danger" onclick="deleteMap(\'' . url_to('threats.delete', $row->id) . "','" . $row->id . '\')" title="Excluir mapa"><i class="fa fa-trash"></i></button>',
             ];
         }
