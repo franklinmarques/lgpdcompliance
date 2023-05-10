@@ -35,8 +35,7 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
         $routes->get('/', [RightHolders::class, 'index'], ['as' => 'right_holders']);
 //        $routes->group('api', static function ($routes) {
         $routes->get('atualizar-filtro', [RightHolders::class, 'updateFilters'], ['as' => 'right_holders.update_filters']);
-        $routes->post('listar-descricoes', [RightHolders::class, 'listDescriptions'], ['as' => 'right_holders.list_descriptions']);
-        $routes->post('listar-tratamentos', [RightHolders::class, 'listHandlings'], ['as' => 'right_holders.list_handlings']);
+        $routes->post('listar', [RightHolders::class, 'list'], ['as' => 'right_holders.list']);
         $routes->get('(:num)', [RightHolders::class, 'edit'], ['as' => 'right_holders.edit']);
         $routes->post('/', [RightHolders::class, 'create'], ['as' => 'right_holders.create']);
         $routes->put('(:num)', [RightHolders::class, 'update'], ['as' => 'right_holders.update']);

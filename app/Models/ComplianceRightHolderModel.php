@@ -23,7 +23,7 @@ class ComplianceRightHolderModel extends Model
         'tipo',
         'severidade',
         'impacto',
-        'vazamento_dados',
+        'ocorreu_vazamento_dados',
         'titular_dados',
         'validacao_autenticidade',
         'data_hora_tratamento',

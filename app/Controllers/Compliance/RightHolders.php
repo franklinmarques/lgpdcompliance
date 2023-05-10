@@ -4,6 +4,7 @@ namespace App\Controllers\Compliance;
 
 use App\Controllers\BaseController;
 use App\Entities\ComplianceRightHolder;
+use App\Enums\AffirmationNegationEnum;
 use App\Libraries\DataTables;
 use App\Models\ComplianceRightHolderModel;
 use CodeIgniter\HTTP\ResponseInterface;
@@ -13,84 +14,49 @@ class RightHolders extends BaseController
 {
     public function index(): string
     {
-        $model = (new ComplianceRightHolderModel)
-            ->where('id_empresa', session('empresa'))
-            ->orderBy('id')->findAll();
-        $data = ['codes' => array_column($model, 'id', 'id')];
-        return view('compliance/right_holders', $data);
+        return view('compliance/right_holders');
     }
 
-    public function listDescriptions(): bool|string
+    public function list(): bool|string
     {
-        $id = $this->request->getPost('id');
-
         $qb = db_connect()
             ->table('conformidade_direitos_titulares')
-            ->select('id, origem, data_hora, tipo, severidade, impacto')
-            ->select('vazamento_dados, titular_dados,  validacao_autenticidade')
+            ->select('origem, status_solicitacao, data_hora, tipo, severidade, impacto')
+            ->select('ocorreu_vazamento_dados, titular_dados, validacao_autenticidade, data_hora_tratamento')
+            ->select('plano_acoes_solicitacao, plano_acoes_realizacoes, descricao_solicitacao, id')
+            ->select("DATE_FORMAT(data_hora, '%d/%m/%Y %H:%i') AS data_hora_de", false)
+            ->select("DATE_FORMAT(data_hora_tratamento, '%d/%m/%Y %H:%i') AS data_hora_tratamento_de", false)
             ->where('id_empresa', session('empresa'));
-        if ($id) {
-            $qb->where('id', $id);
+        if ($origin = $this->request->getPost('origin')) {
+            $qb->where('origem', $origin);
         }
         $sql = $qb->getCompiledSelect();
-
-        $output = (new DataTables)->query($sql);
-
+        $dt = new DataTables;
+        $output = $dt->query($sql);
         $data = [];
-
         foreach ($output->data as $row) {
             $data[] = [
-                $row->id,
                 $row->origem,
-                $row->data_hora,
+                $row->status_solicitacao,
+                $row->data_hora_de,
                 $row->tipo,
                 $row->severidade,
                 $row->impacto,
-                $row->vazamento_dados,
+                AffirmationNegationEnum::tryFrom($row->ocorreu_vazamento_dados)?->label(),
                 $row->titular_dados,
                 $row->validacao_autenticidade,
+                $row->data_hora_tratamento_de,
+                $row->plano_acoes_solicitacao,
+                $row->plano_acoes_realizacoes,
+                $row->descricao_solicitacao,
                 '<button class="btn btn-sm btn-primary" onclick="editRightHolder(\'' . url_to('right_holders.edit', $row->id) . '\')" title="Editar descrição"><i class="fa fa-pencil"></i></button>
                  <button class="btn btn-sm btn-danger" onclick="deleteRightHolder(\'' . url_to('right_holders.delete', $row->id) . ',' . $row->id . '\')" title="Excluir descrição"><i class="fa fa-trash"></i></button>',
             ];
         }
-
         $output->data = $data;
-
-        return json_encode($output);
-    }
-
-    public function listHandlings(): bool|string
-    {
-        $id = $this->request->getPost('id');
-
-        $qb = db_connect()
-            ->table('conformidade_direitos_titulares')
-            ->select('data_hora_tratamento, descricao_solicitacao')
-            ->select('plano_acoes_solicitacao, plano_acoes_realizacoes, status_solicitacao, id')
-            ->where('id_empresa', session('empresa'));
-        if ($id) {
-            $qb->where('id', $id);
-        }
-        $sql = $qb->getCompiledSelect();
-
-        $output = (new DataTables)->query($sql);
-
-        $data = [];
-
-        foreach ($output->data as $row) {
-            $data[] = [
-                $row->data_hora_tratamento,
-                $row->descricao_solicitacao,
-                $row->plano_acoes_solicitacao,
-                $row->plano_acoes_realizacoes,
-                $row->status_solicitacao,
-                '<button class="btn btn-sm btn-primary" onclick="editRightHolder(\'' . url_to('right_holders.edit', $row->id) . '\')" title="Editar tratamento"><i class="fa fa-pencil"></i></button>
-                 <button class="btn btn-sm btn-danger" onclick="deleteRightHolder(\'' . url_to('right_holders.delete', $row->id) . ',' . $row->id . '\')" title="Excluir tratamento"><i class="fa fa-trash"></i></button>',
-            ];
-        }
-
-        $output->data = $data;
-
+        $origins = array_column($dt->getResult(), 'origem', 'origem');
+        asort($origins);
+        $output->origins = form_dropdown('', ['' => 'Todas'] + $origins, $origin);
         return json_encode($output);
     }
 
@@ -120,6 +86,9 @@ class RightHolders extends BaseController
     public function update($id): ResponseInterface
     {
         $data = new ComplianceRightHolder($this->request->getRawInput());
+        if (!isset($data->ocorreu_vazamento_dados)) {
+            $data->ocorreu_vazamento_dados = null;
+        }
         $model = new ComplianceRightHolderModel;
         if (!$model->update($id, $data)) {
             return $this->response->setJSON($model->errors())->setStatusCode(422);

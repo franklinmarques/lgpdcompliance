@@ -13,7 +13,7 @@ use CodeIgniter\I18n\Time;
  * @property int|null $tipo
  * @property string|null $severidade
  * @property string|null $impacto
- * @property string|null $vazamento_dados
+ * @property int|null $ocorreu_vazamento_dados
  * @property string|null $titular_dados
  * @property string|null $validacao_autenticidade
  * @property Time|null $data_hora_tratamento
@@ -34,7 +34,7 @@ class ComplianceRightHolder extends Entity
         'tipo' => '?int',
         'severidade' => '?string',
         'impacto' => '?string',
-        'vazamento_dados' => '?string',
+        'ocorreu_vazamento_dados' => '?int',
         'titular_dados' => '?string',
         'validacao_autenticidade' => '?string',
         'data_hora_tratamento' => '?datetime',
