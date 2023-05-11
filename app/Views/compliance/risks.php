@@ -208,7 +208,7 @@
                 targets: [5, 6]
             },
             {
-                className: 'text-right',
+                className: 'text-end',
                 targets: [0]
             },
             {
@@ -240,14 +240,14 @@
             url: url,
             type: 'GET',
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'update';
                 $('#form_risk')[0].reset();
                 clearErrors('#form_risk');
                 $('#form_risk.form-group').removeClass('has-error');
                 $('#form_risk .help-block').empty();
             },
-            success: function (json) {
+            success: json => {
                 riskId = json.id;
                 $.each(json, function (key, value) {
                     if (value !== null && typeof value === 'object') {
@@ -267,7 +267,7 @@
             url: url,
             type: 'GET',
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'update';
                 $('#form_details')[0].reset();
                 $('#form_details [name="id_risco"]').val('');
@@ -275,9 +275,9 @@
                 $('#form_details.form-group').removeClass('has-error');
                 $('#form_details .help-block').empty();
             },
-            success: function (json) {
+            success: json => {
                 riskId = json.id_risco;
-                $.each(json, function (key, value) {
+                $.each(json, (key, value) => {
                     if ($('#form_details [name="' + key + '"]').is(':checkbox') === false) {
                         $('#form_details [name="' + key + '"]').val(value);
                     } else {
@@ -305,20 +305,16 @@
             type: type,
             data: $('#form_risk').serialize(),
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 clearErrors('#form_risk');
                 $('#btnSaveRisk').text('Salvando...').attr('disabled', true);
             },
-            success: function () {
+            success: () => {
                 modalRisk.hide();
                 tableRisk.draw();
             },
-            error: function (event) {
-                showErrors('#form_risk', event);
-            },
-            complete: function () {
-                $('#btnSaveRisk').text('Salvar').attr('disabled', false);
-            }
+            error: event => { showErrors('#form_risk', event) },
+            complete: () => { $('#btnSaveRisk').text('Salvar').attr('disabled', false) }
         });
     }
 
@@ -328,18 +324,14 @@
             type: 'POST',
             data: $('#form_details').serialize(),
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 clearErrors('#form_details');
                 $('#btnSaveDetails, #btnDeleteDetails').attr('disabled', true);
                 $('#btnSaveDetails').text('Salvando...');
             },
-            success: function () {
-                modalDetails.hide();
-            },
-            error: function (event) {
-                showErrors('#form_details', event);
-            },
-            complete: function () {
+            success: () => { modalDetails.hide() },
+            error: event => { showErrors('#form_details', event) },
+            complete: () => {
                 $('#btnSaveDetails, #btnDeleteDetails').attr('disabled', false);
                 $('#btnSaveDetails').text('Salvar');
             }
@@ -352,9 +344,7 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: function () {
-                    tableRisk.draw();
-                }
+                success: () => { tableRisk.draw() }
             });
         })
     }
@@ -366,15 +356,13 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                beforeSend: function () {
+                beforeSend: () => {
                     clearErrors('#form_details');
                     $('#btnSaveDetails, #btnDeleteDetails').attr('disabled', true);
                     $('#btnDeleteDetails').text('Limpando...');
                 },
-                success: function () {
-                    modalDetails.hide();
-                },
-                complete: function () {
+                success: () => { modalDetails.hide() },
+                complete: () => {
                     $('#btnSaveDetails, #btnDeleteDetails').attr('disabled', false);
                     $('#btnDeleteDetails').text('Limpar');
                 }

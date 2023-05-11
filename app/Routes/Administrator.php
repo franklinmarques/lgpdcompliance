@@ -36,7 +36,12 @@ $routes->group('', ['filter' => ['administrador']], static function ($routes) {
     });
 
     $routes->group('tipos-de-documentos', static function ($routes) {
-        $routes->get('/', [DocumentTypes::class, 'index']);
+        $routes->get('/', [DocumentTypes::class, 'index'], ['as' => 'document_types']);
+        $routes->post('listar', [DocumentTypes::class, 'list'], ['as' => 'document_types.list']);
+        $routes->get('(:num)', [DocumentTypes::class, 'edit'], ['as' => 'document_types.edit']);
+        $routes->post('/', [DocumentTypes::class, 'creaate'], ['as' => 'document_types.create']);
+        $routes->put('(:num)', [DocumentTypes::class, 'update'], ['as' => 'document_types.update']);
+        $routes->delete('(:num)', [DocumentTypes::class, 'delete'], ['as' => 'document_types.delete']);
     });
 
     $routes->group('gestao-da-plataforma', static function ($routes) {
