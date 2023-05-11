@@ -9,7 +9,11 @@ class MenuBuilder
 
     public function __construct()
     {
-        $this->menu = include APPPATH . 'Menus/Company.php';
+        if (session('tipo') == 'administrador') {
+            $this->menu = include APPPATH . 'Menus/Adminiistrator.php';
+        } else {
+            $this->menu = include APPPATH . 'Menus/Company.php';
+        }
     }
 
     public function __toString(): string
@@ -55,7 +59,7 @@ class MenuBuilder
         $isActive = $this->activeUrl ? ' active' : '';
         if ($subLevel) {
             return '<li class="dcjq-parent-li' . $isActive . '">
-                        <a href="javascript:void(0);" class="dcjq-parent active">
+                        <a href="javascript:void(0);" class="dcjq-parent' . $isActive . '">
                             <span>' . $title . '</span>
                             <span class="dcjq-icon"></span>
                         </a>
@@ -65,7 +69,7 @@ class MenuBuilder
                     </li>';
         }
         return '<li class="dcjq-parent-li sub-menu' . $isActive . '">
-                    <a href="javascript:void(0);" class="dcjq-parent active">
+                    <a href="javascript:void(0);" class="dcjq-parent' . $isActive . '">
                         ' . $icon . '
                         <span>' . $title . '</span>
                         <span class="dcjq-icon"></span>
