@@ -2,7 +2,7 @@
 
 namespace Config;
 
-use App\Filters\AdministradorFIlter;
+use App\Filters\AdministradorFilter;
 use App\Filters\AuthFIlter;
 use App\Filters\CandidatoExternoFilter;
 use App\Filters\CandidatoFilter;
@@ -31,7 +31,7 @@ class Filters extends BaseConfig
         'invalidchars'  => InvalidChars::class,
         'secureheaders' => SecureHeaders::class,
         'auth'          => AuthFIlter::class,
-        'administrador' => [AuthFIlter::class, AdministradorFIlter::class],
+        'administrador' => [AuthFIlter::class, AdministradorFilter::class],
         'empresa'       => [AuthFIlter::class, EmpresaFilter::class],
         'funcionario'   => [AuthFIlter::class, FuncionarioFilter::class],
         'cliente'       => [AuthFIlter::class, ClienteFilter::class],
