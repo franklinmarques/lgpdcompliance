@@ -10,7 +10,7 @@ class MenuBuilder
     public function __construct()
     {
         if (session('tipo') == 'administrador') {
-            $this->menu = include APPPATH . 'Menus/Adminiistrator.php';
+            $this->menu = include APPPATH . 'Menus/Administrator.php';
         } else {
             $this->menu = include APPPATH . 'Menus/Company.php';
         }
