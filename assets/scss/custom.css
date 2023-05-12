@@ -51,7 +51,7 @@
 
 .fixed-top {
     /*position: fixed;*/
-    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+    box-shadow: 0 0.3rem 1rem rgba(0, 0, 0, 0.2), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
 }
 
 .navbar {
@@ -65,7 +65,7 @@ nav .container-fluid {
 .navbar-brand {
     background: #FFF;
     float: left;
-    width: 240px;
+    width: 242px;
     height: 80px;
     position: relative;
     border-right: 2px solid var(--bs-default);
@@ -92,7 +92,7 @@ nav .container-fluid {
     transition: all .3s ease-in-out;
     font-family: Arial, "Lucida Grande", sans-serif !important;
     font-size: 14px !important;
-    line-height: 18px !important;
+    line-height: 20px !important;
     box-shadow: 0.5rem 0 1rem rgba(0, 0, 0, 0.2), inset 1px 0 0 rgba(0, 0, 0, 0.2);
     padding-top: 80px;
 }
@@ -124,7 +124,7 @@ nav .container-fluid {
 }
 
 ul.sidebar-menu li ul.sub li {
-    background: #758FB0;
+    background: #f2f2f2;
     margin-bottom: 0;
     margin-left: 0;
     margin-right: 0;
@@ -142,9 +142,9 @@ ul.sidebar-menu li ul.sub li a {
     color: #FFF;
 }
 
-ul.sidebar-menu li ul.sub li a.dcjq-parent {
-    background: var(--bs-default);
-}
+/* ul.sidebar-menu li ul.sub li a.dcjq-parent {
+    background: #fff;
+} */
 
 ul.sidebar-menu li.active > a {
     -webkit-transition: all 0.3s ease;
@@ -187,7 +187,7 @@ ul.sidebar-menu li ul.sub li a {
     -o-transition: all 0.3s ease;
     -ms-transition: all 0.3s ease;
     transition: all 0.3s ease;
-    color: #FFF;
+    color: var(--bs-default);
 }
 
 ul.sidebar-menu li a {
@@ -195,7 +195,7 @@ ul.sidebar-menu li a {
     text-decoration: none;
     display: block;
     padding: 6px 0 6px 15px;
-    font-size: 12px;
+    font-size: 14px;
     outline: none;
     -webkit-transition: all 0.3s ease;
     -moz-transition: all 0.3s ease;
@@ -217,10 +217,10 @@ ul.sidebar-menu li a.active i {
     color: #FFF;
 }
 
-ul.menu {
+/* ul.menu {
     background: var(--bs-default);
     padding-left: 10px !important;
-}
+} */
 
 .simplebar-scrollbar::before {
     background-color: #757575;
@@ -273,7 +273,8 @@ ul, .list-unstyled {
 }
 
 ul.sidebar-menu li {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    /* border-bottom: 1px solid rgba(255, 255, 255, 0.10); */
+    /* border-bottom: 1px solid var(--bs-gray-300); */
     color: inherit;
     background-color: inherit;
 }
@@ -288,7 +289,7 @@ ul li {
 
 ul.sidebar-menu li a {
     /*font-weight: bold;*/
-    color: #FFF;
+    color: var(--bs-default);
     text-decoration: none;
     display: block;
     padding: 6px 0 6px 10px;

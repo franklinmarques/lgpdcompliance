@@ -4,7 +4,7 @@ use App\Libraries\MenuBuilder;
 
 ?>
 <aside>
-    <div id="sidebar" class="bg-default nav-collapse">
+    <div id="sidebar" class="bg-defaulth nav-collapse">
 
         <!-- sidebar menu start-->
 
