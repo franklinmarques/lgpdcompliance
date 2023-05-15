@@ -118,8 +118,8 @@ return [
                 ],
             ],
             [
-                'title' => 'Plano de Continuidade',
-                'url' => 'plano-de-continuidade',
+                'title' => 'Plns. Continuidade de Negócios',
+                'url' => 'plano-de-continuidade-de-negocios',
             ],
             [
                 'title' => 'Gestão de Contratos',

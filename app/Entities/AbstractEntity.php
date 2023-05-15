@@ -55,10 +55,9 @@ abstract class AbstractEntity extends Entity
 
         $isNullable = false;
 
-        if (!is_scalar($value) and strpos($type, '?') === 0) {
+        if (is_scalar($value) and strpos($type, '?') === 0) {
             $isNullable = true;
-            $value = trim($value);
-            if (empty($value)) {
+            if (trim($value) === '' or $value === null) {
                 return null;
             }
 

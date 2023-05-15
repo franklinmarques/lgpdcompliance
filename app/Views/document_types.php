@@ -1,3 +1,9 @@
+<?php
+/**
+ * @var array $categories
+ */
+?>
+
 <?= $this->extend('layout/default') ?>
 
 <?= $this->section('content') ?>

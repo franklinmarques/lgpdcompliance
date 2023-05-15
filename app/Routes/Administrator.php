@@ -23,7 +23,13 @@ $routes->group('', ['filter' => ['administrador']], static function ($routes) {
     });
 
     $routes->group('biblioteca', static function ($routes) {
-        $routes->get('/', [Libraries::class, 'index']);
+        $routes->get('/', [Libraries::class, 'index'], ['as' => 'libraries']);
+        $routes->post('listar', [Libraries::class, 'list'], ['as' => 'libraries.list']);
+        $routes->get('nova', [Libraries::class, 'new'], ['as' => 'libraries.new']);
+        $routes->get('(:num)', [Libraries::class, 'edit'], ['as' => 'libraries.edit']);
+        $routes->post('/', [Libraries::class, 'create'], ['as' => 'libraries.create']);
+        $routes->put('(:num)', [Libraries::class, 'update'], ['as' => 'libraries.update']);
+        $routes->delete('(:num)', [Libraries::class, 'delete'], ['as' => 'libraries.delete']);
     });
 
     $routes->group('empresas', static function ($routes) {
@@ -39,7 +45,7 @@ $routes->group('', ['filter' => ['administrador']], static function ($routes) {
         $routes->get('/', [DocumentTypes::class, 'index'], ['as' => 'document_types']);
         $routes->post('listar', [DocumentTypes::class, 'list'], ['as' => 'document_types.list']);
         $routes->get('(:num)', [DocumentTypes::class, 'edit'], ['as' => 'document_types.edit']);
-        $routes->post('/', [DocumentTypes::class, 'creaate'], ['as' => 'document_types.create']);
+        $routes->post('/', [DocumentTypes::class, 'create'], ['as' => 'document_types.create']);
         $routes->put('(:num)', [DocumentTypes::class, 'update'], ['as' => 'document_types.update']);
         $routes->delete('(:num)', [DocumentTypes::class, 'delete'], ['as' => 'document_types.delete']);
     });

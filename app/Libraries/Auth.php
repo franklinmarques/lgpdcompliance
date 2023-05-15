@@ -185,7 +185,7 @@ class Auth
             'funcao' => $this->user?->id_funcao,
             'logado' => true,
             'id_log' => null,
-            'hash_acesso' => $this->user->hash_acesso ? json_decode($this->user->hash_acesso, true) : [],
+            'hash_acesso' => $this->user->hash_acesso ? $this->user->hash_acesso : [],
             'KCFINDER' => [
                 'disabled' => false,
                 'uploadURL' => "upload/{$this->user->id}",

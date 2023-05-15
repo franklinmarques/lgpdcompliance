@@ -26,6 +26,7 @@ class Login extends BaseController
     {
         $auth = new Auth($this->request->getPost());
         if (!$auth->login()) {
+            dd($auth->errors());
             exit(json_encode(['retorno' => 0, 'aviso' => $auth->errors()]));
         }
         return json_encode([
