@@ -21,7 +21,7 @@
         <div class="row align-items-end my-4">
             <div class="col-auto">
                 <button id="new_incident" onclick="addProgram()" class="btn btn-primary">
-                    <i class="fa fa-plus"></i> Novo incidente
+                    <i class="fa fa-plus"></i> Novo programa
                 </button>
             </div>
             <div class="col-4">
@@ -62,29 +62,24 @@
             </div>
             <div class="modal-body">
                 <form action="#" id="form_program" class="row">
-                    <div class="col-12 mb-3">
+                    <div class="col-12 col-sm-6 mb-3">
                         <label for="title" class="form-label">Título <i class="text-danger">*</i></label>
                         <input id="title" name="titulo" class="form-control" value="">
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-12 mb-3">
-                        <label for="type" class="form-label">Tipo <i class="text-danger">*</i></label>
+                    <div class="col-12 col-sm-3 mb-3">
+                        <label for="type" class="form-label">Tipo</label>
                         <?= form_dropdown('tipo', ['' => 'selecione...'] + $types, '', 'id="type" class="form-select"'); ?>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 col-md-3 mb-3">
+                        <label for="execution_date" class="form-label">Data de execução <i class="text-danger">*</i></label>
+                        <input id="execution_date" name="data_execucao" class="form-control flatpickr text-center">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
                         <label for="responsible_name" class="form-label">Responsável pelo programa <i class="text-danger">*</i></label>
                         <textarea id="responsible_name" name="nome_responsavel" class="form-control"></textarea>
-                        <div class="invalid-feedback"></div>
-                    </div>
-                    <div class="col-12 col-md-6 mb-3">
-                        <label for="execution_date" class="form-label">Data de execução</label>
-                        <input id="execution_date" name="data_execucao" class="form-control flatpickr text-center">
-                        <div class="invalid-feedback"></div>
-                    </div>
-                    <div class="col-12 mb-3">
-                        <label for="classification" class="form-label">Classificação <i class="text-danger">*</i></label>
-                        <?= form_dropdown('classificacao', ['' => 'selecione...'] + $classifications, '', 'id="classification" class="form-select"'); ?>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
@@ -97,7 +92,12 @@
                         <textarea id="program_scope" name="abrangencia_programa" class="form-control"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-12 mb-3">
+                    <div class="col-12 col-sm-auto mb-3">
+                        <label for="classification" class="form-label">Classificação</label>
+                        <?= form_dropdown('classificacao', ['' => 'selecione...'] + $classifications, '', 'id="classification" class="form-select"'); ?>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 col-sm-auto">
                         <label for="program_performed" class="form-label">Programa realizado?</label>
                         <?= form_dropdown('programa_realizado', ['' => 'selecione...'] + $statuses, '', 'id="program_performed" class="form-select"'); ?>
                         <div class="invalid-feedback"></div>
@@ -122,37 +122,37 @@
             </div>
             <div class="modal-body">
                 <form action="#" id="form_participants" class="row">
-                    <div class="col-12 mb-3">
+                    <div class="col-12 col-sm-6 mb-3">
                         <label for="requirement_name" class="form-label">Grupo</label>
                         <select id="group_id" name="id_grupo" class="form-select" onchange="getStructures()">
                             <option value="">Todos</option>
                         </select>
                     </div>
-                    <div class="col-12 mb-3">
+                    <div class="col-12 col-sm-6 mb-3">
                         <label for="unit_id" class="form-label">Unidade</label>
                         <select id="unit_id" name="id_unidade" class="form-select" onchange="getStructures()">
                             <option value="">Todas</option>
                         </select>
                     </div>
-                    <div class="col-12 mb-3">
+                    <div class="col-12 col-sm-6 mb-3">
                         <label for="department_id" class="form-label">Departamento</label>
                         <select id="department_id" name="id_departamento" class="form-select" onchange="getStructures()">
                             <option value="">Todos</option>
                         </select>
                     </div>
-                    <div class="col-12 mb-3">
+                    <div class="col-12 col-sm-6 mb-3">
                         <label for="area_id" class="form-label">Área</label>
                         <select id="area_id" name="id_area" class="form-select" onchange="getStructures()">
                             <option value="">Todas</option>
                         </select>
                     </div>
-                    <div class="col-12 mb-3">
+                    <div class="col-12 col-sm-6 mb-3">
                         <label for="sector_id" class="form-label">Setor</label>
                         <select id="sector_id" name="id_setor" class="form-select" onchange="getStructures()">
                             <option value="">Todos</option>
                         </select>
                     </div>
-                    <div class="col-12 mb-3">
+                    <div class="col-12">
                         <select id="user_id" name="id_usuario[]" multiple class="form-control demo2"></select>
                     </div>
                 </form>
@@ -190,7 +190,7 @@
             nonSelectedListLabel: 'Colaboradores disponíveis',
             selectedListLabel: 'Colaboradores alocados',
             helperSelectNamePostfix: false,
-            selectorMinimalHeight: 172,
+            selectorMinimalHeight: 152,
             infoText: false
         });
 
