@@ -373,7 +373,7 @@
                 targets: [1, 2, 3, 5, 9]
             },
             {
-                className: 'text-right',
+                className: 'text-end',
                 targets: [4]
             },
             {

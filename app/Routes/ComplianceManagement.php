@@ -9,6 +9,7 @@ use App\Controllers\Compliance\ProcessualStructure;
 use App\Controllers\Compliance\RightHolders;
 use App\Controllers\Compliance\Risks;
 use App\Controllers\Compliance\Threats;
+use App\Controllers\Compliance\TrainingPrograms;
 use App\Controllers\Compliance\Vulnerabilities;
 use CodeIgniter\Router\RouteCollection;
 
@@ -102,6 +103,20 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
         $routes->post('detalhes', [Risks::class, 'saveDetails'], ['as' => 'risks.save_details']);
         $routes->delete('(:num)', [Risks::class, 'delete'], ['as' => 'risks.delete']);
         $routes->delete('detalhes/(:num)', [Risks::class, 'deleteDetails'], ['as' => 'risks.delete_details']);
+//        });
+    });
+
+    $routes->group('programas-de-capacitacao', static function ($routes) {
+        $routes->get('/', [TrainingPrograms::class, 'index'], ['as' => 'training_programs']);
+//        $routes->group('api', static function ($routes) {
+        $routes->post('listar', [TrainingPrograms::class, 'list'], ['as' => 'training_programs.list']);
+        $routes->get('(:num)', [TrainingPrograms::class, 'edit'], ['as' => 'training_programs.edit']);
+        $routes->get('participantes/(:num)', [TrainingPrograms::class, 'setParticipants'], ['as' => 'training_programs.set_participants']);
+        $routes->get('estruturas', [TrainingPrograms::class, 'getStructures'], ['as' => 'training_programs.get_structures']);
+        $routes->post('/', [TrainingPrograms::class, 'create'], ['as' => 'training_programs.create']);
+        $routes->put('(:num)', [TrainingPrograms::class, 'update'], ['as' => 'training_programs.update']);
+        $routes->post('participantes/(:num)', [TrainingPrograms::class, 'saveParticipants'], ['as' => 'training_programs.save_participants']);
+        $routes->delete('(:num)', [TrainingPrograms::class, 'delete'], ['as' => 'training_programs.delete']);
 //        });
     });
 

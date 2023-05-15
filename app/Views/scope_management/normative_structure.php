@@ -25,7 +25,7 @@
                 </button>
             </div>
             <div class="col-4 mb-3">
-                <label for="search_standard_name" class="form-label">Selecionar norma</label>
+                <label for="search_standard_name" class="form-label fw-bold">Selecionar norma</label>
                 <select id="search_standard_name" name="nome" class="form-select" onchange="tableStandard.draw()">
                     <option value="">Todas</option>
                 </select>
@@ -50,7 +50,7 @@
             <thead>
             <tr class="mt-3">
                 <th colspan="5" class="text-center">Norma</th>
-                <th colspan="2" class="text-center">Requisito</th>
+                <th colspan="2" class="text-center">Requisito da norma</th>
             <tr class="mt-3">
                 <th>Nome</th>
                 <th>Descritivo</th>
@@ -246,6 +246,7 @@
             },
             {
                 className: 'text-nowrap',
+                width: '1%',
                 targets: [-1, -3],
                 orderable: false,
                 searchable: false
