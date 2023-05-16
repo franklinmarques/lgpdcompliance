@@ -1,0 +1,332 @@
+<?php
+/**
+ * @var array $providerTypes
+ * @var array $quizTypes
+ */
+?>
+
+<?= $this->extend('layout/default') ?>
+
+<?= $this->section('content') ?>
+<section class="card border-default">
+    <header class="card-header text-bg-default d-flex align-items-center">
+        <span><i class="fa fa-calendar"></i> Gestão de Auditorias</span>
+        <span class="tools d-flex ms-auto">
+            <a href="#" class="disabled"><i class="fa fa-question-circle"></i></a>
+        </span>
+    </header>
+    <div class="card-body">
+        <h5 class="card-title text-center">Auditorias junto a fornecedores</h5>
+        <div class="row align-items-end my-4">
+            <div class="col-auto">
+                <button id="new_audit" onclick="addAudit()" class="btn btn-primary">
+                    <i class="fa fa-plus"></i> Nova auditoria
+                </button>
+            </div>
+            <div class="col-4">
+                <label for="search_client" class="form-label">Filtrar cliente</label>
+                <select id="search_client" name="cliente" class="form-select" onchange="tableAudit.draw()">
+                    <option value="">Todos</option>
+                </select>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table id="table_audit" class="table table-sm mt-5 w-100">
+                <thead>
+                <tr class="mt-3">
+                    <th>Nome do fornecedor</th>
+                    <th>Data de envio da requisição de auditoria</th>
+                    <th>Identificação da auditoria</th>
+                    <th>Nome</th>
+                    <th>Telefone</th>
+                    <th>E-mail</th>
+                    <th>Tipo de fornecedor</th>
+                    <th>Tipo de questionário</th>
+                    <th class="text-center">Ações</th>
+                </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</section>
+<?= $this->endSection() ?>
+
+<?= $this->section('modal') ?>
+<div class="modal fade" id="modal_audit" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <h4 class="modal-title w-100">Adicionar auditoria</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form action="#" id="form_audit" class="row">
+                    <div class="col-12 col-sm-6 mb-3">
+                        <label for="provider_name" class="form-label">Nome do fornecedor <i class="text-danger">*</i></label>
+                        <input id="provider_name" name="fornecedor" class="form-control" value="">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 col-md-6 mb-3">
+                        <label for="send_date" class="form-label">Data de envio da requisição de auditoria <i class="text-danger">*</i></label>
+                        <input id="send_date" name="data_envio" class="form-control flatpickr text-center">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 col-sm-9 mb-3">
+                        <label for="audit_identification" class="form-label">Identificação da auditoria <i class="text-danger">*</i></label>
+                        <input id="audit_identification" name="identificacao_auditoria" class="form-control" value="">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <h5>Dados do requisitante</h5>
+                    <div class="col-12 col-sm-6 mb-3">
+                        <label for="name" class="form-label">Nome <i class="text-danger">*</i></label>
+                        <input id="name" name="nome" class="form-control" value="">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 col-sm-6 mb-3">
+                        <label for="phone" class="form-label">Telefone <i class="text-danger">*</i></label>
+                        <input id="phone" name="telefone" class="form-control" value="">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 col-sm-6 mb-3">
+                        <label for="email" class="form-label">E-mail <i class="text-danger">*</i></label>
+                        <input id="email" name="email" class="form-control" value="" type="email">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 col-sm-3 mb-3">
+                        <label for="provider_type" class="form-label">Tipo de fornecedor</label>
+                        <?= form_dropdown('tipo_fornecedor', $providerTypes, '', 'id="provider_type" class="form-select"') ?>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 col-sm-3 mb-3">
+                        <label for="quiz_type" class="form-label">Tipo de questionário</label>
+                        <?= form_dropdown('tipo_questionario', $quizTypes, '', 'id="quiz_type" class="form-select"') ?>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-success" id="btnSaveAudit" onclick="saveAudit()">Salvar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal_details" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <h4 class="modal-title w-100">Adicionar requerimento</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form action="#" id="form_details" class="row">
+                    <div class="col-12 col-md-3 mb-3">
+                        <label for="response_receipt_date" class="form-label">Data de recebimento do questionário respondido</label>
+                        <input id="response_receipt_date" name="data_recebimento_resposta" class="form-control flatpickr text-center">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 col-md-3 mb-3">
+                        <label for="feedback_date" class="form-label">Data de envio do feedback ao fornecedor</label>
+                        <input id="feedback_date" name="data_feedback" class="form-control flatpickr text-center">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 col-sm-6 mb-3">
+                        <label for="opinion_questionnaire" class="form-label">Parecer sobre o questionário</label>
+                        <textarea id="opinion_questionnaire" name="parecer_questionario" class="form-control"></textarea>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-success" id="btnSaveDetail" onclick="saveDetails()">Salvar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<?= $this->endSection() ?>
+
+<?= $this->section('scripts') ?>
+<script>
+    let save_method;
+    let auditId = '';
+
+    const modalAudit = new bootstrap.Modal(document.getElementById('modal_audit'));
+    const modalDetails = new bootstrap.Modal(document.getElementById('modal_details'));
+
+    const calendar = flatpickr('.flatpickr', {
+        dateFormat: 'Y-m-d',
+        altFormat: 'd/m/Y',
+        altInput: true,
+        static: true,
+    });
+
+    const tableAudit = new DataTable('#table_audit', {
+        info: true,
+        processing: true,
+        serverSide: true,
+        order: [],
+        iDisplayLength: -1,
+        bLengthChange: false,
+        searching: false,
+        paging: true,
+        ajax: {
+            url: '<?= url_to('supplier_audits.list') ?>',
+            type: 'POST',
+            data: d => {
+               d.client = $('#search_client').val();
+               return d;
+            },
+            dataSrc: json => {
+                $('#search_client').html($(json.clients).html());
+                return json.data;
+            }
+        },
+        columnDefs: [
+            {
+                width: '40%',
+                targets: [2]
+            },
+            {
+                width: '30%',
+                targets: [0, 3, 4 , 5, 6, 7]
+            },
+            {
+                className: 'text-center',
+                targets: [1]
+            },
+            {
+                className: 'text-nowrap',
+                targets: [-1],
+                orderable: false,
+                searchable: false
+            }
+        ]
+    });
+
+    function addAudit() {
+        save_method = 'add';
+        auditId = '';
+        $('#form_audit')[0].reset();
+        clearErrors('#form_audit');
+        $('#form_audit.form-group').removeClass('has-error');
+        $('#form_audit .help-block').empty();
+        $('#modal_audit .modal-title').text('Adicionar nova auditoria');
+        modalAudit.show();
+    }
+
+    function editAudit(url) {
+        $.ajax({
+            url: url,
+            type: 'GET',
+            dataType: 'json',
+            beforeSend: () => {
+                save_method = 'update';
+                $('#form_audit')[0].reset();
+                clearErrors('#form_audit');
+                $('#form_audit.form-group').removeClass('has-error');
+                $('#form_audit .help-block').empty();
+            },
+            success: json => {
+                auditId = json.id;
+                $.each(json, (key, value) => {
+                    $('#form_audit [name="' + key + '"]').val(value);
+                });
+                $('#modal_audit .modal-title').text('Editar auditoria');
+                modalAudit.show();
+            }
+        });
+    }
+
+    function editDetails(id) {
+        $.ajax({
+            url: ('<?= url_to('supplier_audits.edit_details', 0) ?>').replace('0', id),
+            type: 'GET',
+            dataType: 'json',
+            beforeSend: () => {
+                save_method = 'add';
+                $('#form_details')[0].reset();
+                $('#form_details [name="id"]').val('');
+                clearErrors('#form_details');
+                $('#form_details.form-group').removeClass('has-error');
+                $('#form_details .help-block').empty();
+                $('#modal_details .combo_nivel1').hide();
+            },
+            success: json => {
+                $.each(json, (key, value) => {
+                    if ($('#form_details [name="' + key + '"]').is(':checkbox') === false) {
+                        $('#form_details [name="' + key + '"]').val(value);
+                    } else {
+                        $('#form_details [name="' + key + '"][value="' + value + '"]').prop('checked', value === 1);
+                    }
+                });
+                modalDetails.show();
+                auditId = id;
+            }
+        });
+    }
+
+    function saveAudit() {
+        let url;
+        let type;
+        if (save_method === 'add') {
+            url = '<?= url_to('supplier_audits.create') ?>'
+            type = 'POST';
+        } else {
+            url = ('<?= url_to('supplier_audits.update', 0) ?>').replace('0', auditId);
+            type = 'PUT';
+        }
+        $.ajax({
+            url: url,
+            type: type,
+            data: $('#form_audit').serialize(),
+            dataType: 'json',
+            beforeSend: () => {
+                clearErrors('#form_audit');
+                $('#btnSaveAudit').text('Salvando...').attr('disabled', true);
+            },
+            success: () => {
+                modalAudit.hide();
+                tableAudit.draw();
+            },
+            error: event => { showErrors('#form_audit', event) },
+            complete: () => { $('#btnSaveAudit').text('Salvar').attr('disabled', false) }
+        });
+    }
+
+    function saveDetails() {
+        $.ajax({
+            url: ('<?= url_to('supplier_audits.update_details', 0) ?>').replace('0', auditId),
+            type: 'POST',
+            data: $('#form_details').serialize(),
+            dataType: 'json',
+            beforeSend: () => {
+                clearErrors('#form_details');
+                $('#btnSaveDetails').text('Salvando...').attr('disabled', true);
+            },
+            success: () => {
+                modalDetails.hide();
+                tableAudit.draw();
+            },
+            error: event => { showErrors('#form_details', event) },
+            complete: () => { $('#btnSaveDetails').text('Salvar').attr('disabled', false) }
+        });
+    }
+
+
+    function deleteAudit(url, label) {
+        confirmDeletion('Deseja remover a auditoria "' + label + '"?', () => {
+            $.ajax({
+                url: url,
+                type: 'DELETE',
+                dataType: 'json',
+                success: () => { tableAudit.draw() }
+            });
+        })
+    }
+
+</script>
+<?= $this->endSection() ?>

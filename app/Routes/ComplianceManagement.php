@@ -6,8 +6,10 @@
 
 use App\Controllers\Compliance\Incidents;
 use App\Controllers\Compliance\ProcessualStructure;
+use App\Controllers\Compliance\ReceivedAudits;
 use App\Controllers\Compliance\RightHolders;
 use App\Controllers\Compliance\Risks;
+use App\Controllers\Compliance\SupplierAudits;
 use App\Controllers\Compliance\Threats;
 use App\Controllers\Compliance\TrainingPrograms;
 use App\Controllers\Compliance\Vulnerabilities;
@@ -117,6 +119,32 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
         $routes->put('(:num)', [TrainingPrograms::class, 'update'], ['as' => 'training_programs.update']);
         $routes->post('participantes/(:num)', [TrainingPrograms::class, 'saveParticipants'], ['as' => 'training_programs.save_participants']);
         $routes->delete('(:num)', [TrainingPrograms::class, 'delete'], ['as' => 'training_programs.delete']);
+//        });
+    });
+
+    $routes->group('auditorias-recebidas', static function ($routes) {
+        $routes->get('/', [ReceivedAudits::class, 'index'], ['as' => 'received_audits']);
+//        $routes->group('api', static function ($routes) {
+        $routes->post('listar', [ReceivedAudits::class, 'list'], ['as' => 'received_audits.list']);
+        $routes->get('(:num)', [ReceivedAudits::class, 'edit'], ['as' => 'received_audits.edit']);
+        $routes->get('detalhes/(:num)', [ReceivedAudits::class, 'editDetails'], ['as' => 'received_audits.edit_details']);
+        $routes->post('/', [ReceivedAudits::class, 'create'], ['as' => 'received_audits.create']);
+        $routes->put('(:num)', [ReceivedAudits::class, 'update'], ['as' => 'received_audits.update']);
+        $routes->post('detalhes/(:num)', [ReceivedAudits::class, 'updateDetails'], ['as' => 'received_audits.update_details']);
+        $routes->delete('(:num)', [ReceivedAudits::class, 'delete'], ['as' => 'received_audits.delete']);
+//        });
+    });
+
+    $routes->group('auditorias-de-fornecedores', static function ($routes) {
+        $routes->get('/', [SupplierAudits::class, 'index'], ['as' => 'supplier_audits']);
+//        $routes->group('api', static function ($routes) {
+        $routes->post('listar', [SupplierAudits::class, 'list'], ['as' => 'supplier_audits.list']);
+        $routes->get('(:num)', [SupplierAudits::class, 'edit'], ['as' => 'supplier_audits.edit']);
+        $routes->get('detalhes/(:num)', [SupplierAudits::class, 'editDetails'], ['as' => 'supplier_audits.edit_details']);
+        $routes->post('/', [SupplierAudits::class, 'create'], ['as' => 'supplier_audits.create']);
+        $routes->put('(:num)', [SupplierAudits::class, 'update'], ['as' => 'supplier_audits.update']);
+        $routes->post('detalhes/(:num)', [SupplierAudits::class, 'updateDetails'], ['as' => 'supplier_audits.update_details']);
+        $routes->delete('(:num)', [SupplierAudits::class, 'delete'], ['as' => 'supplier_audits.delete']);
 //        });
     });
 

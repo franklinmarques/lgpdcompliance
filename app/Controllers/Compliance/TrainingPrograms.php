@@ -182,9 +182,8 @@ class TrainingPrograms extends BaseController
         $db->transStart();
         $model->where('id_programa_capacitacao', $id)->whereNotIn('id_usuario', $users)->delete();
         foreach($users as $user) {
-            $participantId = array_search($user, $participants);
             $data = new TrainingProgramParticipant([
-                'id' => $participantId,
+                'id' => array_search($user, $participants),
                 'id_programa_capacitacao' => $id,
                 'id_usuario' => $user,
             ]);
