@@ -11,7 +11,7 @@
 <?= $this->section('content') ?>
 <section class="card border-default">
     <header class="card-header text-bg-default d-flex align-items-center">
-        <span><i class="fa fa-graduation-cap"></i> Programas de Sensibilização e Capacitação</span>
+        <span><i class="<?= service('menu')->activeIcon ?>"></i> Programas de Sensibilização e Capacitação</span>
         <span class="tools d-flex ms-auto">
             <a href="#" class="disabled"><i class="fa fa-question-circle"></i></a>
         </span>

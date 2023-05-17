@@ -22,7 +22,7 @@
 <div id="alert"></div>
 <section class="card border-default">
     <header class="card-header text-bg-default d-flex align-items-center">
-        <span><i class="fa fa-briefcase"></i> Estrutura Processual</span>
+        <span><i class="<?= service('menu')->activeIcon ?>"></i> Estrutura Processual</span>
         <span class="tools d-flex ms-auto">
                 <a href="#" class="disabled"><i class="fa fa-question-circle"></i></a>
             </span>

@@ -2,27 +2,41 @@
 
 return [
     [
-        'title' => 'Início',
+        'title' => 'Dashboard',
         'icon' => 'house',
         'url' => '/',
     ],
     [
-        'title' => 'Estrutura de Gestão',
-        'icon' => 'users',
+        'title' => 'Estrutura Empresarial',
+        'icon' => 'institution',
         'children' => [
             [
-                'title' => 'Canais de Comunicação',
-                'url' => 'canais-de-comunicacao',
+                'title' => 'Estrutur de Grupos',
+                'url' => 'estrutura-empresarial',
             ],
             [
-                'title' => 'Comitê de Compliance/SGSI',
+                'title' => 'Estrutura de Unidades/Departamental',
+                'url' => 'estrutura-departamental',
+            ],
+            [
+                'title' => 'Estrutura de Funções',
+                'url' => 'estrutura-funcional',
+            ],
+            [
+                'title' => 'Gestão de Usuários/Colaboradores',
+                'url' => 'usuarios',
+            ],
+        ],
+    ],
+    [
+        'title' => 'Gestão de Escopo',
+        'icon' => 'sitemap',
+        'children' => [
+            [
+                'title' => 'Estrutura de Comitês',
                 'children' => [
                     [
-                        'title' => 'Missão',
-                        'url' => 'comite/missao',
-                    ],
-                    [
-                        'title' => 'Membros',
+                        'title' => 'Comitës e Membros',
                         'url' => 'comite/membros',
                     ],
                     [
@@ -30,24 +44,6 @@ return [
                         'url' => 'comite/reunioes',
                     ],
                 ],
-            ],
-        ],
-    ],
-    [
-        'title' => 'Gestão de Escopo',
-        'icon' => 'house',
-        'children' => [
-            [
-                'title' => 'Estrututa Empresarial',
-                'url' => 'estrutura-empresarial',
-            ],
-            [
-                'title' => 'Estrututa Departamental',
-                'url' => 'estrutura-departamental',
-            ],
-            [
-                'title' => 'Estrututa de Cargos e Funções',
-                'url' => 'estrutura-funcional',
             ],
             [
                 'title' => 'Estrututa Normativa',
@@ -61,29 +57,29 @@ return [
     ],
     [
         'title' => 'Gestão de Compliance',
-        'icon' => 'house',
+        'icon' => 'file-lines',
         'children' => [
             [
                 'title' => 'Mapeamento de Processos',
                 'url' => 'estrutura-processual',
             ],
             [
-                'title' => 'Análise de Riscos de Processo',
-                'url' => 'analise-de-riscos-de-processo',
+                'title' => 'Análise de Riscos nos Processos',
+                'url' => 'analise-de-riscos-nos-processos',
             ],
             [
                 'title' => 'Gestão de Direitos dos Titulares',
                 'url' => 'gestao-de-direitos-dos-titulares',
             ],
             [
-                'title' => 'Gestão de Não-Conformidades',
+                'title' => 'Gestão de Não Conformidades',
                 'children' => [
                     [
-                        'title' => 'Mapa de Não-Conformidades',
+                        'title' => 'Mapa de Não Conformidades',
                         'url' => 'mapa-de-nao-conformidades',
                     ],
                     [
-                        'title' => 'Cadastro de Não-Conformidades',
+                        'title' => 'Cadastro de Não Conformidades',
                         'url' => 'mapa-de-nao-conformidades/novo',
                     ],
                 ],
@@ -104,8 +100,8 @@ return [
                         'url' => 'gestao-de-incidentes',
                     ],
                     [
-                        'title' => 'Gestão de Riscos',
-                        'url' => 'gestao-de-riscos',
+                        'title' => 'Análise de Riscos',
+                        'url' => 'analise-de-riscos',
                     ],
                     [
                         'title' => 'Classificação de Riscos',
@@ -118,7 +114,7 @@ return [
                 ],
             ],
             [
-                'title' => 'Plns. Continuidade de Negócios',
+                'title' => 'Plano de Continuidade de Negócios',
                 'url' => 'plano-de-continuidade-de-negocios',
             ],
             [
@@ -131,10 +127,6 @@ return [
                     [
                         'title' => 'Auditorias Recebidas',
                         'url' => 'auditorias-recebidas',
-                    ],
-                    [
-                        'title' => 'Auditorias de Terceiros',
-                        'url' => 'auditorias-de-terceiros',
                     ],
                     [
                         'title' => 'Auditorias de Fornecedores',
@@ -161,16 +153,6 @@ return [
             [
                 'title' => 'Gestão Documental',
                 'url' => 'gestao-documental',
-            ],
-        ],
-    ],
-    [
-        'title' => 'Gestão da Plataforma',
-        'icon' => 'house',
-        'children' => [
-            [
-                'title' => 'Gestão de Usuários',
-                'url' => 'usuarios',
             ],
         ],
     ],

@@ -60,12 +60,6 @@ class ReceivedAudits extends BaseController
         return json_encode($data);
     }
 
-    public function editDetails($id)
-    {
-        $data = (new AuditRequesterModel)->find($id);
-        return json_encode($data);
-    }
-
     public function create()
     {
         $data = new AuditRequester($this->request->getPost());

@@ -94,7 +94,7 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
 //        });
     });
 
-    $routes->group('gestao-de-riscos', static function ($routes) {
+    $routes->group('analise-de-riscos', static function ($routes) {
         $routes->get('/', [Risks::class, 'index'], ['as' => 'risks']);
 //        $routes->group('api', static function ($routes) {
         $routes->post('listar', [Risks::class, 'list'], ['as' => 'risks.list']);
@@ -127,7 +127,7 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
 //        $routes->group('api', static function ($routes) {
         $routes->post('listar', [ReceivedAudits::class, 'list'], ['as' => 'received_audits.list']);
         $routes->get('(:num)', [ReceivedAudits::class, 'edit'], ['as' => 'received_audits.edit']);
-        $routes->get('detalhes/(:num)', [ReceivedAudits::class, 'editDetails'], ['as' => 'received_audits.edit_details']);
+        $routes->get('detalhes/(:num)', [ReceivedAudits::class, 'edit'], ['as' => 'received_audits.edit_details']);
         $routes->post('/', [ReceivedAudits::class, 'create'], ['as' => 'received_audits.create']);
         $routes->put('(:num)', [ReceivedAudits::class, 'update'], ['as' => 'received_audits.update']);
         $routes->post('detalhes/(:num)', [ReceivedAudits::class, 'updateDetails'], ['as' => 'received_audits.update_details']);
@@ -140,7 +140,7 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
 //        $routes->group('api', static function ($routes) {
         $routes->post('listar', [SupplierAudits::class, 'list'], ['as' => 'supplier_audits.list']);
         $routes->get('(:num)', [SupplierAudits::class, 'edit'], ['as' => 'supplier_audits.edit']);
-        $routes->get('detalhes/(:num)', [SupplierAudits::class, 'editDetails'], ['as' => 'supplier_audits.edit_details']);
+        $routes->get('detalhes/(:num)', [SupplierAudits::class, 'edit'], ['as' => 'supplier_audits.edit_details']);
         $routes->post('/', [SupplierAudits::class, 'create'], ['as' => 'supplier_audits.create']);
         $routes->put('(:num)', [SupplierAudits::class, 'update'], ['as' => 'supplier_audits.update']);
         $routes->post('detalhes/(:num)', [SupplierAudits::class, 'updateDetails'], ['as' => 'supplier_audits.update_details']);

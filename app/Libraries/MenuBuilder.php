@@ -5,7 +5,9 @@ namespace App\Libraries;
 class MenuBuilder
 {
     private array $menu;
-    private bool $activeUrl;
+    private bool $activeUrl = false;
+    public readonly string $activeIcon;
+    private string $data;
 
     public function __construct()
     {
@@ -14,16 +16,20 @@ class MenuBuilder
         } else {
             $this->menu = include APPPATH . 'Menus/Company.php';
         }
+        $data = '';
+        foreach ($this->menu as $item) {
+            $data .= $this->setItem($item);
+            if ($this->activeUrl and array_key_exists('icon', $item)) {
+                $this->activeIcon = "fa fa-{$item['icon']}";
+            }
+            $this->activeUrl = false;
+        }
+        $this->data = $data;
     }
 
     public function __toString(): string
     {
-        $data = '';
-        foreach ($this->menu as $item) {
-            $data .= $this->setItem($item);
-            $this->activeUrl = false;
-        }
-        return $data;
+        return $this->data;
     }
 
     private function setItem($item, $subLevel = false): string

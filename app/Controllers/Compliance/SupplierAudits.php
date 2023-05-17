@@ -26,7 +26,7 @@ class SupplierAudits extends BaseController
             ->table('auditoria_fornecedores')
             ->select('fornecedor, data_envio, identificacao_auditoria, nome')
             ->select('telefone, email, tipo_fornecedor, tipo_questionario, id')
-            ->select("DATE_FORMAT(data_envio, '%d/%m/%Y %H:%i') AS data_envio_de", false)
+            ->select("DATE_FORMAT(data_envio, '%d/%m/%Y') AS data_envio_de", false)
             ->where('id_empresa', session('empresa'));
         if ($provider = $this->request->getPost('provider')) {
             $qb->where('fornecedor', $provider);
@@ -45,9 +45,11 @@ class SupplierAudits extends BaseController
                 $row->email,
                 $row->tipo_fornecedor,
                 $row->tipo_questionario,
-                '<button class="btn btn-sm btn-primary" onclick="editAudit(\'' . url_to('received_audits.edit', $row->id) . '\')" title="Editar auditoria"><i class="fa fa-pencil"></i></button>
+                '<button class="btn btn-sm btn-primary" onclick="editAudit(\'' . url_to('supplier_audits.edit', $row->id) . '\')" title="Editar auditoria"><i class="fa fa-pencil"></i></button>
                 <button class="btn btn-sm btn-primary" onclick="editDetails(\'' . $row->id . '\')" title="Detalhes">Detalhes</button>
-                 <button class="btn btn-sm btn-danger" onclick="deleteAudit(\'' . url_to('received_audits.delete', $row->id) . ',' . $row->fornecedor . '\')" title="Excluir auditoria"><i class="fa fa-trash"></i></button>',
+                <button class="btn btn-sm btn-primary" title="Questionário">Questionário</button>
+                <button class="btn btn-sm btn-primary" title="Imprimir">Imprimir</button>
+                 <button class="btn btn-sm btn-danger" onclick="deleteAudit(\'' . url_to('supplier_audits.delete', $row->id) . ',' . $row->fornecedor . '\')" title="Excluir auditoria"><i class="fa fa-trash"></i></button>',
             ];
         }
         $output->data = $data;
@@ -58,12 +60,6 @@ class SupplierAudits extends BaseController
     }
 
     public function edit($id)
-    {
-        $data = (new AuditProviderModel)->find($id);
-        return json_encode($data);
-    }
-
-    public function editDetails($id)
     {
         $data = (new AuditProviderModel)->find($id);
         return json_encode($data);

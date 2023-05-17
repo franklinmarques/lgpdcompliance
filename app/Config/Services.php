@@ -29,4 +29,12 @@ class Services extends BaseService
      *     return new \CodeIgniter\Example();
      * }
      */
+
+     public static function menu($getShared = true)
+     {
+        if ($getShared) {
+            return static::getSharedInstance('menu');
+        }
+        return new \App\Libraries\MenuBuilder;
+     }
 }

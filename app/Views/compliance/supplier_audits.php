@@ -10,17 +10,16 @@
 <?= $this->section('content') ?>
 <section class="card border-default">
     <header class="card-header text-bg-default d-flex align-items-center">
-        <span><i class="fa fa-calendar"></i> Gestão de Auditorias</span>
+        <span><i class="<?= service('menu')->activeIcon ?>"></i> Auditoria de Fornecedores</span>
         <span class="tools d-flex ms-auto">
             <a href="#" class="disabled"><i class="fa fa-question-circle"></i></a>
         </span>
     </header>
     <div class="card-body">
-        <h5 class="card-title text-center">Auditorias junto a fornecedores</h5>
         <div class="row align-items-end my-4">
             <div class="col-auto">
                 <button id="new_audit" onclick="addAudit()" class="btn btn-primary">
-                    <i class="fa fa-plus"></i> Nova auditoria
+                    Nova auditoria
                 </button>
             </div>
             <div class="col-4">
@@ -30,12 +29,27 @@
                 </select>
             </div>
         </div>
+        <div class="row my-4">
+            <div class="col-auto">
+                <label class="control-label">Exibir: </label>
+            </div>
+            <div class="col">
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input toggle-vis" id="toggle_vis_provider_type" type="checkbox" value="6">
+                    <label class="form-check-label" for="toggle_vis_provider_type">Tipo de fornecedor</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input toggle-vis" id="toggle_vis_quiz_type" type="checkbox" value="7">
+                    <label class="form-check-label" for="toggle_vis_quiz_type">Tipo de questionário</label>
+                </div>
+            </div>
+        </div>
         <div class="table-responsive">
             <table id="table_audit" class="table table-sm mt-5 w-100">
                 <thead>
                 <tr class="mt-3">
                     <th>Nome do fornecedor</th>
-                    <th>Data de envio da requisição de auditoria</th>
+                    <th>Data da requisição</th>
                     <th>Identificação da auditoria</th>
                     <th>Nome</th>
                     <th>Telefone</th>
@@ -71,7 +85,7 @@
                         <input id="send_date" name="data_envio" class="form-control flatpickr text-center">
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-12 col-sm-9 mb-3">
+                    <div class="col-12 mb-3">
                         <label for="audit_identification" class="form-label">Identificação da auditoria <i class="text-danger">*</i></label>
                         <input id="audit_identification" name="identificacao_auditoria" class="form-control" value="">
                         <div class="invalid-feedback"></div>
@@ -114,7 +128,7 @@
 </div>
 
 <div class="modal fade" id="modal_details" tabindex="-1">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header text-center">
                 <h4 class="modal-title w-100">Adicionar requerimento</h4>
@@ -122,17 +136,17 @@
             </div>
             <div class="modal-body">
                 <form action="#" id="form_details" class="row">
-                    <div class="col-12 col-md-3 mb-3">
+                    <div class="col-12 col-md-5 mb-3">
                         <label for="response_receipt_date" class="form-label">Data de recebimento do questionário respondido</label>
                         <input id="response_receipt_date" name="data_recebimento_resposta" class="form-control flatpickr text-center">
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-12 col-md-3 mb-3">
+                    <div class="col-12 col-md-5 mb-3">
                         <label for="feedback_date" class="form-label">Data de envio do feedback ao fornecedor</label>
                         <input id="feedback_date" name="data_feedback" class="form-control flatpickr text-center">
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-12 col-sm-6 mb-3">
+                    <div class="col-12 mb-3">
                         <label for="opinion_questionnaire" class="form-label">Parecer sobre o questionário</label>
                         <textarea id="opinion_questionnaire" name="parecer_questionario" class="form-control"></textarea>
                         <div class="invalid-feedback"></div>
@@ -157,7 +171,7 @@
     const modalAudit = new bootstrap.Modal(document.getElementById('modal_audit'));
     const modalDetails = new bootstrap.Modal(document.getElementById('modal_details'));
 
-    const calendar = flatpickr('.flatpickr', {
+    const calendars = flatpickr('.flatpickr', {
         dateFormat: 'Y-m-d',
         altFormat: 'd/m/Y',
         altInput: true,
@@ -165,7 +179,7 @@
     });
 
     const tableAudit = new DataTable('#table_audit', {
-        info: true,
+        info: false,
         processing: true,
         serverSide: true,
         order: [],
@@ -173,6 +187,7 @@
         bLengthChange: false,
         searching: false,
         paging: true,
+        scrollX: true,
         ajax: {
             url: '<?= url_to('supplier_audits.list') ?>',
             type: 'POST',
@@ -195,6 +210,10 @@
                 targets: [0, 3, 4 , 5, 6, 7]
             },
             {
+                visible: false,
+                targets: [6, 7]
+            },
+            {
                 className: 'text-center',
                 targets: [1]
             },
@@ -205,6 +224,10 @@
                 searchable: false
             }
         ]
+    });
+
+    $('input.toggle-vis').on('click', function () {
+        tableAudit.column(this.value).visible(this.checked);
     });
 
     function addAudit() {
@@ -233,7 +256,14 @@
             success: json => {
                 auditId = json.id;
                 $.each(json, (key, value) => {
-                    $('#form_audit [name="' + key + '"]').val(value);
+                    if (value !== null && typeof value === 'object') {
+                        const calendar = calendars.find((e) => e.input.name === key);
+                        if (calendar !== undefined) {
+                            calendar.setDate(value.date);
+                        }
+                    } else {
+                        $('#form_audit [name="' + key + '"]').val(value);
+                    }
                 });
                 $('#modal_audit .modal-title').text('Editar auditoria');
                 modalAudit.show();
@@ -257,10 +287,13 @@
             },
             success: json => {
                 $.each(json, (key, value) => {
-                    if ($('#form_details [name="' + key + '"]').is(':checkbox') === false) {
-                        $('#form_details [name="' + key + '"]').val(value);
+                    if (value !== null && typeof value === 'object') {
+                        const calendar = calendars.find((e) => e.input.name === key);
+                        if (calendar !== undefined) {
+                            calendar.setDate(value.date);
+                        }
                     } else {
-                        $('#form_details [name="' + key + '"][value="' + value + '"]').prop('checked', value === 1);
+                        $('#form_details [name="' + key + '"]').val(value);
                     }
                 });
                 modalDetails.show();

@@ -3,17 +3,16 @@
 <?= $this->section('content') ?>
 <section class="card border-default">
     <header class="card-header text-bg-default d-flex align-items-center">
-        <span><i class="fa fa-calendar"></i> Gestão de Auditorias</span>
+        <span><i class="<?= service('menu')->activeIcon ?>"></i> Auditorias Solicitadas à Organização</span>
         <span class="tools d-flex ms-auto">
             <a href="#" class="disabled"><i class="fa fa-question-circle"></i></a>
         </span>
     </header>
     <div class="card-body">
-        <h5 class="card-title text-center">Auditorias solicitadas à organização</h5>
         <div class="row align-items-end my-4">
             <div class="col-auto">
                 <button id="new_audit" onclick="addAudit()" class="btn btn-primary">
-                    <i class="fa fa-plus"></i> Nova auditoria
+                    Nova auditoria
                 </button>
             </div>
             <div class="col-4">
@@ -21,6 +20,25 @@
                 <select id="search_client" name="cliente" class="form-select" onchange="tableAudit.draw()">
                     <option value="">Todos</option>
                 </select>
+            </div>
+        </div>
+        <div class="row my-4">
+            <div class="col-auto">
+                <label class="control-label">Exibir: </label>
+            </div>
+            <div class="col">
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input toggle-vis" id="toggle_vis_respondent_privacy" type="checkbox" value="7">
+                    <label class="form-check-label" for="toggle_vis_respondent_privacy">Respondente privacidade</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input toggle-vis" id="toggle_vis_respondent_security" type="checkbox" value="8">
+                    <label class="form-check-label" for="toggle_vis_respondent_security">Respondente segurança</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input toggle-vis" id="toggle_vis_other_respondent_areas" type="checkbox" value="9">
+                    <label class="form-check-label" for="toggle_vis_other_respondent_areas">Respondente outras áreas</label>
+                </div>
             </div>
         </div>
         <div class="table-responsive">
@@ -139,12 +157,12 @@
                     </div>
                     <div class="col-12 col-sm-6 mb-3">
                         <label for="platform_password" class="form-label">Senha da plataforma</label>
-                        <input id="platform_password" name="url_plataforma" class="form-control" value="" type="password">
+                        <input id="platform_password" name="url_plataforma" class="form-control" type="password">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-sm-6 mb-3">
                         <label for="response_document" class="form-label">Documento resposta (arquivo .pdf)</label>
-                        <input id="response_document" name="documento_resposta" class="form-control" value="" type="password">
+                        <input id="response_document" name="documento_resposta" class="form-control" type="file" accept=".pdf" value="ofosdo">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-sm-6 mb-3">
@@ -191,7 +209,7 @@
     const modalAudit = new bootstrap.Modal(document.getElementById('modal_audit'));
     const modalDetails = new bootstrap.Modal(document.getElementById('modal_details'));
 
-    const calendar = flatpickr('.flatpickr', {
+    const calendars = flatpickr('.flatpickr', {
         dateFormat: 'Y-m-d',
         altFormat: 'd/m/Y',
         altInput: true,
@@ -199,7 +217,7 @@
     });
 
     const tableAudit = new DataTable('#table_audit', {
-        info: true,
+        info: false,
         processing: true,
         serverSide: true,
         order: [],
@@ -229,6 +247,10 @@
                 targets: [0, 3, 4 , 5, 6, 7]
             },
             {
+                visible: false,
+                targets: [7, 8, 9]
+            },
+            {
                 className: 'text-center',
                 targets: [1, 2]
             },
@@ -239,6 +261,10 @@
                 searchable: false
             }
         ]
+    });
+
+    $('input.toggle-vis').on('click', function () {
+        tableAudit.column(this.value).visible(this.checked);
     });
 
     function addAudit() {
@@ -267,7 +293,14 @@
             success: json => {
                 auditId = json.id;
                 $.each(json, (key, value) => {
-                    $('#form_audit [name="' + key + '"]').val(value);
+                    if (value !== null && typeof value === 'object') {
+                        const calendar = calendars.find((e) => e.input.name === key);
+                        if (calendar !== undefined) {
+                            calendar.setDate(value.date);
+                        }
+                    } else {
+                        $('#form_audit [name="' + key + '"]').val(value);
+                    }
                 });
                 $('#modal_audit .modal-title').text('Editar auditoria');
                 modalAudit.show();
@@ -291,10 +324,15 @@
             },
             success: json => {
                 $.each(json, (key, value) => {
-                    if ($('#form_details [name="' + key + '"]').is(':checkbox') === false) {
-                        $('#form_details [name="' + key + '"]').val(value);
-                    } else {
+                    if (value !== null && typeof value === 'object') {
+                        const calendar = calendars.find((e) => e.input.name === key);
+                        if (calendar !== undefined) {
+                            calendar.setDate(value.date);
+                        }
+                    } else if ($('#form_details [name="' + key + '"]').is(':checkbox') !== false) {
                         $('#form_details [name="' + key + '"][value="' + value + '"]').prop('checked', value === 1);
+                    } else if ($('#form_details [name="' + key + '"]').is(':file') === false) {
+                        $('#form_details [name="' + key + '"]').val(value);
                     }
                 });
                 modalDetails.show();
@@ -335,8 +373,12 @@
         $.ajax({
             url: ('<?= url_to('received_audits.update_details', 0) ?>').replace('0', auditId),
             type: 'POST',
-            data: $('#form_details').serialize(),
+            data: new FormData($('#form_details')[0]),
             dataType: 'json',
+            enctype: 'multipart/form-data',
+            processData: false,
+            contentType: false,
+            cache: false,
             beforeSend: () => {
                 clearErrors('#form_details');
                 $('#btnSaveDetails').text('Salvando...').attr('disabled', true);
