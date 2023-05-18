@@ -6,6 +6,7 @@ use App\Controllers\BaseController;
 use App\Entities\ComplianceThreat;
 use App\Entities\ComplianceThreatManagement;
 use App\Entities\ComplianceThreatTreatment;
+use App\Enums\AffirmationNegationEnum;
 use App\Enums\ComplianceThreatRiskResponseEnum;
 use App\Enums\ComplianceThreatSeverityEnum;
 use App\Libraries\DataTables;
@@ -47,7 +48,7 @@ class Threats extends BaseController
                 $row->responsavel_ameaca,
                 ComplianceThreatSeverityEnum::tryFrom($row->grau_severidade)?->label(),
                 $row->referencia_gestao_ameacas,
-                $row->gestao_ameacas_aplicada,
+                AffirmationNegationEnum::tryFrom($row->gestao_ameacas_aplicada)?->label(),
                 $row->tipo,
                 '<button class="btn btn-sm btn-primary" onclick="editMap(\'' . url_to('threats.edit', $row->id) . '\')" title="Editar mapa"><i class="fa fa-pencil"></i></button>
                  <button class="btn btn-sm btn-primary" onclick="editManagement(\'' . url_to('threats.edit_management', $row->id) . '\')">Gestão</button>
