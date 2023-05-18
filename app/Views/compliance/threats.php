@@ -46,8 +46,8 @@
                 <thead>
                 <tr class="mt-3">
                     <th>Identificação da ameaça</th>
-                    <th>Área responsável por tratar a ameaça</th>
-                    <th>Responsável por tratar a ameaça</th>
+                    <th>Área responsável por<br>tratar a ameaça</th>
+                    <th>Responsável por<br>tratar a ameaça</th>
                     <th>Severidade da ameaça</th>
                     <th>Ref. gestão de ameaças</th>
                     <th>Aplicada gestão de ameaças?</th>
