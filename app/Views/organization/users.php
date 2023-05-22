@@ -2,7 +2,6 @@
 /**
  * @var array $genders
  * @var array $states
- * @var array $groups
  * @var array $units
  * @var array $departments
  * @var array $areas
@@ -24,38 +23,41 @@
 <?= $this->section('content') ?>
 <section class="card border-default">
     <header class="card-header text-bg-default d-flex align-items-center">
-        <span><i class="<?= service('menu')->activeIcon ?>"></i> Cadastro de usuários</span>
+        <span><i class="<?= service('menu')->activeIcon ?>"></i> Gestão de usuários/colaboradores</span>
         <span class="tools d-flex ms-auto">
                 <a href="#" class="disabled"><i class="fa fa-question-circle"></i></a>
             </span>
     </header>
     <div class="card-body">
-        <h5 class="card-title text-center">Gerenciar usuários</h5>
         <div class="row-cols-auto mb-1" id="standard_add_button">
             <button id="new_standard" class="btn btn-primary" onclick="addUser()"><i
-                    class="fa fa-plus"></i> Novo usuário
+                        class="fa fa-plus"></i> Novo usuário
             </button>
         </div>
         <form id="users_search" class="row align-items-end g-3 mt-2 mb-4">
             <div class="col">
-                <label for="group" class="form-label">Filtrar por grupo</label>
-                <?= form_dropdown('group', ['' => 'Todos'] + $groups, '', 'id="group" onchange="updateFilters(this)" class="form-select"'); ?>
+                <label for="search_unit" class="form-label">Filtrar por unidade</label>
+                <select id="search_unit" onchange="tableUser.draw()" class="form-select">
+                    <option value="">Todas</option>
+                </select>
             </div>
             <div class="col">
-                <label for="unit" class="form-label">Filtrar por unidade</label>
-                <?= form_dropdown('unit', $units, '', 'id="unit" onchange="updateFilters(this)" class="form-select"'); ?>
+                <label for="search_department" class="form-label">Filtrar por departamento</label>
+                <select id="search_department" onchange="tableUser.draw()" class="form-select">
+                    <option value="">Todos</option>
+                </select>
             </div>
             <div class="col">
-                <label for="department" class="form-label">Filtrar por departamento</label>
-                <?= form_dropdown('department', $departments, '', 'id="department" onchange="updateFilters(this)" class="form-select"'); ?>
+                <label for="search_area" class="form-label">Filtrar por área</label>
+                <select id="search_area" onchange="tableUser.draw()" class="form-select">
+                    <option value="">Todas</option>
+                </select>
             </div>
             <div class="col">
-                <label for="area" class="form-label">Filtrar por área</label>
-                <?= form_dropdown('area', $areas, '', 'id="area" onchange="updateFilters(this)" class="form-select"'); ?>
-            </div>
-            <div class="col">
-                <label for="sector" class="form-label">Filtrar por setor</label>
-                <?= form_dropdown('sector', $sectors, '', 'id="sector" onchange="tableUser.draw()" class="form-select"'); ?>
+                <label for="search_sector" class="form-label">Filtrar por setor</label>
+                <select id="search_sector" onchange="tableUser.draw()" class="form-select">
+                    <option value="">Todos</option>
+                </select>
             </div>
             <div class="col-auto">
                 <button type="button" id="clearFilter" onclick="$('#busca')[0].reset()" class="btn btn-secondary">Limpar
@@ -65,7 +67,6 @@
         <table id="table_user" class="table table-sm mt-5 w-100">
             <thead>
             <tr class="mt-3">
-                <th>Cód.</th>
                 <th>Nome</th>
                 <th>Unidade</th>
                 <th>Departamento</th>
@@ -86,7 +87,7 @@
     <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header text-center">
-                <h4 class="modal-title w-100">Adicionar usuário</h4>
+                <h4 class="modal-title w-100">Novo usuário/colaborador</h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -327,11 +328,6 @@
                         </div>
                         <div class="row">
                             <div class="col-12 col-md mb-3">
-                                <label for="user_group_id" class="form-label">Grupo</label>
-                                <?= form_dropdown('id_grupo', ['' => 'selecione...'] + $groups, '', 'id="user_group_id" onchange="filterStructures()" class="form-select"'); ?>
-                                <div class="invalid-feedback"></div>
-                            </div>
-                            <div class="col-12 col-md mb-3">
                                 <label for="user_unit_id" class="form-label">Unidade</label>
                                 <select id="user_unit_id" name="id_unidade" class="form-select"
                                         onchange="filterStructures()">
@@ -519,24 +515,33 @@
     const modalUser = new bootstrap.Modal(document.getElementById('modal_user'));
 
     let tableUser = new DataTable('#table_user', {
+        info: false,
+        lengthChange: false,
         processing: true,
         serverSide: true,
-        iDisplayLengt: 500,
+        iDisplayLengt: -1,
         ajax: {
             url: '<?= url_to('users.list') ?>',
             type: 'POST',
-            data: function (d) {
-                Object.assign(d, $('#users_search').serializeArray().map(function (x) {
-                    this[x.name] = x.value;
-                    return this;
-                }.bind({}))[0]);
+            data: d => {
+                d.unit = $('#search_unit').val();
+                d.department = $('#search_department').val();
+                d.area = $('#search_area').val();
+                d.sector = $('#search_sector').val();
                 return d;
+            },
+            dataSrc: json => {
+                $('#search_unit').html($(json.units).html());
+                $('#search_department').html($(json.departments).html());
+                $('#search_area').html($(json.areas).html());
+                $('#search_sector').html($(json.sectors).html());
+                return json.data;
             }
         },
         columnDefs: [
             {
                 width: '20%',
-                targets: [1, 2, 3, 4, 5]
+                targets: [0, 1, 2, 3, 4]
             },
             {
                 className: 'text-center text-nowrap',
@@ -547,34 +552,13 @@
         ]
     });
 
-    function updateFilters() {
-        $.ajax({
-            url: '<?= url_to('users.update_filters') ?>',
-            type: 'GET',
-            dataType: 'json',
-            data: $('#users_search').serialize(),
-            beforeSend: function () {
-                $('#clearFilter').prop('disabled', true);
-            },
-            success: function (json) {
-                $.each(json, function (key, value) {
-                    $('#users_search [name="' + key + '"]').html($(value).html());
-                });
-                tableUser.draw();
-            },
-            complete: function () {
-                $('#clearFilter').prop('disabled', false);
-            }
-        });
-    }
-
     function addUser() {
         $.ajax({
             url: '<?= url_to('users.filter_structures') ?>',
             type: 'GET',
             dataType: 'json',
             data: $('#users_search').serialize(),
-            beforeSend: function () {
+            beforeSend: () => {
                 $('#form_user')[0].reset();
                 $('#form_user [name="id"]').val('');
                 $('#form_user').find('input, select, textarea').removeClass('is-invalid');
@@ -584,15 +568,15 @@
                 $('#modal_user .combo_nivel1').hide();
                 $('#user_group_id').val($('#group').val());
             },
-            success: function (json) {
-                $.each(json, function (key, value) {
+            success: json => {
+                $.each(json, (key, value) => {
                     $('#form_user [name="' + key + '"]').html($(value).html());
                 });
-                $('#modal_user .modal-title').text('Adicionar novo usuário');
+                $('#modal_user .modal-title').text('Novo usuário/colaborador');
                 save_method = 'add';
                 modalUser.show();
             },
-            complete: function () {
+            complete: () => {
                 $('#clearFilter').prop('disabled', false);
             }
         });
@@ -610,12 +594,12 @@
 
         new Promise((resolve, reject) => {
             if (navigator.geolocation) {
-                showPosition = function (position) {
+                showPosition = position => {
                     const latitude = position.coords.latitude.toFixed(3);
                     const longitude = position.coords.longitude.toFixed(3);
                     resolve('latitude: "' + latitude + '", longitude: "' + longitude + '"');
                 };
-                showError = function () {
+                showError = () => {
                     reject('A geolocalização atual é inválida.');
                 };
                 navigator.geolocation.getCurrentPosition(showPosition, showError, {'enableHighAccuracy': true});
@@ -645,12 +629,12 @@
             data: {
                 post_code: postCode
             },
-            beforeSend: function () {
+            beforeSend: () => {
                 $('#user_post_code, #user_street_name, #user_complement, #user_neighborhood, #user_city, #user_state').prop('disabled', true);
             },
-            success: function (json) {
+            success: json => {
                 if (json.error === undefined) {
-                    $.each(json, function (key, value) {
+                    $.each(json, (key, value) => {
                         const elem = $('#form_user [name="' + key + '"]');
                         if (key === 'cidade') {
                             elem.html($(value).html());
@@ -660,7 +644,7 @@
                     });
                 }
             },
-            complete: function () {
+            complete: () => {
                 $('#user_post_code, #user_street_name, #user_complement, #user_neighborhood, #user_city, #user_state').prop('disabled', false);
             }
         });
@@ -674,13 +658,13 @@
             data: {
                 cod_uf: $('#user_state_id').val()
             },
-            beforeSend: function () {
+            beforeSend: () => {
                 $('#user_city_id, #user_state_id').prop('disabled', true);
             },
-            success: function (json) {
+            success: json => {
                 $('#user_city_id').html($(json.cities).html());
             },
-            complete: function () {
+            complete: () => {
                 $('#user_city_id, #user_state_id').prop('disabled', false);
             }
         });
@@ -691,25 +675,25 @@
             url: url,
             type: 'GET',
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'update';
                 $('#form_user')[0].reset();
                 $('#form_user.form-group').removeClass('has-error');
                 $('#form_user .help-block').empty();
             },
-            success: function (json) {
-                $.each(json, function (key, value) {
+            success: json => {
+                $.each(json, (key, value) => {
                     if ($('#form_user [name="' + key + '"]').is(':checkbox') === false) {
                         $('#form_user [name="' + key + '"]').val(value);
                     } else {
                         $('#form_user [name="' + key + '"][value="' + value + '"]').prop('checked', value === 1);
                     }
                 });
-                $.each(json.dropdowns, function (key, value) {
+                $.each(json.dropdowns, (key, value) => {
                     $('#form_user select[name="' + key + '"]').html($(value).html());
                 });
                 userId = json.id;
-                $('#modal_user .modal-title').text('Editar usuário');
+                $('#modal_user .modal-title').text('Edição de usuário/colaborador');
                 modalUser.show();
             }
         });
@@ -727,15 +711,15 @@
                 area: $('#user_area_id').val(),
                 sector: $('#user_sector_id').val(),
             },
-            beforeSend: function () {
+            beforeSend: () => {
                 $('#user_group_id, #user_unit_id, #user_department_id, #user_area_id, #user_sector_id').prop('disabled', true);
             },
-            success: function (json) {
-                $.each(json, function (key, value) {
+            success: json => {
+                $.each(json, (key, value) => {
                     $('#form_user select[name="' + key + '"]').html($(value).html());
                 });
             },
-            complete: function () {
+            complete: () => {
                 $('#user_group_id, #user_unit_id, #user_department_id, #user_area_id, #user_sector_id').prop('disabled', false);
             }
         });
@@ -748,13 +732,13 @@
             type: 'GET',
             dataType: 'json',
             data: form,
-            beforeSend: function () {
+            beforeSend: () => {
                 $('#user_office_id, #user_function_id').prop('disabled', true);
             },
-            success: function (json) {
+            success: json => {
                 $('#user_function_id').html($(json.functions).html());
             },
-            complete: function () {
+            complete: () => {
                 $('#user_office_id, #user_function_id').prop('disabled', false);
             }
         });
@@ -775,18 +759,18 @@
             type: type,
             data: $('#form_user').serialize(),
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 clearErrors('#form_user');
                 $('#btnSaveUser').text('Salvando...').attr('disabled', true);
             },
-            success: function (json) {
+            success: () => {
                 modalUser.hide();
                 tableUser.draw();
             },
-            error: function (event) {
+            error: event => {
                 showErrors('#form_user', event);
             },
-            complete: function () {
+            complete: () => {
                 $('#btnSaveUser').text('Salvar').attr('disabled', false);
             }
         });
@@ -798,7 +782,7 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: function () {
+                success: () => {
                     tableUser.draw();
                 }
             });

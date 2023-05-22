@@ -5,8 +5,6 @@ namespace App\Controllers\Organization;
 use App\Controllers\BaseController;
 use App\Entities\CompanyArea;
 use App\Entities\CompanyDepartment;
-use App\Entities\CompanyFunction;
-use App\Entities\CompanyGroup;
 use App\Entities\CompanyOffice;
 use App\Entities\CompanySector;
 use App\Entities\CompanyUnit;
@@ -20,12 +18,7 @@ use App\Enums\UserStatusEnum;
 use App\Enums\UserBondTypeEnum;
 use App\Libraries\Auth;
 use App\Libraries\DataTables;
-use App\Models\CompanyAreaModel;
-use App\Models\CompanyDepartmentModel;
-use App\Models\CompanyFunctionModel;
-use App\Models\CompanyGroupModel;
 use App\Models\CompanyOfficeModel;
-use App\Models\CompanySectorModel;
 use App\Models\CompanyUnitModel;
 use App\Models\FederativeUnitModel;
 use App\Models\UserModel;
@@ -40,10 +33,6 @@ class Users extends BaseController
 
     public function index(): string
     {
-        $groups = (new CompanyGroupModel)
-            ->where('id_empresa', session('empresa'))
-            ->orderBy('nome', 'asc')
-            ->findAll();
         $offices = (new CompanyOfficeModel)
             ->where('id_empresa', session('empresa'))
             ->orderBy('nome', 'asc')
@@ -52,7 +41,6 @@ class Users extends BaseController
         $data = [
             'genders' => ['' => 'selecione...'] + GenderEnum::labels(),
             'states' => ['' => '--'] + array_column($states, 'uf', 'cod_uf'),
-            'groups' => array_column($groups, 'nome', 'id'),
             'units' => ['' => 'Todas'],
             'departments' => ['' => 'Todos'],
             'areas' => ['' => 'Todas'],
@@ -71,24 +59,20 @@ class Users extends BaseController
 
     public function updateFilters(): bool|string
     {
-        $group = new CompanyGroup(['id' => $this->request->getGet('group')]);
-        $unit = new CompanyUnit(['id' => $group->id ? $this->request->getGet('unit') : null]);
+        $unit = new CompanyUnit(['id' => $this->request->getGet('unit')]);
         $department = new CompanyDepartment(['id' => $unit->id ? $this->request->getGet('department') : null]);
         $area = new CompanyArea(['id' => $department->id ? $this->request->getGet('area') : null]);
         $sector = new CompanySector(['id' => $area->id ? $this->request->getGet('sector') : null]);
 
-        $units = array_column($group->units, 'nome', 'id');
         $departments = array_column($unit->departments, 'nome', 'id');
         $areas = array_column($department->areas, 'nome', 'id');
         $sectors = array_column($area->sectors, 'nome', 'id');
 
-        asort($units);
         asort($departments);
         asort($areas);
         asort($sectors);
 
         $data = [
-            'unit' => form_dropdown('', ['' => 'selecione...'] + $units, $unit->id),
             'department' => form_dropdown('', ['' => 'selecione...'] + $departments, $department->id),
             'area' => form_dropdown('', ['' => 'selecione...'] + $areas, $area->id),
             'sector' => form_dropdown('', ['' => 'selecione...'] + $sectors, $sector->id),
@@ -98,26 +82,39 @@ class Users extends BaseController
 
     public function list(): bool|string
     {
-        $qb = (new UserModel)->builder()
-            ->select('a.id, a.nome, b.nome AS unit, c.nome AS department', false)
-            ->select('d.nome AS area, e.nome AS sector, a.status, a.nivel_acesso', false)
-            ->from('usuarios a')
+        $qb = db_connect()
+            ->table('usuarios a')
+            ->select('a.nome, b.nome AS unit, c.nome AS department', false)
+            ->select('d.nome AS area, e.nome AS sector, a.status, a.nivel_acesso, a.id', false)
+            ->select('a.id_unidade, a.id_depto, a.id_area, a.id_setor', false)
             ->join('empresa_unidades b', 'b.id = a.id_unidade', 'left')
             ->join('empresa_departamentos c', 'c.id = a.id_depto', 'left')
             ->join('empresa_areas d', 'd.id = a.id_area', 'left')
             ->join('empresa_setores e', 'e.id = a.id_setor', 'left')
             ->where('a.id_empresa', session('empresa'));
-        if ($groupId = $this->request->getPost('group')) {
-            $qb->where('a.id_grupo', $groupId);
-        }
+        $querySearch = $qb->groupBy('a.id')->get(reset: false)->getResultArray();
+        $units = array_filter(array_column($querySearch, 'unit', 'id_unidade'));
+        asort($units);
         if ($unitId = $this->request->getPost('unit')) {
-            $qb->where('b.id_unidade', $unitId);
+            $qb->where('a.id_unidade', $unitId);
+            $departments = array_filter(array_column($querySearch, 'department', 'id_depto'));
+            asort($departments);
+        } else {
+            $departments = [];
         }
         if ($departmentId = $this->request->getPost('department')) {
             $qb->where('a.id_depto', $departmentId);
+            $areas = array_filter(array_column($querySearch, 'area', 'id_area'));
+            asort($areas);
+        } else {
+            $areas = [];
         }
         if ($areaId = $this->request->getPost('aera')) {
             $qb->where('a.id_area', $areaId);
+            $sectors = array_filter(array_column($querySearch, 'sector', 'id_setor'));
+            asort($sectors);
+        } else {
+            $sectors = [];
         }
         if ($sectorId = $this->request->getPost('sector')) {
             $qb->where('a.id_setor', $sectorId);
@@ -129,7 +126,6 @@ class Users extends BaseController
         $levelAccess = UserAccessLevelEnum::labels();
         foreach ($output->data as $row) {
             $data[] = [
-                $row->id,
                 $row->nome,
                 $row->unit,
                 $row->department,
@@ -142,6 +138,10 @@ class Users extends BaseController
             ];
         }
         $output->data = $data;
+        $output->units = form_dropdown('', ['' => 'Todas'] + $units, $unitId);
+        $output->departments = form_dropdown('', ['' => 'Todos'] + $departments, $departmentId);
+        $output->areas = form_dropdown('', ['' => 'Todas'] + $areas, $areaId);
+        $output->sectors = form_dropdown('', ['' => 'Todos'] + $sectors, $sectorId);
         return json_encode($output);
     }
 
@@ -154,19 +154,16 @@ class Users extends BaseController
         }
         unset($user->senha);
 
-        $group = new CompanyGroup(['id' => $user->id_grupo]);
-        $unit = new CompanyUnit(['id' => $group->id ? $user->id_unidade : null]);
+        $unit = new CompanyUnit(['id' => $user->id_unidade]);
         $department = new CompanyDepartment(['id' => $unit->id ? $user->id_depto : null]);
         $area = new CompanyArea(['id' => $department->id ? $user->id_area : null]);
         $office = new CompanyOffice(['id' => $user->id_cargo]);
 
-        $units = array_column($group->units, 'nome', 'id');
         $departments = array_column($unit->departments, 'nome', 'id');
         $areas = array_column($department->areas, 'nome', 'id');
         $sectors = array_column($area->sectors, 'nome', 'id');
         $functions = array_column($office->functions, 'nome', 'id');
 
-        asort($units);
         asort($departments);
         asort($areas);
         asort($sectors);
@@ -178,7 +175,6 @@ class Users extends BaseController
             $cities += array_column($state->getCities(), 'municipio', 'cod_mun');
         }
         $user->dropdowns = [
-            'id_unidade' => form_dropdown('', $units, $user->id_unidade),
             'id_depto' => form_dropdown('', $departments, $user->id_depto),
             'id_area' => form_dropdown('', $areas, $user->id_area),
             'id_setor' => form_dropdown('', $sectors, $user->id_setor),
@@ -227,24 +223,20 @@ class Users extends BaseController
 
     public function filterStructures(): bool|string
     {
-        $group = new CompanyGroup(['id' => $this->request->getGet('group')]);
-        $unit = new CompanyUnit(['id' => $group->id ? $this->request->getGet('unit') : null]);
+        $unit = new CompanyUnit(['id' => $this->request->getGet('unit')]);
         $department = new CompanyDepartment(['id' => $unit->id ? $this->request->getGet('department') : null]);
         $area = new CompanyArea(['id' => $department->id ? $this->request->getGet('area') : null]);
         $sector = new CompanySector(['id' => $area->id ? $this->request->getGet('sector') : null]);
 
-        $units = array_column($group->units, 'nome', 'id');
         $departments = array_column($unit->departments, 'nome', 'id');
         $areas = array_column($department->areas, 'nome', 'id');
         $sectors = array_column($area->sectors, 'nome', 'id');
 
-        asort($units);
         asort($departments);
         asort($areas);
         asort($sectors);
 
         $data = [
-            'id_unidade' => form_dropdown('', ['' => 'selecione...'] + $units, $unit->id),
             'id_depto' => form_dropdown('', ['' => 'selecione...'] + $departments, $department->id),
             'id_area' => form_dropdown('', ['' => 'selecione...'] + $areas, $area->id),
             'id_setor' => form_dropdown('', ['' => 'selecione...'] + $sectors, $sector->id),
@@ -288,7 +280,8 @@ class Users extends BaseController
     public function update($id): ResponseInterface
     {
         $data = new User($this->request->getRawInput());
-        var_dump($data->telefones);exit;
+        var_dump($data->telefones);
+        exit;
         $model = new UserModel;
         $model->setValidationRule('cpf', 'required|valid_cpf');
         if (strlen($data->senha) > 0) {
