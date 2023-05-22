@@ -11,10 +11,6 @@ return [
         'icon' => 'institution',
         'children' => [
             [
-                'title' => 'Estrutur de Grupos',
-                'url' => 'estrutura-empresarial',
-            ],
-            [
                 'title' => 'Estrutura de Unidades/Departamental',
                 'url' => 'estrutura-departamental',
             ],
@@ -36,7 +32,7 @@ return [
                 'title' => 'Estrutura de Comitês',
                 'children' => [
                     [
-                        'title' => 'Comitës e Membros',
+                        'title' => 'Comitês e Membros',
                         'url' => 'comite/membros',
                     ],
                     [
@@ -149,10 +145,6 @@ return [
             [
                 'title' => 'Programas de Capacitação',
                 'url' => 'programas-de-capacitacao',
-            ],
-            [
-                'title' => 'Gestão Documental',
-                'url' => 'gestao-documental',
             ],
         ],
     ],

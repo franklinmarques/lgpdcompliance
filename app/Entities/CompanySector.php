@@ -9,7 +9,8 @@ use CodeIgniter\Entity\Entity;
  * @property int $id
  * @property int $id_area
  * @property string $nome
- * @property string|null $cnpj
+ * @property string|null $responsavel_compliance
+ * @property string|null $responsavel_seguranca
  * @property CompanyArea|CompanyArea[]|null $area
  */
 class CompanySector extends Entity
@@ -20,8 +21,8 @@ class CompanySector extends Entity
         'id' => 'int',
         'id_area' => 'int',
         'nome' => 'string',
-        'cnpj' => '?string',
-        'responsavel' => '?string',
+        'responsavel_compliance' => '?string',
+        'responsavel_seguranca' => '?string',
     ];
 
     public function getArea(): object|array|null

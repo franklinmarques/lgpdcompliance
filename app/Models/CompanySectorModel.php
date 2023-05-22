@@ -16,7 +16,10 @@ class CompanySectorModel extends Model
     protected $useSoftDeletes = false;
     protected $protectFields = true;
     protected $allowedFields = [
-        'id', 'id_area', 'nome', 'cnpj', 'responsavel'
+        'id_area',
+        'nome',
+        'responsavel_compliance',
+        'responsavel_seguranca',
     ];
 
     // Dates
@@ -30,8 +33,8 @@ class CompanySectorModel extends Model
     protected $validationRules = [
         'id_area' => 'required|max_length[11]',
         'nome' => 'required|max_length[255]',
-        'cnpj' => 'permit_empty|max_length[21]',
-        'responsavel' => 'permit_empty|max_length[255]',
+        'responsavel_compliance' => 'permit_empty|max_length[255]',
+        'responsavel_seguranca' => 'permit_empty|max_length[255]',
     ];
     protected $validationMessages = [];
     protected $skipValidation = false;

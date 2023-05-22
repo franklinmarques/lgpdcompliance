@@ -6,6 +6,7 @@ class MenuBuilder
 {
     private array $menu;
     private bool $activeUrl = false;
+    private string $activeTitle = '404';
     public readonly string $activeIcon;
     private string $data;
 
@@ -20,6 +21,7 @@ class MenuBuilder
         foreach ($this->menu as $item) {
             $data .= $this->setItem($item);
             if ($this->activeUrl and array_key_exists('icon', $item)) {
+                //$this->activeTitle = $item['title'];
                 $this->activeIcon = "fa fa-{$item['icon']}";
             }
             $this->activeUrl = false;
@@ -30,6 +32,11 @@ class MenuBuilder
     public function __toString(): string
     {
         return $this->data;
+    }
+
+    public function getTitle()
+    {
+        return $this->activeTitle;
     }
 
     private function setItem($item, $subLevel = false): string
@@ -44,6 +51,9 @@ class MenuBuilder
         if ($url == current_url()) {
             $isActive = ' class="active"';
             $this->activeUrl = true;
+            if (empty($this->activeTitle)) {
+                $this->activeTitle = $item['title'];
+            }
         }
         return '<li' . $isActive . '>
                     <a href="' . $url . '">

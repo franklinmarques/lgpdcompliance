@@ -3,15 +3,14 @@
 namespace App\Entities;
 
 use App\Models\CompanyDepartmentModel;
-use App\Models\CompanyGroupModel;
 use CodeIgniter\Entity\Entity;
 
 /**
  * @property int $id
- * @property int $id_grupo
+ * @property int $id_empresa
  * @property string $nome
- * @property string|null $responsavel
- * @property CompanyGroup|CompanyGroup[]|null $group
+ * @property string|null $responsavel_compliance
+ * @property string|null $responsavel_seguranca
  * @property CompanyDepartment[] $departments
  */
 class CompanyUnit extends Entity
@@ -20,15 +19,11 @@ class CompanyUnit extends Entity
     protected $dates = ['created_at', 'updated_at', 'deleted_at'];
     protected $casts = [
         'id' => 'int',
-        'id_grupo' => 'int',
+        'id_empresa' => 'int',
         'nome' => 'string',
-        'responsavel' => '?string',
+        'responsavel_compliance' => '?string',
+        'responsavel_seguranca' => '?string',
     ];
-
-    public function getGroup(): object|array|null
-    {
-        return $this->id_grupo ? (new CompanyGroupModel)->find($this->id_grupo) : null;
-    }
 
     public function getDepartments(): array
     {

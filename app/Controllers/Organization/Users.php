@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Controllers;
+namespace App\Controllers\Organization;
 
+use App\Controllers\BaseController;
 use App\Entities\CompanyArea;
 use App\Entities\CompanyDepartment;
 use App\Entities\CompanyFunction;
@@ -65,7 +66,7 @@ class Users extends BaseController
             'bankAccountTypes' => ['' => 'selecione...'] + UserBankAccountTypeEnum::labels(),
             'bankAccountPersons' => ['' => 'selecione...'] + UserPersonKindEnum::labels(),
         ];
-        return view('users', $data);
+        return view('organization/users', $data);
     }
 
     public function updateFilters(): bool|string

@@ -18,7 +18,6 @@
             </span>
     </header>
     <div class="card-body">
-        <h5 class="card-title text-center">Mapa de controle e tratamento de ameaças</h5>
         <div class="row align-items-center my-4">
             <div class="col-auto">
                 <button id="new_map" onclick="addMap()" class="btn btn-primary">
@@ -272,8 +271,8 @@
         },
         columnDefs: [
             {
-                width: '25%',
-                targets: [0, 1, 2, 4]
+                width: '20%',
+                targets: [0, 1, 2, 4, 6]
             },
             {
                 visible: false,
@@ -281,10 +280,12 @@
             },
             {
                 className: 'text-center',
-                targets: [5]
+                width: '1%',
+                targets: [3, 5]
             },
             {
                 className: 'text-nowrap',
+                width: '1%',
                 targets: [-1],
                 orderable: false,
                 searchable: false

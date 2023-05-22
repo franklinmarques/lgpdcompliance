@@ -109,7 +109,7 @@ class BusinessGroup extends BaseController
     public function editUnit($id): bool|string
     {
         $area = (new CompanyUnitModel)->select('id, id_grupo, nome')->find($id);
-        $area->groups = $this->getGroups($area->id_grupo);
+        $area->groups = [];//$this->getGroups($area->id_grupo);
         return json_encode($area);
     }
 

@@ -10,7 +10,8 @@ use CodeIgniter\Entity\Entity;
  * @property int $id
  * @property int $id_departamento
  * @property string $nome
- * @property string|null $responsavel
+ * @property string|null $responsavel_compliance
+ * @property string|null $responsavel_seguranca
  * @property CompanyDepartment|CompanyDepartment[]|null $department
  * @property CompanySector[] $sectors
  */
@@ -22,7 +23,8 @@ class CompanyArea extends Entity
         'id' => 'int',
         'id_departamento' => 'int',
         'nome' => 'string',
-        'responsavel' => '?string',
+        'responsavel_compliance' => '?string',
+        'responsavel_seguranca' => '?string',
     ];
 
     public function getDepartment(): object|array|null

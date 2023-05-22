@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controllers\ScopeManagement;
+namespace App\Controllers\Organization;
 
 use App\Controllers\BaseController;
 use App\Entities\CompanyFunction;
@@ -15,7 +15,7 @@ use App\Models\CompanyUnitModel;
 use CodeIgniter\HTTP\ResponseInterface;
 use ReflectionException;
 
-class FunctionalStructure extends BaseController
+class Functions extends BaseController
 {
     public function index(): string
     {
@@ -36,7 +36,7 @@ class FunctionalStructure extends BaseController
             'areas' => ['' => 'Todas'],
             'offices' => $offices
         ];
-        return view('scope_management/functional_structure', $data);
+        return view('organization/functions', $data);
     }
 
     public function updateFilters(): bool|string

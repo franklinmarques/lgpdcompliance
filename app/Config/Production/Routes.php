@@ -26,6 +26,7 @@ require APPPATH . 'Routes/Client.php';
 require APPPATH . 'Routes/Committee.php';
 require APPPATH . 'Routes/ComplianceManagement.php';
 require APPPATH . 'Routes/Company.php';
+require APPPATH . 'Routes/Organization.php';
 require APPPATH . 'Routes/ScopeManagement.php';
 require APPPATH . 'Routes/Employee.php';
 require APPPATH . 'Routes/Recruitment.php';

@@ -31,23 +31,6 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
         $routes->post('ajax-delete', 'JobDescriptor::ajaxDelete');
     });
 
-    $routes->group('usuarios', static function ($routes) {
-        $routes->get('/', 'Users::index', ['as' => 'users']);
-        $routes->get('novo', 'Users::new', ['as' => 'users.new']);
-        $routes->get('endereco-completo', 'Users::getFullAddress', ['as' => 'users.full_address']);
-        $routes->get('cidades', 'Users::getCities', ['as' => 'users.cities']);
-        $routes->get('filtrar-estruturas', 'Users::filterStructures', ['as' => 'users.filter_structures']);
-        $routes->get('filtrar-cargo-funcao', 'Users::filterFunctions', ['as' => 'users.filter_functions']);
-        $routes->get('editar/(:num)', 'Users::edit/$1', ['as' => 'users.edit']);
-        $routes->post('/', 'Users::create', ['as' => 'users.create']);
-        $routes->put('(:num)', 'Users::update/$1', ['as' => 'users.update']);
-        $routes->group('api', static function ($routes) {
-            $routes->get('usuarios/atualizar-filtro', 'Users::updateFilters', ['as' => 'users.update_filters']);
-            $routes->post('listar', 'Users::list', ['as' => 'users.list']);
-            $routes->delete('(:num)', 'Users::delete/$1', ['as' => 'users.delete']);
-        });
-    });
-
     $routes->group('funcionarios', static function ($routes) {
         $routes->get('novo', 'Home::index');
         $routes->get('gerenciar', 'Home::index');

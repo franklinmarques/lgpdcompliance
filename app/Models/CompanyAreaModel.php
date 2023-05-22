@@ -16,7 +16,10 @@ class CompanyAreaModel extends Model
     protected $useSoftDeletes = false;
     protected $protectFields = true;
     protected $allowedFields = [
-        'id', 'id_departamento', 'nome', 'responsavel'
+        'id_departamento',
+        'nome',
+        'responsavel_compliance',
+        'responsavel_seguranca',
     ];
 
     // Dates
@@ -30,7 +33,8 @@ class CompanyAreaModel extends Model
     protected $validationRules = [
         'id_departamento' => 'required|max_length[11]',
         'nome' => 'required|max_length[255]',
-        'responsavel' => 'permit_empty|max_length[255]',
+        'responsavel_compliance' => 'permit_empty|max_length[255]',
+        'responsavel_seguranca' => 'permit_empty|max_length[255]',
     ];
     protected $validationMessages = [];
     protected $skipValidation = false;
