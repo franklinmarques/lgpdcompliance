@@ -19,23 +19,13 @@ class Departments extends BaseController
 {
     public function index(): string
     {
-        $unit = (new CompanyUnitModel)
-            ->where('id_empresa', session('empresa'))
-            ->orderBy('nome')->findAll();
-        $unit = ['' => 'Todas'] + array_column($unit, 'nome', 'id');
-        $data = [
-            'groups' => $unit,
-            'departments' => ['' => 'Todos'],
-            'areas' => ['' => 'Todas'],
-            'sectors' => ['' => 'Todos'],
-        ];
-        return view('organization/departments', $data);
+        return view('organization/departments');
     }
 
     public function list(): bool|string
     {
         $unitId = $this->request->getPost('unit_id');
-        $departmentId = $this->request->getPost('deprtment_id');
+        $departmentId = $this->request->getPost('department_id');
         $qb = db_connect()
             ->table('empresa_unidades a')
             ->select('a.nome AS unidade, a.id AS id_unidade', false)
@@ -59,7 +49,7 @@ class Departments extends BaseController
             if ($row->id_departamento) {
                 $btnDepartment = '<button class="btn btn-sm btn-primary" onclick="editDepartment(\'' . url_to('organization_departments.edit_department', (int)$row->id_departamento) . '\')" title="Editar departamento"><i class="fa fa-pencil"></i></button>
                                   <button class="btn btn-sm btn-danger" onclick="deleteDepartment(\'' . url_to('organization_departments.delete_department', (int)$row->id_departamento) . '\',\'' . $row->departamento . '\')" title="Excluir departamento"><i class="fa fa-trash"></i></button>
-                                  <button class="btn btn-sm btn-primary" onclick="addArea(\'' . $row->id_departamento . '\')" title="Nova área"><i class="fa fa-plus"></i> Área</button>';
+                                  <button class="btn btn-sm btn-primary" onclick="addArea(\'' . url_to('organization_departments.new_area', (int)$row->id_departamento) . '\')" title="Nova área"><i class="fa fa-plus"></i> Área</button>';
             } else {
                 $btnDepartment = '<button class="btn btn-sm btn-primary" disabled title="Editar departamento"><i class="fa fa-pencil"></i></button>
                                   <button class="btn btn-sm btn-danger" disabled title="Excluir departamento"><i class="fa fa-trash"></i></button>
@@ -68,7 +58,7 @@ class Departments extends BaseController
             if ($row->id_area) {
                 $btnArea = '<button class="btn btn-sm btn-primary" onclick="editArea(\'' . url_to('organization_departments.edit_area', (int)$row->id_area) . '\')" title="Editar área"><i class="fa fa-pencil"></i></button>
                             <button class="btn btn-sm btn-danger" onclick="deleteArea(\'' . url_to('organization_departments.delete_area', (int)$row->id_area) . '\',\'' . $row->area . '\')" title="Excluir área"><i class="fa fa-trash"></i></button>
-                            <button class="btn btn-sm btn-primary" onclick="addSector(\'' . $row->id_area . '\')" title="Novo setor"><i class="fa fa-plus"></i> Setor</button>';
+                            <button class="btn btn-sm btn-primary" onclick="addSector(\'' . url_to('organization_departments.new_sector', (int)$row->id_area) . '\')" title="Novo setor"><i class="fa fa-plus"></i> Setor</button>';
             } else {
                 $btnArea = '<button class="btn btn-sm btn-primary" disabled title="Editar área"><i class="fa fa-pencil"></i></button>
                             <button class="btn btn-sm btn-danger" disabled title="Excluir área"><i class="fa fa-trash"></i></button>
@@ -84,7 +74,8 @@ class Departments extends BaseController
             $data[] = [
                 $row->unidade,
                 '<button class="btn btn-sm btn-primary" onclick="editUnit(\'' . url_to('organization_departments.edit_unit', (int)$row->id_unidade) . '\')" title="Editar unidade"><i class="fa fa-pencil"></i></button>
-                 <button class="btn btn-sm btn-danger" onclick="deleteUnit(\'' . url_to('organization_departments.delete_unit', (int)$row->id_unidade) . '\',\'' . $row->unidade . '\')" title="Excluir unidade"><i class="fa fa-trash"></i></button>',
+                 <button class="btn btn-sm btn-danger" onclick="deleteUnit(\'' . url_to('organization_departments.delete_unit', (int)$row->id_unidade) . '\',\'' . $row->unidade . '\')" title="Excluir unidade"><i class="fa fa-trash"></i></button>
+                 <button class="btn btn-sm btn-primary" onclick="addDepartment(\'' . url_to('organization_departments.new_department', (int)$row->id_unidade) . '\')" title="Novo departamento"><i class="fa fa-plus"></i> Departamento</button>',
                 $row->departamento,
                 $btnDepartment,
                 $row->area,
@@ -107,27 +98,88 @@ class Departments extends BaseController
         return json_encode($output);
     }
 
+    public function newDepartment($id): ResponseInterface|false|string
+    {
+        $unit = (new CompanyUnitModel)->find($id);
+        if (empty($unit)) {
+            return $this->response->setJSON('Unidade de origem não encontrada')->setStatusCode(400);
+        }
+        $data = [
+            'id_unidade' => $unit->id,
+            'nome_unidade' => $unit->nome,
+        ];
+        return json_encode($data);
+    }
+
+    public function newArea($id): ResponseInterface|false|string
+    {
+        $department = (new CompanyDepartmentModel)->find($id);
+        if (empty($department)) {
+            return $this->response->setJSON('Departamento de origem não encontrado')->setStatusCode(400);
+        }
+        $data = [
+            'id_departamento' => $department->id,
+            'nome_departamento' => $department->nome,
+            'nome_unidade' => $department->unit->nome,
+        ];
+        return json_encode($data);
+    }
+
+    public function newSector($id): ResponseInterface|false|string
+    {
+        $area = (new CompanyAreaModel)->find($id);
+        if (empty($area)) {
+            return $this->response->setJSON('Área de origem não encontrada')->setStatusCode(400);
+        }
+        $department = $area->department;
+        $data = [
+            'id_area' => $area->id,
+            'nome_area' => $area->nome,
+            'nome_departamento' => $department->nome,
+            'nome_unidade' => $department->unit->nome,
+        ];
+        return json_encode($data);
+    }
+
     public function editUnit($id): bool|string
     {
         $department = (new CompanyUnitModel)->find($id);
         return json_encode($department);
     }
 
-    public function editDepartment($id): bool|string
+    public function editDepartment($id): ResponseInterface|false|string
     {
         $department = (new CompanyDepartmentModel)->find($id);
+        if (empty($department)) {
+            return $this->response->setJSON('Departamento não encontrado')->setStatusCode(400);
+        }
+        $department->nome_unidade = $department->unit->nome;
         return json_encode($department);
     }
 
-    public function editArea($id): bool|string
+    public function editArea($id): ResponseInterface|false|string
     {
         $area = (new CompanyAreaModel)->find($id);
+        if (empty($area)) {
+            return $this->response->setJSON('Área não encontrada')->setStatusCode(400);
+        }
+        $department = $area->department;
+        $area->nome_departamento = $department->nome;
+        $area->nome_unidade = $department->unit->nome;
         return json_encode($area);
     }
 
-    public function editSector($id): bool|string
+    public function editSector($id): ResponseInterface|false|string
     {
         $sector = (new CompanySectorModel)->find($id);
+        if (empty($sector)) {
+            return $this->response->setJSON('Setor não encontrado')->setStatusCode(400);
+        }
+        $area = $sector->area;
+        $department = $area->department;
+        $sector->nome_area = $area->nome;
+        $sector->nome_departamento = $department->nome;
+        $sector->nome_unidade = $department->unit->nome;
         return json_encode($sector);
     }
 
@@ -137,6 +189,7 @@ class Departments extends BaseController
     public function createUnit(): ResponseInterface
     {
         $data = new CompanyUnit($this->request->getPost());
+        $data->id_empresa = session('empresa');
         $model = new CompanyUnitModel;
         if (!$model->insert($data)) {
             return $this->response->setJSON($model->errors())->setStatusCode(422);

@@ -1,13 +1,3 @@
-<?php
-/**
- * @var array $groups
- * @var array $units
- * @var array $departments
- * @var array $areas
- * @var array $offices
- */
-?>
-
 <?= $this->extend('layout/default') ?>
 
 <?= $this->section('content') ?>
@@ -20,19 +10,18 @@
             </span>
     </header>
     <div class="card-body">
-        <h5 class="card-title text-center">Gerenciar cargos e funções</h5>
         <div class="tab-pane show active" id="nav_office" role="tabpanel" aria-labelledby="nav_office-tab"
              tabindex="0">
             <div class="row-cols-auto mt-4 mb-3">
                 <button id="new_office" class="btn btn-primary" onclick="addOffice()"><i
-                        class="fa fa-plus"></i> Novo cargo
+                            class="fa fa-plus"></i> Cargo
                 </button>
             </div>
             <table id="table_office" class="table table-bordered table-sm mt-5 w-100">
                 <thead>
                 <tr class="mt-3">
-                    <th colspan="2">Cargo</th>
-                    <th colspan="2">Função</th>
+                    <th colspan="2" class="text-center">Cargo</th>
+                    <th colspan="2" class="text-center">Função</th>
                 </tr>
                 <tr>
                     <th>Nome</th>
@@ -87,15 +76,17 @@
             </div>
             <div class="modal-body">
                 <form action="#" id="form_function" class="row">
-                    <input type="hidden" name="id">
-                    <div class="col-12 mb-3">
-                        <label for="function_office" class="form-label">Cargo <i class="text-danger">*</i></label>
-                        <?= form_dropdown('id_cargo', ['' => 'selecione...'] + $offices, '', 'id="function_office" class="form-select"') ?>
-                        <div class="invalid-feedback"></div>
+                    <input type="hidden" name="id_cargo">
+                    <div class="row">
+                        <label for="function_office_name" class="col-auto col-form-label">Cargo:</label>
+                        <div class="col g-0">
+                            <input id="function_office_name" name="nome_cargo" readonly class="form-control-plaintext">
+                        </div>
                     </div>
+                    <hr class="my-3">
                     <div class="col-12 mb-3">
                         <label for="function_name" class="form-label">Nome da função <i
-                                class="text-danger">*</i></label>
+                                    class="text-danger">*</i></label>
                         <input type="text" class="form-control" name="nome" id="function_name">
                         <div class="invalid-feedback"></div>
                     </div>
@@ -129,7 +120,7 @@
     const modalFunction = new bootstrap.Modal(document.getElementById('modal_function'));
 
     const tableOffice = new DataTable('#table_office', {
-        info: true,
+        info: false,
         processing: true,
         serverSide: true,
         order: [],
@@ -138,7 +129,7 @@
         searching: false,
         paging: false,
         ajax: {
-            url: '<?= url_to('functional_structure.list') ?>',
+            url: '<?= url_to('organization_functions.list') ?>',
             type: 'POST'
         },
         rowsGroup: [1, 0, 3, 2],
@@ -156,64 +147,56 @@
         ]
     });
 
-
     function addOffice() {
         save_method = 'add';
         $('#form_office')[0].reset();
         $('#form_office [name="id"]').val('');
-        $('#form_office').find('input, select, textarea').removeClass('is-invalid');
-        $('#form_office').find('div.invalid-feedback').html('');
+        clearErrors('#form_office');
         $('.form-group').removeClass('has-error');
         $('.help-block').empty();
         modalOffice.show();
-        $('#modal_office .modal-title').text('Adicionar novo cargo');
+        $('#modal_office .modal-title').text('Novo cargo');
         $('#modal_office .combo_nivel1').hide();
     }
 
-
-    function addFunction(officeId) {
+    function addFunction(url) {
         $.ajax({
-            url: '<?= url_to('functional_structure.new_function') ?>',
+            url: url,
             type: 'GET',
             dataType: 'json',
-            data: {
-                office_id: officeId
-            },
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'add';
                 $('#form_function')[0].reset();
                 $('#form_function [name="id"]').val('');
-                $('#function_office').val(officeId);
-                $('#form_function').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_function').find('div.invalid-feedback').html('');
-                $('#form_function.form-group').removeClass('has-error');
+                clearErrors('#form_function');
+                $('#form_function .form-group').removeClass('has-error');
                 $('#form_function .help-block').empty();
-                $('#modal_function .combo_nivel1').hide();
-                $('#modal_function .modal-title').text('Adicionar nova função');
             },
-            success: function (json) {
-                $('#function_office').html($(json.offices).html());
+            success: json => {
+                $.each(json, (key, value) => {
+                    $('#form_function [name="' + key + '"]').val(value);
+                });
+                officeId = json.id_cargo;
+                $('#modal_function .modal-title').text('Nova função');
                 modalFunction.show();
             }
         });
     }
-
 
     function editOffice(url) {
         $.ajax({
             url: url,
             type: 'GET',
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'update';
                 $('#form_office')[0].reset();
-                $('#form_office').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_office').find('div.invalid-feedback').html('');
+                clearErrors('#form_office');
                 $('#form_office.form-group').removeClass('has-error');
                 $('#form_office .help-block').empty();
             },
-            success: function (json) {
-                $.each(json, function (key, value) {
+            success: json => {
+                $.each(json, (key, value) => {
                     $('#form_office [name="' + key + '"]').val(value);
                 });
                 officeId = json.id;
@@ -223,22 +206,20 @@
         });
     }
 
-
     function editFunction(url) {
         $.ajax({
             url: url,
             type: 'GET',
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'update';
                 $('#form_function')[0].reset();
-                $('#form_function').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_function').find('div.invalid-feedback').html('');
+                clearErrors('#form_function');
                 $('#form_function.form-group').removeClass('has-error');
                 $('#form_function .help-block').empty();
             },
-            success: function (json) {
-                $.each(json, function (key, value) {
+            success: json => {
+                $.each(json, (key, value) => {
                     $('#form_function [name="' + key + '"]').val(value);
                 });
                 $('#function_office').html($(json.offices).html());
@@ -249,15 +230,14 @@
         });
     }
 
-
     function saveOffice() {
         let url;
         let type;
         if (save_method === 'add') {
-            url = '<?= url_to('functional_structure.create_office') ?>'
+            url = '<?= url_to('organization_functions.create_office') ?>'
             type = 'POST';
         } else {
-            url = ('<?= url_to('functional_structure.update_office', 0) ?>').replace('0', officeId);
+            url = ('<?= url_to('organization_functions.update_office', 0) ?>').replace('0', officeId);
             type = 'PUT';
         }
         $.ajax({
@@ -265,38 +245,31 @@
             type: type,
             data: $('#form_office').serialize(),
             dataType: 'json',
-            beforeSend: function () {
-                $('#form_office').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_office').find('div.invalid-feedback').html('');
+            beforeSend: () => {
+                clearErrors('#form_office');
                 $('#btnSaveOffice').text('Salvando...').attr('disabled', true);
             },
-            success: function () {
+            success: () => {
                 modalOffice.hide();
                 tableOffice.draw();
             },
-            error: function (event) {
-                if (event.status === 422) {
-                    Object.entries(event.responseJSON).forEach(([field, message]) => {
-                        $('#form_office').find('[name="' + field + '"]').addClass('is-invalid');
-                        $('#form_office').find('[name="' + field + '"] + div.invalid-feedback').html(message);
-                    });
-                }
+            error: event => {
+                showErrors('#form_office', event);
             },
-            complete: function () {
+            complete: () => {
                 $('#btnSaveOffice').text('Salvar').attr('disabled', false);
             }
         });
     }
 
-
     function saveFunction() {
         let url;
         let type;
         if (save_method === 'add') {
-            url = '<?= url_to('functional_structure.create_function') ?>'
+            url = '<?= url_to('organization_functions.create_function') ?>'
             type = 'POST';
         } else {
-            url = ('<?= url_to('functional_structure.update_function', 0) ?>').replace('0', functionId);
+            url = ('<?= url_to('organization_functions.update_function', 0) ?>').replace('0', functionId);
             type = 'PUT';
         }
         $.ajax({
@@ -304,29 +277,22 @@
             type: type,
             data: $('#form_function').serialize(),
             dataType: 'json',
-            beforeSend: function () {
-                $('#form_function').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_function').find('div.invalid-feedback').html('');
+            beforeSend: () => {
+                clearErrors('#form_function');
                 $('#btnSaveFunction').text('Salvando...').attr('disabled', true);
             },
-            success: function () {
+            success: () => {
                 modalFunction.hide();
                 tableOffice.draw();
             },
-            error: function (event) {
-                if (event.status === 422) {
-                    Object.entries(event.responseJSON).forEach(([field, message]) => {
-                        $('#form_function').find('[name="' + field + '"]').addClass('is-invalid');
-                        $('#form_function').find('[name="' + field + '"] + div.invalid-feedback').html(message);
-                    });
-                }
+            error: event => {
+                showErrors('#form_function', event);
             },
-            complete: function () {
+            complete: () => {
                 $('#btnSaveFunction').text('Salvar').attr('disabled', false);
             }
         });
     }
-
 
     function deleteOffice(url, label) {
         confirmDeletion('Deseja remover o cargo "' + label + '"?', () => {
@@ -334,13 +300,12 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: function () {
+                success: () => {
                     tableOffice.draw();
                 }
             });
         })
     }
-
 
     function deleteFunction(url, label) {
         confirmDeletion('Deseja remover a função "' + label + '"?', () => {
@@ -348,7 +313,7 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: function () {
+                success: () => {
                     tableOffice.draw();
                 }
             });

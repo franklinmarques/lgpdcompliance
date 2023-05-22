@@ -10,10 +10,10 @@
         </span>
     </header>
     <div class="card-body">
-        <div class="row align-items-center my-4">
+        <div class="row align-items-end mb-5">
             <div class="col-auto">
                 <button id="new_map" onclick="addUnit()" class="btn btn-primary">
-                    <i class="fa fa-plus"></i> Nova unidade
+                    <i class="fa fa-plus"></i> Unidade
                 </button>
             </div>
             <div class="col-4">
@@ -36,8 +36,10 @@
                 <label class="form-check-label" for="search_standard_description">Ref. gestão de ameaça?</label>
             </div>
             <div class="form-check form-check-inline">
-                <input class="form-check-input toggle-vis" id="search_standard_mandatory_classification" type="checkbox" value="5">
-                <label class="form-check-label" for="search_standard_mandatory_classification">Aplicada gestão de ameaças?</label>
+                <input class="form-check-input toggle-vis" id="search_standard_mandatory_classification" type="checkbox"
+                       value="5">
+                <label class="form-check-label" for="search_standard_mandatory_classification">Aplicada gestão de
+                    ameaças?</label>
             </div>
             <div class="form-check form-check-inline">
                 <input class="form-check-input toggle-vis" id="search_legislative_norm" type="checkbox" value="6">
@@ -73,24 +75,26 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header text-center">
-                <h4 class="modal-title w-100">Adicionar unidade</h4>
+                <h4 class="modal-title w-100">Nova unidade</h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <form action="#" id="form_unit" class="row">
                     <div class="col mb-3">
-                        <label for="unit_name" class="form-label">Nome</label>
+                        <label for="unit_name" class="form-label">Nome <i class="text-danger">*</i></label>
                         <input id="unit_name" name="nome" type="text" class="form-control">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
                         <label for="unit_responsible_compliance" class="form-label">Responsável compliance</label>
-                        <input id="unit_responsible_compliance" name="responsavel_compliance" type="text" class="form-control">
+                        <input id="unit_responsible_compliance" name="responsavel_compliance" type="text"
+                               class="form-control">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
                         <label for="unit_responsible_security" class="form-label">Responsável segurança</label>
-                        <input id="unit_responsible_security" name="responsavel_seguranca" type="text" class="form-control">
+                        <input id="unit_responsible_security" name="responsavel_seguranca" type="text"
+                               class="form-control">
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>
@@ -108,25 +112,36 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header text-center">
-                <h4 class="modal-title w-100">Adicionar departamento</h4>
+                <h4 class="modal-title w-100">Novo departamento</h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <form action="#" id="form_department" class="row">
                     <input type="hidden" name="id_unidade">
+                    <div class="row">
+                        <label for="department_unit_name" class="col-auto col-form-label">Unidade:</label>
+                        <div class="col g-0">
+                            <input id="department_unit_name" name="nome_unidade" readonly
+                                   class="form-control-plaintext">
+                        </div>
+                    </div>
+                    <hr class="my-3">
                     <div class="col mb-3">
-                        <label for="department_name" class="form-label">Nome</label>
+                        <label for="department_name" class="form-label">Nome do departamento <i
+                                    class="text-danger">*</i></label>
                         <input id="department_name" name="nome" type="text" class="form-control">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
                         <label for="department_responsible_compliance" class="form-label">Responsável compliance</label>
-                        <input id="department_responsible_compliance" name="responsavel_compliance" type="text" class="form-control">
+                        <input id="department_responsible_compliance" name="responsavel_compliance" type="text"
+                               class="form-control">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
                         <label for="department_responsible_security" class="form-label">Responsável segurança</label>
-                        <input id="department_responsible_security" name="responsavel_seguranca" type="text" class="form-control">
+                        <input id="department_responsible_security" name="responsavel_seguranca" type="text"
+                               class="form-control">
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>
@@ -150,19 +165,35 @@
             <div class="modal-body">
                 <form action="#" id="form_area" class="row">
                     <input type="hidden" name="id_departamento">
+                    <div class="row">
+                        <label for="area_unit_name" class="col-auto col-form-label">Unidade:</label>
+                        <div class="col g-0">
+                            <input id="area_unit_name" name="nome_unidade" readonly class="form-control-plaintext">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <label for="area_department_name" class="col-auto col-form-label">Departamento:</label>
+                        <div class="col g-0">
+                            <input id="area_department_name" name="nome_departamento" readonly
+                                   class="form-control-plaintext">
+                        </div>
+                    </div>
+                    <hr class="my-3">
                     <div class="col mb-3">
-                        <label for="area_name" class="form-label">Nome</label>
+                        <label for="area_name" class="form-label">Nome da área <i class="text-danger">*</i></label>
                         <input id="area_name" name="nome" type="text" class="form-control">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
                         <label for="area_responsible_compliance" class="form-label">Responsável compliance</label>
-                        <input id="area_responsible_compliance" name="responsavel_compliance" type="text" class="form-control">
+                        <input id="area_responsible_compliance" name="responsavel_compliance" type="text"
+                               class="form-control">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
                         <label for="area_responsible_security" class="form-label">Responsável segurança</label>
-                        <input id="area_responsible_security" name="responsavel_seguranca" type="text" class="form-control">
+                        <input id="area_responsible_security" name="responsavel_seguranca" type="text"
+                               class="form-control">
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>
@@ -185,19 +216,41 @@
             <div class="modal-body">
                 <form action="#" id="form_sector" class="row">
                     <input type="hidden" name="id_area">
+                    <div class="row">
+                        <label for="sector_unit_name" class="col-auto col-form-label">Unidade:</label>
+                        <div class="col g-0">
+                            <input id="sector_unit_name" name="nome_unidade" readonly class="form-control-plaintext">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <label for="sector_department_name" class="col-auto col-form-label">Departamento:</label>
+                        <div class="col g-0">
+                            <input id="sector_department_name" name="nome_departamento" readonly
+                                   class="form-control-plaintext">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <label for="sector_area_name" class="col-auto col-form-label">Área:</label>
+                        <div class="col g-0">
+                            <input id="sector_area_name" name="nome_area" readonly class="form-control-plaintext">
+                        </div>
+                    </div>
+                    <hr class="my-3">
                     <div class="col mb-3">
-                        <label for="sector_name" class="form-label">Nome</label>
+                        <label for="sector_name" class="form-label">Nome do setor <i class="text-danger">*</i></label>
                         <input id="sector_name" name="nome" type="text" class="form-control">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
                         <label for="sector_responsible_compliance" class="form-label">Responsável compliance</label>
-                        <input id="sector_responsible_compliance" name="responsavel_compliance" type="text" class="form-control">
+                        <input id="sector_responsible_compliance" name="responsavel_compliance" type="text"
+                               class="form-control">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
                         <label for="sector_responsible_security" class="form-label">Responsável segurança</label>
-                        <input id="sector_responsible_security" name="responsavel_seguranca" type="text" class="form-control">
+                        <input id="sector_responsible_security" name="responsavel_seguranca" type="text"
+                               class="form-control">
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>
@@ -273,46 +326,76 @@
         $('#modal_unit .combo_nivel1').hide();
     }
 
-    function addDepartment(id) {
-        unitId = id;
-        save_method = 'add';
-        $('#form_department')[0].reset();
-        $('#form_department [name="id"]').val('');
-        $('#form_department [name="id_unidade"]').val(unitId);
-        clearErrors('#form_department');
-        $('.form-group').removeClass('has-error');
-        $('.help-block').empty();
-        modalDepartment.show();
-        $('#modal_department .modal-title').text('Novo departamento');
-        $('#modal_department .combo_nivel1').hide();
+    function addDepartment(url) {
+        $.ajax({
+            url: url,
+            type: 'GET',
+            dataType: 'json',
+            beforeSend: () => {
+                save_method = 'add';
+                $('#form_department')[0].reset();
+                $('#form_department [name="id"]').val('');
+                clearErrors('#form_department');
+                $('#form_department .form-group').removeClass('has-error');
+                $('#form_department .help-block').empty();
+            },
+            success: json => {
+                $.each(json, (key, value) => {
+                    $('#form_department [name="' + key + '"]').val(value);
+                });
+                unitId = json.id_unidade;
+                $('#modal_department .modal-title').text('Novo departamento');
+                modalDepartment.show();
+            }
+        });
     }
 
-    function addArea(id) {
-        departmentId = id;
-        save_method = 'add';
-        $('#form_area')[0].reset();
-        $('#form_area [name="id"]').val('');
-        $('#form_area [name="id_departamento"]').val(departmentId);
-        clearErrors('#form_area');
-        $('#form_area .form-group').removeClass('has-error');
-        $('#form_area .help-block').empty();
-        modalArea.show();
-        $('#modal_area .modal-title').text('Nova área');
-        $('#modal_area .combo_nivel1').hide();
+    function addArea(url) {
+        $.ajax({
+            url: url,
+            type: 'GET',
+            dataType: 'json',
+            beforeSend: () => {
+                save_method = 'add';
+                $('#form_area')[0].reset();
+                $('#form_area [name="id"]').val('');
+                clearErrors('#form_area');
+                $('#form_area .form-group').removeClass('has-error');
+                $('#form_area .help-block').empty();
+            },
+            success: json => {
+                $.each(json, (key, value) => {
+                    $('#form_area [name="' + key + '"]').val(value);
+                });
+                departmentId = json.id_departamento;
+                $('#modal_area .modal-title').text('Nova área');
+                modalArea.show();
+            }
+        });
     }
 
-    function addSector(id) {
-        areaId = id;
-        save_method = 'add';
-        $('#form_sector')[0].reset();
-        $('#form_sector [name="id"]').val('');
-        $('#form_sector [name="id_area"]').val(areaId);
-        clearErrors('#form_sector');
-        $('#form_sector .form-group').removeClass('has-error');
-        $('#form_sector .help-block').empty();
-        modalSector.show();
-        $('#modal_sector .modal-title').text('Novo setor');
-        $('#modal_sector .combo_nivel1').hide();
+    function addSector(url) {
+        $.ajax({
+            url: url,
+            type: 'GET',
+            dataType: 'json',
+            beforeSend: () => {
+                save_method = 'add';
+                $('#form_sector')[0].reset();
+                $('#form_sector [name="id"]').val('');
+                clearErrors('#form_sector');
+                $('#form_sector .form-group').removeClass('has-error');
+                $('#form_sector .help-block').empty();
+            },
+            success: json => {
+                $.each(json, (key, value) => {
+                    $('#form_sector [name="' + key + '"]').val(value);
+                });
+                areaId = json.id_area;
+                $('#modal_sector .modal-title').text('Novo setor');
+                modalSector.show();
+            }
+        });
     }
 
     function editUnit(url) {
@@ -433,8 +516,12 @@
                 modalUnit.hide();
                 tableUnit.draw();
             },
-            error: event => { showErrors('#form_unit', event) },
-            complete: () => { $('#btnSaveUnit').text('Salvar').attr('disabled', false) }
+            error: event => {
+                showErrors('#form_unit', event)
+            },
+            complete: () => {
+                $('#btnSaveUnit').text('Salvar').attr('disabled', false)
+            }
         });
     }
 
@@ -461,8 +548,12 @@
                 modalDepartment.hide();
                 tableUnit.draw();
             },
-            error: event => { showErrors('#form_department', event) },
-            complete: () => { $('#btnSaveDepartment').text('Salvar').attr('disabled', false) }
+            error: event => {
+                showErrors('#form_department', event)
+            },
+            complete: () => {
+                $('#btnSaveDepartment').text('Salvar').attr('disabled', false)
+            }
         });
     }
 
@@ -489,8 +580,12 @@
                 modalArea.hide();
                 tableUnit.draw();
             },
-            error: event => { showErrors('#form_area', event) },
-            complete: () => { $('#btnSaveArea').text('Salvar').attr('disabled', false) }
+            error: event => {
+                showErrors('#form_area', event)
+            },
+            complete: () => {
+                $('#btnSaveArea').text('Salvar').attr('disabled', false)
+            }
         });
     }
 
@@ -517,8 +612,12 @@
                 modalSector.hide();
                 tableUnit.draw();
             },
-            error: event => { showErrors('#form_sector', event) },
-            complete: () => { $('#btnSaveSetor').text('Salvar').attr('disabled', false) }
+            error: event => {
+                showErrors('#form_sector', event)
+            },
+            complete: () => {
+                $('#btnSaveSetor').text('Salvar').attr('disabled', false)
+            }
         });
     }
 
@@ -528,7 +627,9 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: () => { tableUnit.draw() }
+                success: () => {
+                    tableUnit.draw();
+                }
             });
         })
     }
@@ -539,7 +640,9 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: () => { tableUnit.draw() }
+                success: () => {
+                    tableUnit.draw();
+                }
             });
         })
     }
@@ -550,7 +653,9 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: () => { tableUnit.draw() }
+                success: () => {
+                    tableUnit.draw();
+                }
             });
         })
     }
@@ -561,7 +666,9 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: () => { tableUnit.draw() }
+                success: () => {
+                    tableUnit.draw();
+                }
             });
         })
     }
