@@ -96,28 +96,28 @@ class Users extends BaseController
         $units = array_filter(array_column($querySearch, 'unit', 'id_unidade'));
         asort($units);
         if ($unitId = $this->request->getPost('unit')) {
-            $qb->where('a.id_unidade', $unitId);
+            $qb->where('b.id', $unitId);
             $departments = array_filter(array_column($querySearch, 'department', 'id_depto'));
             asort($departments);
         } else {
             $departments = [];
         }
         if ($departmentId = $this->request->getPost('department')) {
-            $qb->where('a.id_depto', $departmentId);
+            $qb->where('c.id', $departmentId);
             $areas = array_filter(array_column($querySearch, 'area', 'id_area'));
             asort($areas);
         } else {
             $areas = [];
         }
-        if ($areaId = $this->request->getPost('aera')) {
-            $qb->where('a.id_area', $areaId);
+        if ($areaId = $this->request->getPost('area')) {
+            $qb->where('d.id', $areaId);
             $sectors = array_filter(array_column($querySearch, 'sector', 'id_setor'));
             asort($sectors);
         } else {
             $sectors = [];
         }
         if ($sectorId = $this->request->getPost('sector')) {
-            $qb->where('a.id_setor', $sectorId);
+            $qb->where('e.id', $sectorId);
         }
         $sql = $qb->groupBy('a.id')->getCompiledSelect();
         $output = (new DataTables)->query($sql);
@@ -145,12 +145,11 @@ class Users extends BaseController
         return json_encode($output);
     }
 
-    public function edit(int $id): string
+    public function edit(int $id): ResponseInterface|false|string
     {
         $user = (new UserModel)->find($id);
-        if (is_null($user)) {
-            response()->setStatusCode(400);
-            return view('errors/html/error_400', ['message' => 'Usuário(a) não encontrado(a).']);
+        if (empty($user)) {
+            return $this->response->setJSON('Usuário(a) não encontrado(a)')->setStatusCode(400);
         }
         unset($user->senha);
 
@@ -159,9 +158,19 @@ class Users extends BaseController
         $area = new CompanyArea(['id' => $department->id ? $user->id_area : null]);
         $office = new CompanyOffice(['id' => $user->id_cargo]);
 
+        $units = (new CompanyUnitModel)
+            ->where('id_empresa', session('empresa'))
+            ->orderBy('nome')
+            ->findAll();
+        $units = array_column($units, 'nome', 'id');
         $departments = array_column($unit->departments, 'nome', 'id');
         $areas = array_column($department->areas, 'nome', 'id');
         $sectors = array_column($area->sectors, 'nome', 'id');
+        $offices = (new CompanyOfficeModel)
+            ->where('id_empresa', session('empresa'))
+            ->orderBy('nome')
+            ->findAll();
+        $offices = array_column($offices, 'nome', 'id');
         $functions = array_column($office->functions, 'nome', 'id');
 
         asort($departments);
@@ -175,15 +184,16 @@ class Users extends BaseController
             $cities += array_column($state->getCities(), 'municipio', 'cod_mun');
         }
         $user->dropdowns = [
-            'id_depto' => form_dropdown('', $departments, $user->id_depto),
-            'id_area' => form_dropdown('', $areas, $user->id_area),
-            'id_setor' => form_dropdown('', $sectors, $user->id_setor),
-            'id_funcao' => form_dropdown('', $functions, $user->id_funcao),
-            'id_cidade' => form_dropdown('', $cities, $user->id_cidade),
+            'id_unidade' => form_dropdown('', ['' => 'selecione...'] + $units, $user->id_unidade),
+            'id_depto' => form_dropdown('', ['' => 'selecione...'] + $departments, $user->id_depto),
+            'id_area' => form_dropdown('', ['' => 'selecione...'] + $areas, $user->id_area),
+            'id_setor' => form_dropdown('', ['' => 'selecione...'] + $sectors, $user->id_setor),
+            'id_cargo' => form_dropdown('', ['' => 'selecione...'] + $offices, $user->id_cargo),
+            'id_funcao' => form_dropdown('', ['' => 'selecione...'] + $functions, $user->id_funcao),
+            'id_cidade' => form_dropdown('', ['' => 'selecione...'] + $cities, $user->id_cidade),
         ];
         return json_encode($user);
     }
-
 
     public function getFullAddress()
     {

@@ -5,6 +5,12 @@ namespace App\Models;
 use App\Entities\FederativeUnit;
 use CodeIgniter\Model;
 
+/**
+ * @method FederativeUnit|FederativeUnit[]|array|null|object find($id = null);
+ * @method FederativeUnit[]|array findAll(int $limit = 0, int $offset = 0)
+ * @method FederativeUnit[]|array|null findColumn(string $columnName)
+ * @method FederativeUnit|array|null|object first()
+ */
 class FederativeUnitModel extends Model
 {
     protected $DBGroup = 'default';

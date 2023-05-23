@@ -5,6 +5,12 @@ namespace App\Models;
 use App\Entities\CompanyOffice;
 use CodeIgniter\Model;
 
+/**
+ * @method CompanyOffice|CompanyOffice[]|array|null|object find($id = null);
+ * @method CompanyOffice[]|array findAll(int $limit = 0, int $offset = 0)
+ * @method CompanyOffice[]|array|null findColumn(string $columnName)
+ * @method CompanyOffice|array|null|object first()
+ */
 class CompanyOfficeModel extends Model
 {
     protected $DBGroup = 'default';

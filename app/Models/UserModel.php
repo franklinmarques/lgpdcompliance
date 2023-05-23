@@ -6,6 +6,12 @@ use App\Entities\AuthEntityInterface;
 use App\Entities\User;
 use JetBrains\PhpStorm\ExpectedValues;
 
+/**
+ * @method User|User[]|array|null|object find($id = null);
+ * @method User[]|array findAll(int $limit = 0, int $offset = 0)
+ * @method User[]|array|null findColumn(string $columnName)
+ * @method User|array|null|object first()
+ */
 class UserModel extends AuthModel implements AuthModelInterface
 {
     protected $table = 'usuarios';

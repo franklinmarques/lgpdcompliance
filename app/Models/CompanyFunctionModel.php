@@ -5,6 +5,12 @@ namespace App\Models;
 use App\Entities\CompanyFunction;
 use CodeIgniter\Model;
 
+/**
+ * @method CompanyFunction|CompanyFunction[]|array|null|object find($id = null);
+ * @method CompanyFunction[]|array findAll(int $limit = 0, int $offset = 0)
+ * @method CompanyFunction[]|array|null findColumn(string $columnName)
+ * @method CompanyFunction|array|null|object first()
+ */
 class CompanyFunctionModel extends Model
 {
     protected $DBGroup = 'default';

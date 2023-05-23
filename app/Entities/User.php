@@ -12,7 +12,6 @@ use App\Enums\UserPersonKindEnum;
 use App\Enums\UserSplashScreenTypeEnum;
 use App\Enums\UserBondTypeEnum;
 use App\Libraries\Auth;
-use CodeIgniter\Entity\Entity;
 use CodeIgniter\I18n\Time;
 
 /**

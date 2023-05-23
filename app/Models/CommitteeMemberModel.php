@@ -5,6 +5,12 @@ namespace App\Models;
 use App\Entities\CommitteeMember;
 use CodeIgniter\Model;
 
+/**
+ * @method CommitteeMember|CommitteeMember[]|array|null|object find($id = null);
+ * @method CommitteeMember[]|array findAll(int $limit = 0, int $offset = 0)
+ * @method CommitteeMember[]|array|null findColumn(string $columnName)
+ * @method CommitteeMember|array|null|object first()
+ */
 class CommitteeMemberModel extends Model
 {
     protected $DBGroup = 'default';
