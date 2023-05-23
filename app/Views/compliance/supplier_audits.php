@@ -23,8 +23,8 @@
                 </button>
             </div>
             <div class="col-4">
-                <label for="search_client" class="form-label">Filtrar cliente</label>
-                <select id="search_client" name="cliente" class="form-select" onchange="tableAudit.draw()">
+                <label for="search_provider" class="form-label">Filtrar cliente</label>
+                <select id="search_provider" class="form-select" onchange="tableAudit.draw()">
                     <option value="">Todos</option>
                 </select>
             </div>
@@ -76,17 +76,20 @@
             <div class="modal-body">
                 <form action="#" id="form_audit" class="row">
                     <div class="col-12 col-sm-6 mb-3">
-                        <label for="provider_name" class="form-label">Nome do fornecedor <i class="text-danger">*</i></label>
+                        <label for="provider_name" class="form-label">Nome do fornecedor <i
+                                    class="text-danger">*</i></label>
                         <input id="provider_name" name="fornecedor" class="form-control" value="">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-6 mb-3">
-                        <label for="send_date" class="form-label">Data de envio da requisição de auditoria <i class="text-danger">*</i></label>
+                        <label for="send_date" class="form-label">Data de envio da requisição de auditoria <i
+                                    class="text-danger">*</i></label>
                         <input id="send_date" name="data_envio" class="form-control flatpickr text-center">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
-                        <label for="audit_identification" class="form-label">Identificação da auditoria <i class="text-danger">*</i></label>
+                        <label for="audit_identification" class="form-label">Identificação da auditoria <i
+                                    class="text-danger">*</i></label>
                         <input id="audit_identification" name="identificacao_auditoria" class="form-control" value="">
                         <div class="invalid-feedback"></div>
                     </div>
@@ -137,8 +140,10 @@
             <div class="modal-body">
                 <form action="#" id="form_details" class="row">
                     <div class="col-12 col-md-5 mb-3">
-                        <label for="response_receipt_date" class="form-label">Data de recebimento do questionário respondido</label>
-                        <input id="response_receipt_date" name="data_recebimento_resposta" class="form-control flatpickr text-center">
+                        <label for="response_receipt_date" class="form-label">Data de recebimento do questionário
+                            respondido</label>
+                        <input id="response_receipt_date" name="data_recebimento_resposta"
+                               class="form-control flatpickr text-center">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-5 mb-3">
@@ -148,7 +153,8 @@
                     </div>
                     <div class="col-12 mb-3">
                         <label for="opinion_questionnaire" class="form-label">Parecer sobre o questionário</label>
-                        <textarea id="opinion_questionnaire" name="parecer_questionario" class="form-control"></textarea>
+                        <textarea id="opinion_questionnaire" name="parecer_questionario"
+                                  class="form-control"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>
@@ -192,11 +198,11 @@
             url: '<?= url_to('supplier_audits.list') ?>',
             type: 'POST',
             data: d => {
-               d.client = $('#search_client').val();
-               return d;
+                d.provider = $('#search_provider').val();
+                return d;
             },
             dataSrc: json => {
-                $('#search_client').html($(json.clients).html());
+                $('#search_provider').html($(json.providers).html());
                 return json.data;
             }
         },
@@ -207,7 +213,7 @@
             },
             {
                 width: '30%',
-                targets: [0, 3, 4 , 5, 6, 7]
+                targets: [0, 3, 4, 5, 6, 7]
             },
             {
                 visible: false,
@@ -325,8 +331,12 @@
                 modalAudit.hide();
                 tableAudit.draw();
             },
-            error: event => { showErrors('#form_audit', event) },
-            complete: () => { $('#btnSaveAudit').text('Salvar').attr('disabled', false) }
+            error: event => {
+                showErrors('#form_audit', event);
+            },
+            complete: () => {
+                $('#btnSaveAudit').text('Salvar').attr('disabled', false);
+            }
         });
     }
 
@@ -344,8 +354,12 @@
                 modalDetails.hide();
                 tableAudit.draw();
             },
-            error: event => { showErrors('#form_details', event) },
-            complete: () => { $('#btnSaveDetails').text('Salvar').attr('disabled', false) }
+            error: event => {
+                showErrors('#form_details', event);
+            },
+            complete: () => {
+                $('#btnSaveDetails').text('Salvar').attr('disabled', false);
+            }
         });
     }
 
@@ -356,7 +370,9 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: () => { tableAudit.draw() }
+                success: () => {
+                    tableAudit.draw();
+                }
             });
         })
     }

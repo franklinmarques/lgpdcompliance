@@ -17,7 +17,7 @@
             </div>
             <div class="col-4">
                 <label for="search_client" class="form-label">Filtrar cliente</label>
-                <select id="search_client" name="cliente" class="form-select" onchange="tableAudit.draw()">
+                <select id="search_client" class="form-select" onchange="tableAudit.draw()">
                     <option value="">Todos</option>
                 </select>
             </div>
@@ -28,16 +28,20 @@
             </div>
             <div class="col">
                 <div class="form-check form-check-inline">
-                    <input class="form-check-input toggle-vis" id="toggle_vis_respondent_privacy" type="checkbox" value="7">
+                    <input class="form-check-input toggle-vis" id="toggle_vis_respondent_privacy" type="checkbox"
+                           value="7">
                     <label class="form-check-label" for="toggle_vis_respondent_privacy">Respondente privacidade</label>
                 </div>
                 <div class="form-check form-check-inline">
-                    <input class="form-check-input toggle-vis" id="toggle_vis_respondent_security" type="checkbox" value="8">
+                    <input class="form-check-input toggle-vis" id="toggle_vis_respondent_security" type="checkbox"
+                           value="8">
                     <label class="form-check-label" for="toggle_vis_respondent_security">Respondente segurança</label>
                 </div>
                 <div class="form-check form-check-inline">
-                    <input class="form-check-input toggle-vis" id="toggle_vis_other_respondent_areas" type="checkbox" value="9">
-                    <label class="form-check-label" for="toggle_vis_other_respondent_areas">Respondente outras áreas</label>
+                    <input class="form-check-input toggle-vis" id="toggle_vis_other_respondent_areas" type="checkbox"
+                           value="9">
+                    <label class="form-check-label" for="toggle_vis_other_respondent_areas">Respondente outras
+                        áreas</label>
                 </div>
             </div>
         </div>
@@ -80,17 +84,20 @@
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-3 mb-3">
-                        <label for="request_date" class="form-label">Data de requisição <i class="text-danger">*</i></label>
+                        <label for="request_date" class="form-label">Data de requisição <i
+                                    class="text-danger">*</i></label>
                         <input id="request_date" name="data_requisicao" class="form-control flatpickr text-center">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-sm-9 mb-3">
-                        <label for="audit_identification" class="form-label">Identificação da auditoria <i class="text-danger">*</i></label>
+                        <label for="audit_identification" class="form-label">Identificação da auditoria <i
+                                    class="text-danger">*</i></label>
                         <input id="audit_identification" name="identificacao_auditoria" class="form-control" value="">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-3 mb-3">
-                        <label for="response_date" class="form-label">Data de resposta <i class="text-danger">*</i></label>
+                        <label for="response_date" class="form-label">Data de resposta <i
+                                    class="text-danger">*</i></label>
                         <input id="response_date" name="data_resposta" class="form-control flatpickr text-center">
                         <div class="invalid-feedback"></div>
                     </div>
@@ -122,7 +129,8 @@
                     </div>
                     <div class="col-12 col-sm-6 mb-3">
                         <label for="other_respondent_areas" class="form-label">Respondente outras áreas</label>
-                        <input id="other_respondent_areas" name="outras_areas_respondente" class="form-control" value="">
+                        <input id="other_respondent_areas" name="outras_areas_respondente" class="form-control"
+                               value="">
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>
@@ -162,7 +170,8 @@
                     </div>
                     <div class="col-12 col-sm-6 mb-3">
                         <label for="response_document" class="form-label">Documento resposta (arquivo .pdf)</label>
-                        <input id="response_document" name="documento_resposta" class="form-control" type="file" accept=".pdf" value="ofosdo">
+                        <input id="response_document" name="documento_resposta" class="form-control" type="file"
+                               accept=".pdf" value="ofosdo">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-sm-6 mb-3">
@@ -182,7 +191,8 @@
                     </div>
                     <div class="col-12 col-md-6 mt-5">
                         <div class="form-check">
-                            <input id="response_via_platform" name="resposta_via_plataforma" class="form-check-input" type="checkbox" value="1">
+                            <input id="response_via_platform" name="resposta_via_plataforma" class="form-check-input"
+                                   type="checkbox" value="1">
                             <label for="response_via_platform" class="form-check-label">
                                 Resposta via plataforma?
                             </label>
@@ -229,8 +239,8 @@
             url: '<?= url_to('received_audits.list') ?>',
             type: 'POST',
             data: d => {
-               d.client = $('#search_client').val();
-               return d;
+                d.client = $('#search_client').val();
+                return d;
             },
             dataSrc: json => {
                 $('#search_client').html($(json.clients).html());
@@ -244,7 +254,7 @@
             },
             {
                 width: '30%',
-                targets: [0, 3, 4 , 5, 6, 7]
+                targets: [0, 3, 4, 5, 6, 7]
             },
             {
                 visible: false,
@@ -364,8 +374,12 @@
                 modalAudit.hide();
                 tableAudit.draw();
             },
-            error: event => { showErrors('#form_audit', event) },
-            complete: () => { $('#btnSaveAudit').text('Salvar').attr('disabled', false) }
+            error: event => {
+                showErrors('#form_audit', event);
+            },
+            complete: () => {
+                $('#btnSaveAudit').text('Salvar').attr('disabled', false);
+            }
         });
     }
 
@@ -387,11 +401,14 @@
                 modalDetails.hide();
                 tableAudit.draw();
             },
-            error: event => { showErrors('#form_details', event) },
-            complete: () => { $('#btnSaveDetails').text('Salvar').attr('disabled', false) }
+            error: event => {
+                showErrors('#form_details', event);
+            },
+            complete: () => {
+                $('#btnSaveDetails').text('Salvar').attr('disabled', false);
+            }
         });
     }
-
 
     function deleteAudit(url, label) {
         confirmDeletion('Deseja remover a auditoria "' + label + '"?', () => {
@@ -399,7 +416,9 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: () => { tableAudit.draw() }
+                success: () => {
+                    tableAudit.draw();
+                }
             });
         })
     }

@@ -8,19 +8,21 @@ use App\Enums\AuditProviderTypeEnum;
 use App\Enums\AuditQuizTypeEnum;
 use App\Libraries\DataTables;
 use App\Models\AuditProviderModel;
+use CodeIgniter\HTTP\ResponseInterface;
+use ReflectionException;
 
 class SupplierAudits extends BaseController
 {
-    public function index()
+    public function index(): string
     {
         $data = [
-            'providerTypes' => [''=> 'selecione...'] + AuditProviderTypeEnum::labels(),
-            'quizTypes' => [''=> 'selecione...'] + AuditQuizTypeEnum::labels(),
+            'providerTypes' => ['' => 'selecione...'] + AuditProviderTypeEnum::labels(),
+            'quizTypes' => ['' => 'selecione...'] + AuditQuizTypeEnum::labels(),
         ];
         return view('compliance/supplier_audits', $data);
     }
 
-    public function list()
+    public function list(): false|string
     {
         $qb = db_connect()
             ->table('auditoria_fornecedores')
@@ -28,12 +30,12 @@ class SupplierAudits extends BaseController
             ->select('telefone, email, tipo_fornecedor, tipo_questionario, id')
             ->select("DATE_FORMAT(data_envio, '%d/%m/%Y') AS data_envio_de", false)
             ->where('id_empresa', session('empresa'));
+        $querySearch = $qb->orderBy('fornecedor')->get(reset: false)->getResultArray();
         if ($provider = $this->request->getPost('provider')) {
             $qb->where('fornecedor', $provider);
         }
         $sql = $qb->getCompiledSelect();
-        $dt = new DataTables;
-        $output = $dt->query($sql);
+        $output = (new DataTables)->query($sql);
         $data = [];
         foreach ($output->data as $row) {
             $data[] = [
@@ -46,26 +48,28 @@ class SupplierAudits extends BaseController
                 $row->tipo_fornecedor,
                 $row->tipo_questionario,
                 '<button class="btn btn-sm btn-primary" onclick="editAudit(\'' . url_to('supplier_audits.edit', $row->id) . '\')" title="Editar auditoria"><i class="fa fa-pencil"></i></button>
-                <button class="btn btn-sm btn-primary" onclick="editDetails(\'' . $row->id . '\')" title="Detalhes">Detalhes</button>
-                <button class="btn btn-sm btn-primary" title="Questionário">Questionário</button>
-                <button class="btn btn-sm btn-primary" title="Imprimir">Imprimir</button>
+                 <button class="btn btn-sm btn-primary" onclick="editDetails(\'' . $row->id . '\')" title="Detalhes">Detalhes</button>
+                 <button class="btn btn-sm btn-primary" title="Questionário">Questionário</button>
+                 <button class="btn btn-sm btn-primary" title="Imprimir">Imprimir</button>
                  <button class="btn btn-sm btn-danger" onclick="deleteAudit(\'' . url_to('supplier_audits.delete', $row->id) . ',' . $row->fornecedor . '\')" title="Excluir auditoria"><i class="fa fa-trash"></i></button>',
             ];
         }
         $output->data = $data;
-        $providers = array_column($dt->getResult(), 'fornecedor', 'fornecedor');
-        asort($providers);
+        $providers = array_column($querySearch, 'fornecedor', 'fornecedor');
         $output->providers = form_dropdown('', ['' => 'Todas'] + $providers, $provider);
-        return json_encode($output);   
+        return json_encode($output);
     }
 
-    public function edit($id)
+    public function edit($id): false|string
     {
         $data = (new AuditProviderModel)->find($id);
         return json_encode($data);
     }
 
-    public function create()
+    /**
+     * @throws ReflectionException
+     */
+    public function create(): ResponseInterface
     {
         $data = new AuditProvider($this->request->getPost());
         $data->id_empresa = session('empresa');
@@ -76,6 +80,9 @@ class SupplierAudits extends BaseController
         return $this->response->setJSON(['message' => 'Auditoria criada com sucesso'])->setStatusCode(201);
     }
 
+    /**
+     * @throws ReflectionException
+     */
     public function update($id)
     {
         $data = new AuditProvider($this->request->getRawInput());
@@ -86,6 +93,9 @@ class SupplierAudits extends BaseController
         return $this->response->setJSON(['message' => 'Auditoria atualizada com sucesso']);
     }
 
+    /**
+     * @throws ReflectionException
+     */
     public function updateDetails($id)
     {
         $data = new AuditProvider($this->request->getRawInput());
@@ -96,7 +106,7 @@ class SupplierAudits extends BaseController
         return $this->response->setJSON(['message' => 'Detalhes atualizados com sucesso']);
     }
 
-    public function delete($id)
+    public function delete($id): ResponseInterface
     {
         (new AuditProviderModel)->delete($id);
         return $this->response->setJSON(['message' => 'Auditoria removida com sucesso']);
