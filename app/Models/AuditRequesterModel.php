@@ -25,7 +25,7 @@ class AuditRequesterModel extends Model
         'telefone',
         'email',
         'privacidade_respondente',
-        'segurança_respondente',
+        'seguranca_respondente',
         'outras_areas_respondente',
         'ponto_focal',
         'resposta_via_plataforma',

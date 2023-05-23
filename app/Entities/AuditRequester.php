@@ -15,7 +15,7 @@ use CodeIgniter\I18n\Time;
  * @property string $telefone
  * @property string $email
  * @property string|null $privacidade_respondente
- * @property string|null $segurança_respondente
+ * @property string|null $seguranca_respondente
  * @property string|null $outras_areas_respondente
  * @property string|null $ponto_focal
  * @property int|null $resposta_via_plataforma
@@ -40,7 +40,7 @@ class AuditRequester extends Entity
         'telefone' => 'string',
         'email' => 'string',
         'privacidade_respondente' => '?string',
-        'segurança_respondente' => '?string',
+        'seguranca_respondente' => '?string',
         'outras_areas_respondente' => '?string',
         'ponto_focal' => '?string',
         'resposta_via_plataforma' => '?int',
