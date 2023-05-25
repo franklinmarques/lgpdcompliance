@@ -16,23 +16,17 @@ use App\Libraries\DataTables;
 use App\Models\CompanyAreaModel;
 use App\Models\CompanyDataMappingModel;
 use App\Models\CompanyDepartmentModel;
-use App\Models\CompanyGroupModel;
 use App\Models\CompanyProcessModel;
 use App\Models\CompanySectorModel;
 use App\Models\CompanyUnitModel;
 use CodeIgniter\HTTP\ResponseInterface;
 use ReflectionException;
 
-class ProcessualStructure extends BaseController
+class ProcessesMapping extends BaseController
 {
     public function index(): string
     {
-        $groups = (new CompanyGroupModel)
-            ->where('id_empresa', session('empresa'))
-            ->orderBy('nome', 'asc')
-            ->findAll();
         $data = [
-            'groups' => array_column($groups, 'nome', 'id'),
             'units' => ['' => 'Todas'],
             'departments' => ['' => 'Todos'],
             'areas' => ['' => 'Todas'],
@@ -46,23 +40,17 @@ class ProcessualStructure extends BaseController
             'typeActions' => ['' => 'selecione...'] + ProcessActionTypeEnum::labels(),
             'companyRoles' => ['' => 'selecione...'] + ProcessCompanyRoleEnum::labels(),
         ];
-        return view('compliance/processual_structure', $data);
+        return view('compliance/processes_mapping', $data);
     }
 
     public function updateFilters(): bool|string
     {
-        $groupId = $this->request->getGet('group');
-        $unitId = $groupId ? $this->request->getGet('unit') : null;
+        $unitId = $this->request->getGet('unit');
         $departmentId = $unitId ? $this->request->getGet('department') : null;
         $areaId = $departmentId ? $this->request->getGet('area') : null;
         $sectorId = $areaId ? $this->request->getGet('sector') : null;
         $processId = $sectorId ? $this->request->getGet('process') : null;
 
-        $units = (new CompanyUnitModel)
-            ->where('id_grupo', $groupId)
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $units = ['' => 'Todas'] + array_column($units, 'nome', 'id');
         $departments = (new CompanyDepartmentModel)
             ->where('id_unidade', $unitId)
             ->orderBy('nome', 'asc')
@@ -84,7 +72,6 @@ class ProcessualStructure extends BaseController
             ->findAll();
         $processes = ['' => 'Todos'] + array_column($processes, 'nome', 'id');
         $data = [
-            'unit' => form_dropdown('', $units, $unitId),
             'department' => form_dropdown('', $departments, $departmentId),
             'area' => form_dropdown('', $areas, $areaId),
             'sector' => form_dropdown('', $sectors, $sectorId),
@@ -95,17 +82,11 @@ class ProcessualStructure extends BaseController
 
     public function editStructures(): bool|string
     {
-        $groupId = $this->request->getGet('id_grupo');
-        $unitId = $groupId ? $this->request->getGet('id_unidade') : null;
+        $unitId = $this->request->getGet('id_unidade');
         $departmentId = $unitId ? $this->request->getGet('id_departamento') : null;
         $areaId = $departmentId ? $this->request->getGet('id_area') : null;
         $sectorId = $areaId ? $this->request->getGet('id_setor') : null;
 
-        $units = (new CompanyUnitModel)
-            ->where('id_grupo', $groupId)
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $units = ['' => 'selecione...'] + array_column($units, 'nome', 'id');
         $departments = (new CompanyDepartmentModel)
             ->where('id_unidade', $unitId)
             ->orderBy('nome', 'asc')
@@ -122,7 +103,6 @@ class ProcessualStructure extends BaseController
             ->findAll();
         $sectors = ['' => 'selecione...'] + array_column($sectors, 'nome', 'id');
         $data = [
-            'id_unidade' => form_dropdown('', $units, $unitId),
             'id_departamento' => form_dropdown('', $departments, $departmentId),
             'id_area' => form_dropdown('', $areas, $areaId),
             'id_setor' => form_dropdown('', $sectors, $sectorId),
@@ -133,18 +113,14 @@ class ProcessualStructure extends BaseController
     public function list(): bool|string
     {
         $qb = db_connect()
-            ->table('empresa_grupos a')
-            ->select('f.nome, f.possui_dados_pessoais, f.possui_dados_sensiveis, g.id_processo, f.id')
-            ->join('empresa_unidades b', 'b.id_grupo = a.id')
+            ->table('empresa_unidades b')
+            ->select('f.nome, g.responsavel, f.possui_dados_pessoais, f.possui_dados_sensiveis, g.id_processo, f.id')
             ->join('empresa_departamentos c', 'c.id_unidade = b.id')
             ->join('empresa_areas d', 'd.id_departamento = c.id')
             ->join('empresa_setores e', 'e.id_area = d.id')
             ->join('empresa_processos f', 'f.id_setor = e.id')
             ->join('empresa_data_mapping g', 'g.id_processo = f.id', 'left')
-            ->where('a.id_empresa', session('empresa'));
-        if ($groupId = $this->request->getPost('group')) {
-            $qb->where('a.id', $groupId);
-        }
+            ->where('b.id_empresa', session('empresa'));
         if ($unitId = $this->request->getPost('unit')) {
             $qb->where('b.id', $unitId);
         }
@@ -166,12 +142,13 @@ class ProcessualStructure extends BaseController
         foreach ($output->data as $row) {
             $data[] = [
                 $row->nome,
+                $row->responsavel,
                 $row->possui_dados_pessoais ? '<i class="fa fa-check text-success"></i>' : '<i class="fa fa-times text-danger"></i>',
                 $row->possui_dados_sensiveis ? '<i class="fa fa-check text-success"></i>' : '<i class="fa fa-times text-danger"></i>',
                 $row->id_processo ? '<i class="fa fa-check text-success"></i>' : '<i class="fa fa-times text-danger"></i>',
-                '<button class="btn btn-sm btn-primary" onclick="editProcess(\'' . url_to('processual_structure.edit', intval($row->id)) . '\')" title="Editar processo"><i class="fa fa-pencil"></i></button>
-                 <button class="btn btn-sm btn-primary" onclick="editDataMapping(\'' . url_to('processual_structure.data_mapping', intval($row->id)) . '\')" title="Data mapping">Data mapping</button>
-                 <button class="btn btn-sm btn-danger" onclick="deleteProcess(\'' . url_to('processual_structure.delete', intval($row->id)) . '\',\'' . $row->nome . '\')" title="Excluir processo"><i class="fa fa-trash"></i></button>',
+                '<button class="btn btn-sm btn-primary" onclick="editProcess(\'' . url_to('processes_mapping.edit', intval($row->id)) . '\')" title="Editar processo"><i class="fa fa-pencil"></i></button>
+                 <button class="btn btn-sm btn-primary" onclick="editDataMapping(\'' . url_to('processes_mapping.data_mapping', intval($row->id)) . '\')" title="Data mapping">Data mapping</button>
+                 <button class="btn btn-sm btn-danger" onclick="deleteProcess(\'' . url_to('processes_mapping.delete', intval($row->id)) . '\',\'' . $row->nome . '\')" title="Excluir processo"><i class="fa fa-trash"></i></button>',
             ];
         }
         $output->data = $data;
@@ -180,19 +157,13 @@ class ProcessualStructure extends BaseController
 
     public function new(): bool|string
     {
-        $groupId = $this->request->getGet('group');
-        $unitId = $groupId ? $this->request->getGet('unit') : null;
+        $unitId = $this->request->getGet('unit');
         $departmentId = $unitId ? $this->request->getGet('department') : null;
         $areaId = $departmentId ? $this->request->getGet('area') : null;
         $sectorId = $areaId ? $this->request->getGet('sector') : null;
 
-        $groups = (new CompanyGroupModel)
-            ->where('id_empresa', session('empresa'))
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $groups = ['' => 'selecione...'] + array_column($groups, 'nome', 'id');
         $units = (new CompanyUnitModel)
-            ->where('id_grupo', $groupId)
+            ->where('id_empresa', session('empresa'))
             ->orderBy('nome', 'asc')
             ->findAll();
         $units = ['' => 'selecione...'] + array_column($units, 'nome', 'id');
@@ -212,7 +183,6 @@ class ProcessualStructure extends BaseController
             ->findAll();
         $sectors = ['' => 'selecione...'] + array_column($sectors, 'nome', 'id');
         $data = [
-            'id_grupo' => form_dropdown('', $groups, $groupId),
             'id_unidade' => form_dropdown('', $units, $unitId),
             'id_departamento' => form_dropdown('', $departments, $departmentId),
             'id_area' => form_dropdown('', $areas, $areaId),
@@ -229,13 +199,8 @@ class ProcessualStructure extends BaseController
         $department = $area->department;
         $unit = $department->unit;
 
-        $groups = (new CompanyGroupModel)
-            ->where('id_empresa', session('empresa'))
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $groups = ['' => 'selecione...'] + array_column($groups, 'nome', 'id');
         $units = (new CompanyUnitModel)
-            ->where('id_grupo', $unit->id_grupo)
+            ->where('id_empresa', session('empresa'))
             ->orderBy('nome', 'asc')
             ->findAll();
         $units = ['' => 'selecione...'] + array_column($units, 'nome', 'id');
@@ -255,7 +220,6 @@ class ProcessualStructure extends BaseController
             ->findAll();
         $sectors = ['' => 'selecione...'] + array_column($sectors, 'nome', 'id');
         $data->dropdowns = [
-            'id_grupo' => form_dropdown('', $groups, $unit->id_grupo),
             'id_unidade' => form_dropdown('', $units, $unit->id),
             'id_departamento' => form_dropdown('', $departments, $department->id),
             'id_area' => form_dropdown('', $areas, $area->id),
@@ -308,30 +272,6 @@ class ProcessualStructure extends BaseController
     {
         (new CompanyProcessModel)->delete($id);
         return $this->response->setJSON(['message' => 'Processo removido com sucesso']);
-    }
-
-    public function dataMapping2(): string
-    {
-        $groups = (new CompanyGroupModel)
-            ->where('id_empresa', session('empresa'))
-            ->orderBy('nome', 'asc')
-            ->findAll();
-        $data = [
-            'groups' => array_column($groups, 'nome', 'id'),
-            'units' => ['' => 'Todas'],
-            'departments' => ['' => 'Todos'],
-            'areas' => ['' => 'Todas'],
-            'sectors' => ['' => 'Todos'],
-            'processes' => ['' => 'Todos'],
-            'dataTypes' => ['' => 'selecione...'] + ProcessDataPrivacyTypeEnum::labels(),
-            'inputOutput' => ['' => 'selecione...'] + ProcessInputOutputEnum::labels(),
-            'occurrences' => ['' => 'selecione...'] + ProcessOccurrencyEnum::labels(),
-            'impactDegrees' => ['' => 'selecione...'] + ProcessImpactDegreeEnum::labels(),
-            'mitigationTechniques' => ['' => 'selecione...'] + ProcessMitigationTechniqueEnum::labels(),
-            'typeActions' => ['' => 'selecione...'] + ProcessActionTypeEnum::labels(),
-            'companyRoles' => ['' => 'selecione...'] + ProcessCompanyRoleEnum::labels(),
-        ];
-        return view('scope_management/data_mapping', $data);
     }
 
     public function dataMapping($id): bool|string

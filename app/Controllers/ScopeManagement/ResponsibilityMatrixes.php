@@ -5,7 +5,6 @@ namespace App\Controllers\ScopeManagement;
 use App\Controllers\BaseController;
 use App\Entities\CompanyArea;
 use App\Entities\CompanyDepartment;
-use App\Entities\CompanyGroup;
 use App\Entities\CompanySector;
 use App\Entities\CompanyUnit;
 use App\Entities\ResponsibilityMatrix;
@@ -13,11 +12,13 @@ use App\Entities\ResponsibilityMatrixAssignment;
 use App\Enums\ResponsibilityMatrixClassificationEnum;
 use App\Libraries\DataTables;
 use App\Models\CommitteeMeetingModel;
-use App\Models\CompanyGroupModel;
 use App\Models\CompanyStandardModel;
+use App\Models\CompanyUnitModel;
 use App\Models\ResponsibilityMatrixAssignmentModel;
 use App\Models\ResponsibilityMatrixModel;
 use App\Models\UserModel;
+use CodeIgniter\HTTP\ResponseInterface;
+use ReflectionException;
 
 class ResponsibilityMatrixes extends BaseController
 {
@@ -29,21 +30,25 @@ class ResponsibilityMatrixes extends BaseController
         return view('scope_management/responsibility_matrixes', $data);
     }
 
-    public function list()
+    public function list(): false|string
     {
         $qb = db_connect()
             ->table('matrizes_responsabilidade a')
-            ->select('d.nome AS area, b.nome AS norma, a.atividade, a.classificacao, c.titulo AS comite', false)
-            ->select(["GROUP_CONCAT((CASE e.responsavel WHEN 1 THEN f.nome END) ORDER BY f.nome ASC SEPARATOR '<br>') AS colaborador_responsavel"], false)
-            ->select(["GROUP_CONCAT((CASE e.aprovador_autoridade WHEN 1 THEN f.nome END) ORDER BY f.nome ASC SEPARATOR '<br>') AS colaborador_aprovador_autoridade"], false)
-            ->select(["GROUP_CONCAT((CASE e.consultado WHEN 1 THEN f.nome END) ORDER BY f.nome ASC SEPARATOR '<br>') AS colaborador_consultado"], false)
-            ->select(["GROUP_CONCAT((CASE e.informado WHEN 1 THEN f.nome END) ORDER BY f.nome ASC SEPARATOR '<br>') AS colaborador_informado"], false)
-            ->select(["GROUP_CONCAT((CASE e.suporte WHEN 1 THEN f.nome END) ORDER BY f.nome ASC SEPARATOR '<br>') AS colaborador_suporte, a.id"], false)
+            ->select('d.nome AS unidade, e.nome AS departamento, f.nome AS area, g.nome AS setor', false)
+            ->select('b.nome AS norma, a.atividade, a.classificacao, c.titulo AS comite', false)
+            ->select(["GROUP_CONCAT((CASE h.responsavel WHEN 1 THEN i.nome END) ORDER BY i.nome ASC SEPARATOR '<br>') AS colaborador_responsavel"], false)
+            ->select(["GROUP_CONCAT((CASE h.aprovador_autoridade WHEN 1 THEN i.nome END) ORDER BY i.nome ASC SEPARATOR '<br>') AS colaborador_aprovador_autoridade"], false)
+            ->select(["GROUP_CONCAT((CASE h.consultado WHEN 1 THEN i.nome END) ORDER BY i.nome ASC SEPARATOR '<br>') AS colaborador_consultado"], false)
+            ->select(["GROUP_CONCAT((CASE h.informado WHEN 1 THEN i.nome END) ORDER BY i.nome ASC SEPARATOR '<br>') AS colaborador_informado"], false)
+            ->select(["GROUP_CONCAT((CASE h.suporte WHEN 1 THEN i.nome END) ORDER BY i.nome ASC SEPARATOR '<br>') AS colaborador_suporte, a.id"], false)
             ->join('empresa_normas b', 'b.id = a.id_norma', 'left')
             ->join('comite_reunioes c', 'c.id = a.id_comite', 'left')
-            ->join('empresa_areas d', 'd.id = a.id_area', 'left')
-            ->join('matrizes_responsabilidade_atribuicoes e', 'e.id_matriz_responsabilidade = a.id', 'left')
-            ->join('usuarios f', 'f.id = e.id_usuario', 'left')
+            ->join('empresa_unidades d', 'd.id = a.id_unidade', 'left')
+            ->join('empresa_departamentos e', 'e.id = a.id_departamento', 'left')
+            ->join('empresa_areas f', 'f.id = a.id_area', 'left')
+            ->join('empresa_setores g', 'g.id = a.id_setor', 'left')
+            ->join('matrizes_responsabilidade_atribuicoes h', 'h.id_matriz_responsabilidade = a.id', 'left')
+            ->join('usuarios i', 'i.id = h.id_usuario', 'left')
             ->where('a.id_empresa', session('empresa'));
         if ($standardId = $this->request->getPost('standard_id')) {
             $qb->where('a.id_norma', $standardId);
@@ -60,7 +65,10 @@ class ResponsibilityMatrixes extends BaseController
         $data = [];
         foreach ($output->data as $row) {
             $data[] = [
+                $row->unidade,
+                $row->departamento,
                 $row->area,
+                $row->setor,
                 $row->norma,
                 $row->atividade,
                 $row->classificacao,
@@ -88,12 +96,13 @@ class ResponsibilityMatrixes extends BaseController
         return json_encode($output);
     }
 
-    public function new()
+    public function new(): false|string
     {
-        $groups = (new CompanyGroupModel)
+        $units = (new CompanyUnitModel)
             ->where('id_empresa', session('empresa'))
-            ->orderBy('nome')->findAll();
-        $groups = ['' => 'selecione...'] + array_column($groups, 'nome', 'id');
+            ->orderBy('nome')
+            ->findAll();
+        $units = ['' => 'selecione...'] + array_column($units, 'nome', 'id');
         $standards = (new CompanyStandardModel)
             ->where('id_empresa', session('empresa'))
             ->orderBy('nome')->findAll();
@@ -103,20 +112,16 @@ class ResponsibilityMatrixes extends BaseController
             ->orderBy('titulo')->findAll();
         $committees = ['' => 'selecione...'] + array_column($committees, 'titulo', 'id');
         $data = [
-            'groups' => form_dropdown('', $groups, ''),
+            'units' => form_dropdown('', $units, ''),
             'standards' => form_dropdown('', $standards, ''),
             'committees' => form_dropdown('', $committees, ''),
         ];
         return json_encode($data);
     }
 
-    public function edit($id)
+    public function edit($id): false|string
     {
         $data = (new ResponsibilityMatrixModel)->find($id);
-        $groups = (new CompanyGroupModel)
-            ->where('id_empresa', session('empresa'))
-            ->orderBy('nome')->findAll();
-        $groups = ['' => 'selecione...'] + array_column($groups, 'nome', 'id');
         $standards = (new CompanyStandardModel)
             ->where('id_empresa', session('empresa'))
             ->orderBy('nome')->findAll();
@@ -125,26 +130,21 @@ class ResponsibilityMatrixes extends BaseController
             ->where('id_empresa', session('empresa'))
             ->orderBy('titulo')->findAll();
         $committees = ['' => 'selecione...'] + array_column($committees, 'titulo', 'id');
-        $data->groups = form_dropdown('', $groups, $data->id_grupo);
         $data->standards = form_dropdown('', $standards, $data->id_norma);
         $data->committees = form_dropdown('', $committees, $data->id_comite);
 
-        $group = new CompanyGroup(['id' => $data->id_grupo]);
-        $unit = new CompanyUnit(['id' => $group->id ? $data->id_unidade : null]);
+        $unit = new CompanyUnit(['id' => $data->id_unidade]);
         $department = new CompanyDepartment(['id' => $unit->id ? $data->id_departamento : null]);
         $area = new CompanyArea(['id' => $department->id ? $data->id_area : null]);
         $sector = new CompanySector(['id' => $area->id ? $data->id_setor : null]);
 
-        $units = array_column($group->units, 'nome', 'id');
         $departments = array_column($unit->departments, 'nome', 'id');
         $areas = array_column($department->areas, 'nome', 'id');
         $sectors = array_column($area->sectors, 'nome', 'id');
 
-        asort($units);
         asort($departments);
         asort($areas);
         asort($sectors);
-        $data->units = form_dropdown('', ['' => 'selecione...'] + $units, $data->id_unidade);
         $data->departments = form_dropdown('', ['' => 'selecione...'] + $departments, $data->id_departamento);
         $data->areas = form_dropdown('', ['' => 'selecione...'] + $areas, $data->id_area);
         $data->sectors = form_dropdown('', ['' => 'selecione...'] + $sectors, $data->id_setor);
@@ -152,26 +152,22 @@ class ResponsibilityMatrixes extends BaseController
         return json_encode($data);
     }
 
-    public function getStructures()
+    public function getStructures(): false|string
     {
-        $group = new CompanyGroup(['id' => $this->request->getGet('id_grupo')]);
-        $unit = new CompanyUnit(['id' => $group->id ? $this->request->getGet('id_unidade') : null]);
+        $unit = new CompanyUnit(['id' => $this->request->getGet('id_unidade')]);
         $department = new CompanyDepartment(['id' => $unit->id ? $this->request->getGet('id_departamento') : null]);
         $area = new CompanyArea(['id' => $department->id ? $this->request->getGet('id_area') : null]);
         $sector = new CompanySector(['id' => $area->id ? $this->request->getGet('id_setor') : null]);
 
-        $units = array_column($group->units, 'nome', 'id');
         $departments = array_column($unit->departments, 'nome', 'id');
         $areas = array_column($department->areas, 'nome', 'id');
         $sectors = array_column($area->sectors, 'nome', 'id');
 
-        asort($units);
         asort($departments);
         asort($areas);
         asort($sectors);
 
         $data = [
-            'id_unidade' => form_dropdown('', ['' => 'selecione...'] + $units, $unit->id),
             'id_departamento' => form_dropdown('', ['' => 'selecione...'] + $departments, $department->id),
             'id_area' => form_dropdown('', ['' => 'selecione...'] + $areas, $area->id),
             'id_setor' => form_dropdown('', ['' => 'selecione...'] + $sectors, $sector->id),
@@ -179,7 +175,7 @@ class ResponsibilityMatrixes extends BaseController
         return json_encode($data);
     }
 
-    public function create()
+    public function create(): ResponseInterface
     {
         $data = new ResponsibilityMatrix($this->request->getPost());
         $data->id_empresa = session('empresa');
@@ -190,6 +186,9 @@ class ResponsibilityMatrixes extends BaseController
         return $this->response->setJSON(['message' => 'Matriz de responsabilidade criada com sucesso'])->setStatusCode(201);
     }
 
+    /**
+     * @throws ReflectionException
+     */
     public function update($id)
     {
         $data = new ResponsibilityMatrix($this->request->getRawInput());
@@ -200,7 +199,7 @@ class ResponsibilityMatrixes extends BaseController
         return $this->response->setJSON(['message' => 'Matriz de responsabilidade atualizada com sucesso']);
     }
 
-    public function setAssignments($id)
+    public function setAssignments($id): false|string
     {
         $data = (new ResponsibilityMatrixAssignmentModel)->where('id_matriz_responsabilidade', $id)->findAll();
         $users = (new UserModel)->where('id_empresa', session('empresa'))->findAll();
@@ -220,6 +219,9 @@ class ResponsibilityMatrixes extends BaseController
         return json_encode($data);
     }
 
+    /**
+     * @throws ReflectionException
+     */
     public function saveAssignments($id)
     {
         $responsibles = $this->request->getPost('responsavel') ?: [];
@@ -234,7 +236,7 @@ class ResponsibilityMatrixes extends BaseController
         $db = db_connect();
         $db->transStart();
         $model->where('id_matriz_responsabilidade', $id)->whereNotIn('id_usuario', $users)->delete();
-        foreach($users as $user) {
+        foreach ($users as $user) {
             $assignmentId = array_search($user, $assignments);
             $responsible = (int)in_array($user, $responsibles);
             $approvedAuthority = (int)in_array($user, $approvedAuthorities);
@@ -263,7 +265,7 @@ class ResponsibilityMatrixes extends BaseController
         return $this->response->setJSON(['message' => 'Atribuições salvas com sucesso']);
     }
 
-    public function delete($id)
+    public function delete($id): ResponseInterface
     {
         (new ResponsibilityMatrixModel)->delete($id);
         return $this->response->setJSON(['message' => 'Matriz de responsabilidade removido com sucesso']);

@@ -5,7 +5,7 @@
  */
 
 use App\Controllers\Compliance\Incidents;
-use App\Controllers\Compliance\ProcessualStructure;
+use App\Controllers\Compliance\ProcessesMapping;
 use App\Controllers\Compliance\ReceivedAudits;
 use App\Controllers\Compliance\RightHolders;
 use App\Controllers\Compliance\Risks;
@@ -17,20 +17,20 @@ use CodeIgniter\Router\RouteCollection;
 
 $routes->group('', ['filter' => ['empresa']], static function ($routes) {
 
-    $routes->group('estrutura-processual', static function ($routes) {
-        $routes->get('/', [ProcessualStructure::class, 'index'], ['as' => 'processual_structure']);
-        $routes->get('data-mapping/(:num)', [ProcessualStructure::class, 'dataMapping'], ['as' => 'processual_structure.data_mapping']);
-        $routes->post('data-mapping', [ProcessualStructure::class, 'saveDataMapping'], ['as' => 'processual_structure.data_mapping_save']);
-        $routes->delete('data-mapping/delete/(:num)', [ProcessualStructure::class, 'deleteDataMapping'], ['as' => 'processual_structure.data_mapping_delete']);
+    $routes->group('mapeamento-de-processos', static function ($routes) {
+        $routes->get('/', [ProcessesMapping::class, 'index'], ['as' => 'processes_mapping']);
+        $routes->get('data-mapping/(:num)', [ProcessesMapping::class, 'dataMapping'], ['as' => 'processes_mapping.data_mapping']);
+        $routes->post('data-mapping', [ProcessesMapping::class, 'saveDataMapping'], ['as' => 'processes_mapping.data_mapping_save']);
+        $routes->delete('data-mapping/delete/(:num)', [ProcessesMapping::class, 'deleteDataMapping'], ['as' => 'processes_mapping.data_mapping_delete']);
         $routes->group('api', static function ($routes) {
-            $routes->get('atualizar-filtro', [ProcessualStructure::class, 'updateFilters'], ['as' => 'processual_structure.update_filters']);
-            $routes->get('editar-estruturas', [ProcessualStructure::class, 'editStructures'], ['as' => 'processual_structure.edit_structures']);
-            $routes->post('listar', [ProcessualStructure::class, 'list'], ['as' => 'processual_structure.list']);
-            $routes->get('processo', [ProcessualStructure::class, 'new'], ['as' => 'processual_structure.new']);
-            $routes->get('processo/(:num)', [ProcessualStructure::class, 'edit'], ['as' => 'processual_structure.edit']);
-            $routes->post('processo', [ProcessualStructure::class, 'create'], ['as' => 'processual_structure.create']);
-            $routes->put('processo/(:num)', [ProcessualStructure::class, 'update'], ['as' => 'processual_structure.update']);
-            $routes->delete('processo/(:num)', [ProcessualStructure::class, 'delete'], ['as' => 'processual_structure.delete']);
+            $routes->get('atualizar-filtro', [ProcessesMapping::class, 'updateFilters'], ['as' => 'processes_mapping.update_filters']);
+            $routes->get('editar-estruturas', [ProcessesMapping::class, 'editStructures'], ['as' => 'processes_mapping.edit_structures']);
+            $routes->post('listar', [ProcessesMapping::class, 'list'], ['as' => 'processes_mapping.list']);
+            $routes->get('processo', [ProcessesMapping::class, 'new'], ['as' => 'processes_mapping.new']);
+            $routes->get('processo/(:num)', [ProcessesMapping::class, 'edit'], ['as' => 'processes_mapping.edit']);
+            $routes->post('processo', [ProcessesMapping::class, 'create'], ['as' => 'processes_mapping.create']);
+            $routes->put('processo/(:num)', [ProcessesMapping::class, 'update'], ['as' => 'processes_mapping.update']);
+            $routes->delete('processo/(:num)', [ProcessesMapping::class, 'delete'], ['as' => 'processes_mapping.delete']);
         });
     });
 
@@ -39,6 +39,7 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
 //        $routes->group('api', static function ($routes) {
         $routes->get('atualizar-filtro', [RightHolders::class, 'updateFilters'], ['as' => 'right_holders.update_filters']);
         $routes->post('listar', [RightHolders::class, 'list'], ['as' => 'right_holders.list']);
+        $routes->get('nova', [RightHolders::class, 'new'], ['as' => 'right_holders.new']);
         $routes->get('(:num)', [RightHolders::class, 'edit'], ['as' => 'right_holders.edit']);
         $routes->post('/', [RightHolders::class, 'create'], ['as' => 'right_holders.create']);
         $routes->put('(:num)', [RightHolders::class, 'update'], ['as' => 'right_holders.update']);

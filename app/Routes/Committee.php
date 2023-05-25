@@ -6,9 +6,19 @@
 
 use App\Controllers\Committees\Meetings;
 use App\Controllers\Committees\Members;
+use App\Controllers\Committees\Types;
 use CodeIgniter\Router\RouteCollection;
 
 $routes->group('', ['filter' => ['empresa']], static function ($routes) {
+
+    $routes->group('comite/tipos', static function ($routes) {
+        $routes->get('/', [Types::class, 'index'], ['as' => 'committee_types']);
+        $routes->post('listar', [Types::class, 'list'], ['as' => 'committee_types.list']);
+        $routes->get('(:num)', [Types::class, 'edit'], ['as' => 'committee_types.edit']);
+        $routes->post('/', [Types::class, 'create'], ['as' => 'committee_types.create']);
+        $routes->put('(:num)', [Types::class, 'update'], ['as' => 'committee_types.update']);
+        $routes->delete('(:num)', [Types::class, 'delete'], ['as' => 'committee_types.delete']);
+    });
 
     $routes->group('comite/reunioes', static function ($routes) {
         $routes->get('/', [Meetings::class, 'index'], ['as' => 'committee_meetings']);

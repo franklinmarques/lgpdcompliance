@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum AuditProviderTypeEnum: string
+enum InternalExternalType1Enum: string
 {
     use EnumLabelsTrait;
     

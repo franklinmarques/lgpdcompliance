@@ -2,6 +2,7 @@
 
 namespace App\Entities;
 
+use App\Models\CompanyStandardModel;
 use CodeIgniter\Entity\Entity;
 
 /**
@@ -28,4 +29,9 @@ class CompanyRequirement extends Entity
         'registro_aplicavel' => 'int',
         'detalhes' => '?string',
     ];
+
+    public function getStandard(): object|array|null
+    {
+        return $this->id_norma ? (new CompanyStandardModel)->find($this->id_norma) : null;
+    }
 }

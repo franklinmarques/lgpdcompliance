@@ -20,7 +20,7 @@ class ComplianceRightHolderModel extends Model
         'id_empresa',
         'origem',
         'data_hora',
-        'tipo',
+        'id_tipo',
         'severidade',
         'impacto',
         'ocorreu_vazamento_dados',

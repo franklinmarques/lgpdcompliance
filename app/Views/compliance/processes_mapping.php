@@ -1,6 +1,5 @@
 <?php
 /**
- * @var array $groups
  * @var array $units
  * @var array $departments
  * @var array $areas
@@ -22,18 +21,13 @@
 <div id="alert"></div>
 <section class="card border-default">
     <header class="card-header text-bg-default d-flex align-items-center">
-        <span><i class="<?= service('menu')->activeIcon ?>"></i> Estrutura Processual</span>
+        <span><i class="<?= service('menu')->activeIcon ?>"></i> Mapeamento de Processos</span>
         <span class="tools d-flex ms-auto">
                 <a href="#" class="disabled"><i class="fa fa-question-circle"></i></a>
             </span>
     </header>
     <div class="card-body">
-        <h5 class="card-title text-center">Inventário de processos possuidores de tratamento de dados</h5>
-        <form id="process_search" class="row align-items-end g-3 mt-3 mb-4">
-            <div class="col">
-                <label for="group" class="form-label">Filtrar por grupo</label>
-                <?= form_dropdown('group', ['' => 'Todos'] + $groups, '', 'id="group" onchange="updateFilters(this)" class="form-select"'); ?>
-            </div>
+        <form id="process_search" class="row align-items-end g-3 mb-4">
             <div class="col">
                 <label for="unit" class="form-label">Filtrar por unidade</label>
                 <?= form_dropdown('unit', $units, '', 'id="unit" onchange="updateFilters(this)" class="form-select"'); ?>
@@ -60,17 +54,17 @@
             </div>
         </form>
         <div class="row-cols-auto mt-4 mb-3">
-            <button id="new_process" class="btn btn-primary" onclick="addProcess()"><i class="fa fa-plus"></i> Novo
-                processo
+            <button id="new_process" class="btn btn-primary" onclick="addProcess()"><i class="fa fa-plus"></i> Processo
             </button>
         </div>
         <table id="table_process" class="table table-sm mt-5 w-100">
             <thead>
             <tr class="mt-3">
                 <th>Processo</th>
-                <th>Possui dados pessoais?</th>
-                <th>Possui dados sensíveis?</th>
-                <th>Mapeamento de dados realizado?</th>
+                <th>Responsável</th>
+                <th>Possui dados<br>pessoais?</th>
+                <th>Possui dados<br>sensíveis?</th>
+                <th>Mapeamento de<br>dados realizado?</th>
                 <th class="text-center">Ações</th>
             </tr>
             </thead>
@@ -96,11 +90,6 @@
                     </div>
                 </div>
                 <form action="#" id="form_process" class="row">
-                    <div class="col-12 mb-2">
-                        <label for="group_id" class="form-label">Grupo <i class="text-danger">*</i></label>
-                        <?= form_dropdown('id_grupo', ['' => 'selecione...'] + $groups, '', 'id="group_id" onchange="editStructures()" class="form-select"'); ?>
-                        <div class="invalid-feedback"></div>
-                    </div>
                     <div class="col-12 mb-2">
                         <label for="unit_id" class="form-label">Unidade <i class="text-danger">*</i></label>
                         <select id="unit_id" name="id_unidade" class="form-select" onchange="editStructures()">
@@ -132,7 +121,7 @@
                     </div>
                     <div class="col-12 mb-2">
                         <label for="process_name" class="form-label">Nome do processo <i
-                                class="text-danger">*</i></label>
+                                    class="text-danger">*</i></label>
                         <input type="text" class="form-control" name="nome" id="process_name">
                         <div class="invalid-feedback"></div>
                     </div>
@@ -171,7 +160,8 @@
                 <form id="form_data_mapping">
                     <input type="hidden" name="id_processo" value="">
                     <div class="alert alert-primary" role="alert">
-                        <i class="fa fa-info-circle"></i> Obs.: selecione as abas para preenchimento do mapeamento de dados
+                        <i class="fa fa-info-circle"></i> Obs.: selecione as abas para preenchimento do mapeamento de
+                        dados
                     </div>
                     <ul class="nav nav-tabs nav-justified mt-5" id="myTab" role="tablist">
                         <li class="nav-item" role="presentation">
@@ -462,7 +452,7 @@
         searching: false,
         paging: false,
         ajax: {
-            url: '<?= url_to('processual_structure.list') ?>',
+            url: '<?= url_to('processes_mapping.list') ?>',
             data: d => {
                 Object.assign(d, $('#process_search').serializeArray().map(function (x) {
                     this[x.name] = x.value;
@@ -473,12 +463,12 @@
         },
         columnDefs: [
             {
-                width: '100%',
-                targets: [0]
+                width: '50%',
+                targets: [0, 1]
             },
             {
                 className: 'text-center text-nowrap',
-                targets: [1, 2, 3]
+                targets: [2, 3, 4]
             },
             {
                 className: 'text-nowrap',
@@ -492,18 +482,22 @@
 
     function updateFilters() {
         $.ajax({
-            url: '<?= url_to('processual_structure.update_filters') ?>',
+            url: '<?= url_to('processes_mapping.update_filters') ?>',
             type: 'GET',
             dataType: 'json',
             data: $('#process_search').serialize(),
-            beforeSend: () => { $('#clearFilter').prop('disabled', true) },
+            beforeSend: () => {
+                $('#clearFilter').prop('disabled', true)
+            },
             success: json => {
                 $.each(json, (key, value) => {
                     $('#process_search [name="' + key + '"]').html($(value).html());
                 });
                 tableProcess.draw();
             },
-            complete: () => { $('#clearFilter').prop('disabled', false) }
+            complete: () => {
+                $('#clearFilter').prop('disabled', false)
+            }
         });
     }
 
@@ -511,11 +505,13 @@
     function editStructures() {
         const form = $('#form_process').serialize();
         $.ajax({
-            url: '<?= url_to('processual_structure.edit_structures') ?>',
+            url: '<?= url_to('processes_mapping.edit_structures') ?>',
             type: 'GET',
             dataType: 'json',
             data: form,
-            beforeSend: () => { $('#form_process select').prop('disabled', true) },
+            beforeSend: () => {
+                $('#form_process select').prop('disabled', true)
+            },
             success: json => {
                 $.each(json, (key, value) => {
                     if ($('#form_process [name="' + key + '"]').is(':checkbox') === false) {
@@ -525,14 +521,16 @@
                     }
                 });
             },
-            complete: () => { $('#form_process select').prop('disabled', false) }
+            complete: () => {
+                $('#form_process select').prop('disabled', false)
+            }
         });
     }
 
 
     function addProcess() {
         $.ajax({
-            url: '<?= url_to('processual_structure.new') ?>',
+            url: '<?= url_to('processes_mapping.new') ?>',
             type: 'GET',
             dataType: 'json',
             data: $('#process_search').serialize(),
@@ -584,10 +582,10 @@
         let url;
         let type;
         if (save_method === 'add') {
-            url = '<?= url_to('processual_structure.create') ?>'
+            url = '<?= url_to('processes_mapping.create') ?>'
             type = 'POST';
         } else {
-            url = ('<?= url_to('processual_structure.update', 0) ?>').replace('0', processId);
+            url = ('<?= url_to('processes_mapping.update', 0) ?>').replace('0', processId);
             type = 'PUT';
         }
         $.ajax({
@@ -603,8 +601,12 @@
                 modalProcess.hide();
                 tableProcess.draw();
             },
-            error: event => { showErrors('#form_process', event) },
-            complete: () => { $('#btnSaveProcess').text('Salvar').attr('disabled', false) }
+            error: event => {
+                showErrors('#form_process', event)
+            },
+            complete: () => {
+                $('#btnSaveProcess').text('Salvar').attr('disabled', false)
+            }
         });
     }
 
@@ -615,7 +617,9 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: () => { tableProcess.draw() }
+                success: () => {
+                    tableProcess.draw()
+                }
             });
         })
     }
@@ -647,7 +651,7 @@
 
     function saveDataMapping() {
         $.ajax({
-            url: '<?= url_to('processual_structure.data_mapping_save') ?>',
+            url: '<?= url_to('processes_mapping.data_mapping_save') ?>',
             type: 'POST',
             data: $('#form_data_mapping').serialize(),
             dataType: 'json',
@@ -656,8 +660,12 @@
                 $('#btnSaveDataMapping, #btnDeleteDataMapping').attr('disabled', true);
                 $('#btnSaveDataMapping').text('Salvando...');
             },
-            success: () => { modalDataMapping.hide() },
-            error: event => { showErrors('#form_data_mapping', event) },
+            success: () => {
+                modalDataMapping.hide()
+            },
+            error: event => {
+                showErrors('#form_data_mapping', event)
+            },
             complete: () => {
                 $('#btnSaveDataMapping, #btnDeleteDataMapping').attr('disabled', false);
                 $('#btnSaveDataMapping').text('Salvar');
@@ -668,7 +676,7 @@
     function deleteDataMapping() {
         confirmDeletion('Deseja limpar o mapa de dados atual?', () => {
             const processId = $('#form_data_mapping [name="id_processo"]').val();
-            const url = ('<?= url_to('processual_structure.data_mapping_delete', 0) ?>').replace('0', processId.length > 0 ? processId : 0);
+            const url = ('<?= url_to('processes_mapping.data_mapping_delete', 0) ?>').replace('0', processId.length > 0 ? processId : 0);
             $.ajax({
                 url: url,
                 type: 'DELETE',
@@ -677,7 +685,9 @@
                     $('#btnSaveDataMapping, #btnDeleteDataMapping').attr('disabled', true);
                     $('#btnDeleteDataMapping').text('Limpando...');
                 },
-                success: () => { modalDataMapping.hide() },
+                success: () => {
+                    modalDataMapping.hide()
+                },
                 complete: () => {
                     $('#btnSaveDataMapping, #btnDeleteDataMapping').attr('disabled', false);
                     $('#btnDeleteDataMapping').text('Limpar');

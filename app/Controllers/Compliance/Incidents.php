@@ -8,7 +8,7 @@ use App\Entities\ComplianceIncidentDetail;
 use App\Entities\ComplianceVulnerability;
 use App\Entities\ComplianceVulnerabilityManagement;
 use App\Entities\ComplianceVulnerabilityTreatment;
-use App\Enums\ComplianceVulnerabilityIdentificationTypesEnum;
+use App\Enums\InternalExternalType2Enum;
 use App\Libraries\DataTables;
 use App\Models\ComplianceIncidentDetailModel;
 use App\Models\ComplianceIncidentModel;

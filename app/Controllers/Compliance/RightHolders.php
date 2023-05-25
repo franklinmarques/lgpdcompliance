@@ -5,8 +5,13 @@ namespace App\Controllers\Compliance;
 use App\Controllers\BaseController;
 use App\Entities\ComplianceRightHolder;
 use App\Enums\AffirmationNegationEnum;
+use App\Enums\ComplianceRightHolderImpactEnum;
+use App\Enums\ComplianceRightHolderPriorityEnum;
+use App\Enums\ComplianceRightHolderStatusEnum;
+use App\Enums\InternalExternalType2Enum;
 use App\Libraries\DataTables;
 use App\Models\ComplianceRightHolderModel;
+use App\Models\ComplianceRightHolderTypeModel;
 use CodeIgniter\HTTP\ResponseInterface;
 use ReflectionException;
 
@@ -14,21 +19,28 @@ class RightHolders extends BaseController
 {
     public function index(): string
     {
-        return view('compliance/right_holders');
+        $data = [
+            'priorities' => ['' => 'selecione...'] + ComplianceRightHolderPriorityEnum::labels(),
+            'impacts' => ['' => 'selecione...'] + ComplianceRightHolderImpactEnum::labels(),
+            'origins' => ['' => 'selecione...'] + InternalExternalType2Enum::labels(),
+            'statuses' => ['' => 'selecione...'] + ComplianceRightHolderStatusEnum::labels(),
+        ];
+        return view('compliance/right_holders', $data);
     }
 
     public function list(): bool|string
     {
         $qb = db_connect()
-            ->table('conformidade_direitos_titulares')
-            ->select('origem, status_solicitacao, data_hora, tipo, severidade, impacto')
-            ->select('ocorreu_vazamento_dados, titular_dados, validacao_autenticidade, data_hora_tratamento')
-            ->select('plano_acoes_solicitacao, plano_acoes_realizacoes, descricao_solicitacao, id')
-            ->select("DATE_FORMAT(data_hora, '%d/%m/%Y %H:%i') AS data_hora_de", false)
-            ->select("DATE_FORMAT(data_hora_tratamento, '%d/%m/%Y %H:%i') AS data_hora_tratamento_de", false)
-            ->where('id_empresa', session('empresa'));
+            ->table('conformidade_direitos_titulares a')
+            ->select('a.origem, a.data_hora, b.descricao AS tipo, a.status_solicitacao, a.severidade, a.impacto')
+            ->select('a.ocorreu_vazamento_dados, a.titular_dados, a.validacao_autenticidade, a.data_hora_tratamento')
+            ->select('a.plano_acoes_solicitacao, a.plano_acoes_realizacoes, a.descricao_solicitacao, a.id')
+            ->select("DATE_FORMAT(a.data_hora, '%d/%m/%Y %H:%i') AS data_hora_de", false)
+            ->select("DATE_FORMAT(a.data_hora_tratamento, '%d/%m/%Y %H:%i') AS data_hora_tratamento_de", false)
+            ->join('conformidade_tipo_solicitacao_titulares b', 'b.id = a.id_tipo', 'left')
+            ->where('a.id_empresa', session('empresa'));
         if ($origin = $this->request->getPost('origin')) {
-            $qb->where('origem', $origin);
+            $qb->where('a.origem', $origin);
         }
         $sql = $qb->getCompiledSelect();
         $dt = new DataTables;
@@ -37,11 +49,11 @@ class RightHolders extends BaseController
         foreach ($output->data as $row) {
             $data[] = [
                 $row->origem,
-                $row->status_solicitacao,
                 $row->data_hora_de,
                 $row->tipo,
-                $row->severidade,
-                $row->impacto,
+                ComplianceRightHolderStatusEnum::tryFrom($row->status_solicitacao)?->label(),
+                ComplianceRightHolderPriorityEnum::tryFrom($row->severidade)?->label(),
+                ComplianceRightHolderImpactEnum::tryFrom($row->impacto)?->label(),
                 AffirmationNegationEnum::tryFrom($row->ocorreu_vazamento_dados)?->label(),
                 $row->titular_dados,
                 $row->validacao_autenticidade,
@@ -60,9 +72,28 @@ class RightHolders extends BaseController
         return json_encode($output);
     }
 
+    public function new(): false|string
+    {
+        $types = (new ComplianceRightHolderTypeModel)
+            ->where('id_empresa', session('empresa'))
+            ->orderBy('descricao')
+            ->findAll();
+        $types = ['' => 'selecione...'] + array_column($types, 'descricao', 'id');
+        $data = [
+            'types' => form_dropdown('', $types)
+        ];
+        return json_encode($data);
+    }
+
     public function edit($id): bool|string
     {
         $data = (new ComplianceRightHolderModel)->find($id);
+        $types = (new ComplianceRightHolderTypeModel)
+            ->where('id_empresa', session('empresa'))
+            ->orderBy('descricao')
+            ->findAll();
+        $types = ['' => 'selecione...'] + array_column($types, 'descricao', 'id');
+        $data->types = form_dropdown('', $types, $data->id_tipo);
         return json_encode($data);
     }
 

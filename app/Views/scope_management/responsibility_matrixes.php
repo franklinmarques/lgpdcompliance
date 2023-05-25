@@ -16,28 +16,30 @@
             </span>
     </header>
     <div class="card-body">
-        <h5 class="card-title text-center">Matriz de Responsabilidades</h5>
         <div class="row align-items-end">
             <div class="col-auto my-3" id="standard_add_button">
                 <button id="new_standard" class="btn btn-primary" onclick="addResponsibilityMatrix()"><i
-                        class="fa fa-plus"></i> Novo item
+                            class="fa fa-plus"></i> Item
                 </button>
             </div>
             <div class="col mb-3">
                 <label for="search_standard" class="form-label">Política (lei/norma)</label>
-                <select id="search_standard" name="nome" class="form-select" onchange="tableResponsibilityMatrix.draw()">
+                <select id="search_standard" name="nome" class="form-select"
+                        onchange="tableResponsibilityMatrix.draw()">
                     <option value="">Todas</option>
                 </select>
             </div>
             <div class="col mb-3">
                 <label for="search_activity" class="form-label">Atividade</label>
-                <select id="search_activity" name="nome" class="form-select" onchange="tableResponsibilityMatrix.draw()">
+                <select id="search_activity" name="nome" class="form-select"
+                        onchange="tableResponsibilityMatrix.draw()">
                     <option value="">Todas</option>
                 </select>
             </div>
             <div class="col mb-3">
                 <label for="search_committee" class="form-label">Comitê</label>
-                <select id="search_committee" name="nome" class="form-select" onchange="tableResponsibilityMatrix.draw()">
+                <select id="search_committee" name="nome" class="form-select"
+                        onchange="tableResponsibilityMatrix.draw()">
                     <option value="">Todos</option>
                 </select>
             </div>
@@ -45,52 +47,73 @@
         <div class="row-col mb-2">
             <label class="control-label">Exibir: </label>
             <div class="form-check form-check-inline">
-                <input class="form-check-input toggle-vis" id="toggle_vis_classification" type="checkbox" value="3">
+                <input class="form-check-input toggle-vis" id="toggle_vis_unit" type="checkbox" value="0">
+                <label class="form-check-label" for="toggle_vis_unit">Unidade</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input toggle-vis" id="toggle_vis_department" type="checkbox" value="1">
+                <label class="form-check-label" for="toggle_vis_department">Departamento</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input toggle-vis" id="toggle_vis_area" type="checkbox" value="2">
+                <label class="form-check-label" for="toggle_vis_area">Área</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input toggle-vis" id="toggle_vis_sector" type="checkbox" value="3">
+                <label class="form-check-label" for="toggle_vis_sector">Setor</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input toggle-vis" id="toggle_vis_classification" type="checkbox" value="6">
                 <label class="form-check-label" for="toggle_vis_classification">Classificação</label>
             </div>
             <div class="form-check form-check-inline">
-                <input class="form-check-input toggle-vis" id="toggle_vis_committee" type="checkbox" value="4">
+                <input class="form-check-input toggle-vis" id="toggle_vis_committee" type="checkbox" value="7">
                 <label class="form-check-label" for="toggle_vis_committee">Comitê</label>
             </div>
             <label class="control-label">RACIS: </label>
             <div class="form-check form-check-inline" title="Responsável">
-                <input class="form-check-input toggle-vis" id="toggle_vis_responsible" type="checkbox" value="5">
+                <input class="form-check-input toggle-vis" id="toggle_vis_responsible" type="checkbox" value="8">
                 <label class="form-check-label" for="toggle_vis_responsible">R</label>
             </div>
             <div class="form-check form-check-inline" title="Aprovador/autoridade">
-                <input class="form-check-input toggle-vis" id="toggle_vis_approved_authority" type="checkbox" value="6">
+                <input class="form-check-input toggle-vis" id="toggle_vis_approved_authority" type="checkbox" value="9">
                 <label class="form-check-label" for="toggle_vis_approved_authority">A</label>
             </div>
             <div class="form-check form-check-inline" title="Consultado">
-                <input class="form-check-input toggle-vis" id="toggle_vis_consulted" type="checkbox" value="7">
+                <input class="form-check-input toggle-vis" id="toggle_vis_consulted" type="checkbox" value="10">
                 <label class="form-check-label" for="toggle_vis_consulted">C</label>
             </div>
             <div class="form-check form-check-inline" title="Informado">
-                <input class="form-check-input toggle-vis" id="toggle_vis_informed" type="checkbox" value="8">
+                <input class="form-check-input toggle-vis" id="toggle_vis_informed" type="checkbox" value="11">
                 <label class="form-check-label" for="toggle_vis_informed">I</label>
             </div>
             <div class="form-check form-check-inline" title="Suporte">
-                <input class="form-check-input toggle-vis" id="toggle_vis_support" type="checkbox" value="9">
+                <input class="form-check-input toggle-vis" id="toggle_vis_support" type="checkbox" value="12">
                 <label class="form-check-label" for="toggle_vis_support">S</label>
             </div>
         </div>
-        <table id="table_responsibility_matrix" class="table table-sm mt-5 w-100">
-            <thead>
-            <tr class="mt-3">
-                <th>Área</th>
-                <th>Política (lei/norma)</th>
-                <th>Atividade</th>
-                <th>Classificação</th>
-                <th>Comitê responsável</th>
-                <th>R</th>
-                <th>A</th>
-                <th>C</th>
-                <th>I</th>
-                <th>S</th>
-                <th class="text-center">Ações</th>
-            </tr>
-            </thead>
-        </table>
+        <div class="table-responsive">
+            <table id="table_responsibility_matrix" class="table table-sm mt-5 w-100">
+                <thead>
+                <tr class="mt-3">
+                    <th>Unidade</th>
+                    <th>Departamento</th>
+                    <th>Área</th>
+                    <th>Setor</th>
+                    <th>Política (lei/norma)</th>
+                    <th>Atividade</th>
+                    <th>Classificação</th>
+                    <th>Comitê responsável</th>
+                    <th>R</th>
+                    <th>A</th>
+                    <th>C</th>
+                    <th>I</th>
+                    <th>S</th>
+                    <th class="text-center">Ações</th>
+                </tr>
+                </thead>
+            </table>
+        </div>
     </div>
 </section>
 <?= $this->endSection() ?>
@@ -106,44 +129,45 @@
             <div class="modal-body">
                 <form action="#" id="form_responsibility_matrix" class="row">
                     <div class="col-12 col-md-4 mb-3">
-                        <label for="group_id" class="form-label">Filtrar por grupo</label>
-                        <select id="group_id" name="id_grupo" class="form-select" onchange="getStructures()">
-                            <option value="">Todos</option>
-                        </select>
-                        <div class="invalid-feedback"></div>
-                    </div>
-                    <div class="col-12 col-md-4 mb-3">
                         <label for="unit_id" class="form-label">Filtrar por unidade</label>
                         <select id="unit_id" name="id_unidade" class="form-select" onchange="getStructures()">
-                            <option value="">Todos</option>
+                            <option value="">selecione...</option>
                         </select>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-4 mb-3">
                         <label for="department_id" class="form-label">Filtrar por departamento</label>
-                        <select id="department_id" name="id_departamento" class="form-select" onchange="getStructures()">
-                            <option value="">Todos</option>
+                        <select id="department_id" name="id_departamento" class="form-select"
+                                onchange="getStructures()">
+                            <option value="">selecione...</option>
                         </select>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-4 mb-3">
                         <label for="area_id" class="form-label">Filtrar por área</label>
                         <select id="area_id" name="id_area" class="form-select" onchange="getStructures()">
-                            <option value="">Todos</option>
+                            <option value="">selecione...</option>
                         </select>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-4 mb-3">
                         <label for="sector_id" class="form-label">Setor</label>
                         <select id="sector_id" name="id_setor" class="form-select">
-                            <option value="">Selecione...</option>
+                            <option value="">selecione...</option>
                         </select>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-md-4 mb-3">
                         <label for="standard_id" class="form-label">Política (lei/norma)</label>
                         <select id="standard_id" name="id_norma" class="form-select">
-                            <option value="">Todos</option>
+                            <option value="">selecione...</option>
+                        </select>
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 col-md-4 mb-3">
+                        <label for="committee_id" class="form-label">Comitê responsável</label>
+                        <select id="committee_id" name="id_comite" class="form-select">
+                            <option value="">selecione...</option>
                         </select>
                         <div class="invalid-feedback"></div>
                     </div>
@@ -157,18 +181,12 @@
                         <?= form_dropdown('classificacao', $classifications, '', 'id="classification" class="form-select"') ?>
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-12 col-md-4 mb-3">
-                        <label for="committee_id" class="form-label">Comitê responsável</label>
-                        <select id="committee_id" name="id_comite" class="form-select">
-                            <option value="">Todos</option>
-                        </select>
-                        <div class="invalid-feedback"></div>
-                    </div>
                 </form>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                <button type="button" class="btn btn-success" id="btnSaveResponsibilityMatrix" onclick="saveResponsibilityMatrix()">Salvar
+                <button type="button" class="btn btn-success" id="btnSaveResponsibilityMatrix"
+                        onclick="saveResponsibilityMatrix()">Salvar
                 </button>
             </div>
         </div>
@@ -186,35 +204,59 @@
                 <form action="#" id="form_assignments" class="row">
                     <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link active" id="responsible-tab" data-bs-toggle="tab" data-bs-target="#responsible-tab-pane" type="button" role="tab" aria-controls="responsible-tab-pane" aria-selected="true">Responsável</button>
+                            <button class="nav-link active" id="responsible-tab" data-bs-toggle="tab"
+                                    data-bs-target="#responsible-tab-pane" type="button" role="tab"
+                                    aria-controls="responsible-tab-pane" aria-selected="true">Responsável
+                            </button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="approved_authority-tab" data-bs-toggle="tab" data-bs-target="#approved_authority-tab-pane" type="button" role="tab" aria-controls="papproved_authority-tab-pane" aria-selected="false">Aprovador/autoridade</button>
+                            <button class="nav-link" id="approved_authority-tab" data-bs-toggle="tab"
+                                    data-bs-target="#approved_authority-tab-pane" type="button" role="tab"
+                                    aria-controls="papproved_authority-tab-pane" aria-selected="false">
+                                Aprovador/autoridade
+                            </button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="consulted-tab" data-bs-toggle="tab" data-bs-target="#consulted-tab-pane" type="button" role="tab" aria-controls="consulted-tab-pane" aria-selected="false">Consultado</button>
+                            <button class="nav-link" id="consulted-tab" data-bs-toggle="tab"
+                                    data-bs-target="#consulted-tab-pane" type="button" role="tab"
+                                    aria-controls="consulted-tab-pane" aria-selected="false">Consultado
+                            </button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="informed-tab" data-bs-toggle="tab" data-bs-target="#informed-tab-pane" type="button" role="tab" aria-controls="informed-tab-pane" aria-selected="false">Informado</button>
+                            <button class="nav-link" id="informed-tab" data-bs-toggle="tab"
+                                    data-bs-target="#informed-tab-pane" type="button" role="tab"
+                                    aria-controls="informed-tab-pane" aria-selected="false">Informado
+                            </button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="support-tab" data-bs-toggle="tab" data-bs-target="#support-tab-pane" type="button" role="tab" aria-controls="support-tab-pane" aria-selected="false">Suporte</button>
+                            <button class="nav-link" id="support-tab" data-bs-toggle="tab"
+                                    data-bs-target="#support-tab-pane" type="button" role="tab"
+                                    aria-controls="support-tab-pane" aria-selected="false">Suporte
+                            </button>
                         </li>
                     </ul>
                     <div class="tab-content" id="myTabContent">
-                        <div class="tab-pane show active" id="responsible-tab-pane" role="tabpanel" aria-labelledby="responsible-tab" tabindex="0">
-                            <select id="user_responsible" name="responsavel[]" multiple class="form-control demo2"></select>
+                        <div class="tab-pane show active" id="responsible-tab-pane" role="tabpanel"
+                             aria-labelledby="responsible-tab" tabindex="0">
+                            <select id="user_responsible" name="responsavel[]" multiple
+                                    class="form-control demo2"></select>
                         </div>
-                        <div class="tab-pane" id="approved_authority-tab-pane" role="tabpanel" aria-labelledby="approved_authority-tab" tabindex="0">
-                            <select id="user_approved_authority" name="aprovador_autoridade[]" multiple class="form-control demo2"></select>
+                        <div class="tab-pane" id="approved_authority-tab-pane" role="tabpanel"
+                             aria-labelledby="approved_authority-tab" tabindex="0">
+                            <select id="user_approved_authority" name="aprovador_autoridade[]" multiple
+                                    class="form-control demo2"></select>
                         </div>
-                        <div class="tab-pane" id="consulted-tab-pane" role="tabpanel" aria-labelledby="consulted-tab" tabindex="0">
-                            <select id="user_consulted" name="consultado[]" multiple class="form-control demo2"></select>
+                        <div class="tab-pane" id="consulted-tab-pane" role="tabpanel" aria-labelledby="consulted-tab"
+                             tabindex="0">
+                            <select id="user_consulted" name="consultado[]" multiple
+                                    class="form-control demo2"></select>
                         </div>
-                        <div class="tab-pane" id="informed-tab-pane" role="tabpanel" aria-labelledby="informed-tab" tabindex="0">
+                        <div class="tab-pane" id="informed-tab-pane" role="tabpanel" aria-labelledby="informed-tab"
+                             tabindex="0">
                             <select id="user_informed" name="informado[]" multiple class="form-control demo2"></select>
                         </div>
-                        <div class="tab-pane" id="support-tab-pane" role="tabpanel" aria-labelledby="support-tab" tabindex="0">
+                        <div class="tab-pane" id="support-tab-pane" role="tabpanel" aria-labelledby="support-tab"
+                             tabindex="0">
                             <select id="user_support" name="suporte[]" multiple class="form-control demo2"></select>
                         </div>
                     </div>
@@ -240,15 +282,16 @@
     const modalAssignments = new bootstrap.Modal(document.getElementById('modal_assignments'));
 
     const demo1 = $('.demo2').bootstrapDualListbox({
-            filterPlaceHolder: 'Filtrar',
-            moveOnSelect: false,
-            preserveSelectionOnMove: 'moved',
-            nonSelectedListLabel: 'Colaboradores disponíveis',
-            selectedListLabel: 'Colaboradores alocados',
-            helperSelectNamePostfix: false,
-            selectorMinimalHeight: 172,
-            infoText: false
-        });
+        filterPlaceHolder: 'Filtrar',
+        moveOnSelect: false,
+        preserveSelectionOnMove: 'moved',
+        nonSelectedListLabel: 'Colaboradores disponíveis',
+        selectedListLabel: 'Colaboradores alocados',
+        helperSelectNamePostfix: false,
+        selectorMinimalHeight: 172,
+        infoText: false
+    });
+
 
     const tableResponsibilityMatrix = new DataTable('#table_responsibility_matrix', {
         info: true,
@@ -259,14 +302,15 @@
         bLengthChange: false,
         searching: false,
         paging: false,
+        scrollX: true,
         ajax: {
             url: '<?= url_to('responsibility_matrixes.list') ?>',
             type: 'POST',
             data: d => {
-               d.standard_id = $('#search_standard').val();
-               d.activity = $('#search_activity').val();
-               d.committee_id = $('#search_committee').val();
-               return d;
+                d.standard_id = $('#search_standard').val();
+                d.activity = $('#search_activity').val();
+                d.committee_id = $('#search_committee').val();
+                return d;
             },
             dataSrc: json => {
                 $('#search_standard').html($(json.standards).html());
@@ -282,14 +326,15 @@
             },
             {
                 width: '30%',
-                targets: [0, 3, 4 , 5, 6, 7]
+                targets: [0, 3, 4, 5, 6, 7]
             },
             {
                 visible: false,
-                targets: [3, 4, 5, 6, 7, 8, 9]
+                targets: [0, 1, 2, 3, 6, 7, 8, 9, 10, 11, 12]
             },
             {
                 className: 'text-nowrap',
+                width: '1%',
                 targets: [-1],
                 orderable: false,
                 searchable: false
@@ -309,13 +354,12 @@
             beforeSend: () => {
                 save_method = 'add';
                 $('#form_responsibility_matrix')[0].reset();
-                $('#form_responsibility_matrix').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_responsibility_matrix').find('div.invalid-feedback').html('');
+                clearErrors('#form_responsibility_matrix');
                 $('#form_responsibility_matrix.form-group').removeClass('has-error');
                 $('#form_responsibility_matrix .help-block').empty();
             },
             success: json => {
-                $('#group_id').html($(json.groups).html());
+                $('#unit_id').html($(json.units).html());
                 $('#standard_id').html($(json.standards).html());
                 $('#committee_id').html($(json.committees).html());
                 responsibilityMatrixId = '';
@@ -333,8 +377,7 @@
             beforeSend: () => {
                 save_method = 'update';
                 $('#form_responsibility_matrix')[0].reset();
-                $('#form_responsibility_matrix').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_responsibility_matrix').find('div.invalid-feedback').html('');
+                clearErrors('#form_responsibility_matrix');
                 $('#form_responsibility_matrix.form-group').removeClass('has-error');
                 $('#form_responsibility_matrix .help-block').empty();
             },
@@ -343,7 +386,6 @@
                 $.each(json, (key, value) => {
                     $('#form_responsibility_matrix [name="' + key + '"]').val(value);
                 });
-                $('#group_id').html($(json.groups).html());
                 $('#unit_id').html($(json.units).html());
                 $('#department_id').html($(json.departments).html());
                 $('#area_id').html($(json.areas).html());
@@ -362,19 +404,22 @@
             type: 'GET',
             dataType: 'json',
             data: {
-                id_grupo: $('#group_id').val(),
                 id_unidade: $('#unit_id').val(),
                 id_departamento: $('#department_id').val(),
                 id_area: $('#area_id').val(),
                 id_setor: $('#sector_id').val(),
             },
-            beforeSend: () => { $('#group_id, #unit_id, #department_id, #area_id, #sector_id').prop('disabled', true) },
+            beforeSend: () => {
+                $('#unit_id, #department_id, #area_id, #sector_id').prop('disabled', true);
+            },
             success: json => {
                 $.each(json, (key, value) => {
                     $('#form_responsibility_matrix select[name="' + key + '"]').html($(value).html());
                 });
             },
-            complete: () => { $('#group_id, #unit_id, #department_id, #area_id, #sector_id').prop('disabled', false) }
+            complete: () => {
+                $('#unit_id, #department_id, #area_id, #sector_id').prop('disabled', false);
+            }
         });
     }
 
@@ -387,8 +432,7 @@
                 save_method = 'add';
                 $('#form_assignments')[0].reset();
                 $('#form_assignments [name="id"]').val('');
-                $('#form_assignments').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_assignments').find('div.invalid-feedback').html('');
+                clearErrors('#form_assignments');
                 $('#form_assignments.form-group').removeClass('has-error');
                 $('#form_assignments .help-block').empty();
                 $('#modal_assignments .combo_nivel1').hide();
@@ -408,7 +452,7 @@
         let url;
         let type;
         if (save_method === 'add') {
-            url = '<?= url_to('responsibility_matrixes.create') ?>'
+            url = '<?= url_to('responsibility_matrixes.create') ?>';
             type = 'POST';
         } else {
             url = ('<?= url_to('responsibility_matrixes.update', 0) ?>').replace('0', responsibilityMatrixId);
@@ -420,8 +464,7 @@
             data: $('#form_responsibility_matrix').serialize(),
             dataType: 'json',
             beforeSend: () => {
-                $('#form_responsibility_matrix').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_responsibility_matrix').find('div.invalid-feedback').html('');
+                clearErrors('#form_responsibility_matrix');
                 $('#btnSaveResponsibilityMatrix').text('Salvando...').attr('disabled', true);
             },
             success: () => {
@@ -429,14 +472,11 @@
                 tableResponsibilityMatrix.draw();
             },
             error: event => {
-                if (event.status === 422) {
-                    Object.entries(event.responseJSON).forEach(([field, message]) => {
-                        $('#form_responsibility_matrix').find('[name="' + field + '"]').addClass('is-invalid');
-                        $('#form_responsibility_matrix').find('[name="' + field + '"] + div.invalid-feedback').html(message.replace(field, '').replace('O campo', 'Este campo'));
-                    });
-                }
+                showErrors('#form_responsibility_matrix', event);
             },
-            complete: () => { $('#btnSaveResponsibilityMatrix').text('Salvar').attr('disabled', false) }
+            complete: () => {
+                $('#btnSaveResponsibilityMatrix').text('Salvar').attr('disabled', false);
+            }
         });
     }
 
@@ -447,8 +487,7 @@
             data: $('#form_assignments').serialize(),
             dataType: 'json',
             beforeSend: () => {
-                $('#form_assignments').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_assignments').find('div.invalid-feedback').html('');
+                clearErrors('#form_assignments');
                 $('#btnSaveAssignments').text('Salvando...').attr('disabled', true);
             },
             success: () => {
@@ -456,14 +495,11 @@
                 tableResponsibilityMatrix.draw();
             },
             error: event => {
-                if (event.status === 422) {
-                    Object.entries(event.responseJSON).forEach(([field, message]) => {
-                        $('#form_assignments').find('[name="' + field + '"]').addClass('is-invalid');
-                        $('#form_assignments').find('[name="' + field + '"] + div.invalid-feedback').html(message.replace(field, '').replace('O campo', 'Este campo'));
-                    });
-                }
+                showErrors('#form_assignments', event);
             },
-            complete: () => { $('#btnSaveAssignments').text('Salvar').attr('disabled', false) }
+            complete: () => {
+                $('#btnSaveAssignments').text('Salvar').attr('disabled', false);
+            }
         });
     }
 
@@ -474,7 +510,9 @@
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: () => { tableResponsibilityMatrix.draw() }
+                success: () => {
+                    tableResponsibilityMatrix.draw();
+                }
             });
         })
     }

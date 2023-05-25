@@ -32,6 +32,10 @@ return [
                 'title' => 'Estrutura de Comitês',
                 'children' => [
                     [
+                        'title' => 'Tipos',
+                        'url' => 'comite/tipos',
+                    ],
+                    [
                         'title' => 'Comitês e Membros',
                         'url' => 'comite/membros',
                     ],
@@ -42,8 +46,8 @@ return [
                 ],
             ],
             [
-                'title' => 'Estrututa Normativa',
-                'url' => 'estrutura-normativa',
+                'title' => 'Estrututa Normativa/Legal',
+                'url' => 'estrutura-normativa-legal',
             ],
             [
                 'title' => 'Matriz de Responsabilidades',
@@ -57,7 +61,7 @@ return [
         'children' => [
             [
                 'title' => 'Mapeamento de Processos',
-                'url' => 'estrutura-processual',
+                'url' => 'mapeamento-de-processos',
             ],
             [
                 'title' => 'Análise de Riscos nos Processos',

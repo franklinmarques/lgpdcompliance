@@ -4,7 +4,7 @@ namespace App\Controllers\Compliance;
 
 use App\Controllers\BaseController;
 use App\Entities\AuditProvider;
-use App\Enums\AuditProviderTypeEnum;
+use App\Enums\InternalExternalType1Enum;
 use App\Enums\AuditQuizTypeEnum;
 use App\Libraries\DataTables;
 use App\Models\AuditProviderModel;
@@ -16,7 +16,7 @@ class SupplierAudits extends BaseController
     public function index(): string
     {
         $data = [
-            'providerTypes' => ['' => 'selecione...'] + AuditProviderTypeEnum::labels(),
+            'providerTypes' => ['' => 'selecione...'] + InternalExternalType1Enum::labels(),
             'quizTypes' => ['' => 'selecione...'] + AuditQuizTypeEnum::labels(),
         ];
         return view('compliance/supplier_audits', $data);

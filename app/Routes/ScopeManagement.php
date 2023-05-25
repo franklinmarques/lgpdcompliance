@@ -5,25 +5,24 @@
  */
 
 use App\Controllers\ScopeManagement\JobStructure;
-use App\Controllers\ScopeManagement\NormativeStructure;
+use App\Controllers\ScopeManagement\NormativeLegalStructure;
 use App\Controllers\ScopeManagement\ResponsibilityMatrixes;
 use CodeIgniter\Router\RouteCollection;
 
 $routes->group('', ['filter' => ['empresa']], static function ($routes) {
 
-    $routes->group('estrutura-normativa', static function ($routes) {
-        $routes->get('/', [NormativeStructure::class, 'index'], ['as' => 'normative_structure']);
-        $routes->post('listar-normas', [NormativeStructure::class, 'listStandards'], ['as' => 'normative_structure.list_standards']);
-        $routes->post('listar-requisitos', [NormativeStructure::class, 'listRequirements'], ['as' => 'normative_structure.list_requirements']);
-        $routes->get('norma/editar/(:num)', [NormativeStructure::class, 'editStandard'], ['as' => 'normative_structure.edit_standard']);
-        $routes->get('requisito/novo', [NormativeStructure::class, 'newRequirement'], ['as' => 'normative_structure.new_requirement']);
-        $routes->get('requisito/editar/(:num)', [NormativeStructure::class, 'editRequirement'], ['as' => 'normative_structure.edit_requirement']);
-        $routes->post('norma/add', [NormativeStructure::class, 'createStandard'], ['as' => 'normative_structure.create_standard']);
-        $routes->post('requisito/add', [NormativeStructure::class, 'createRequirement'], ['as' => 'normative_structure.create_requirement']);
-        $routes->put('norma/update/(:num)', [NormativeStructure::class, 'updateStandard'], ['as' => 'normative_structure.update_standard']);
-        $routes->put('requisito/update/(:num)', [NormativeStructure::class, 'updateRequirement'], ['as' => 'normative_structure.update_requirement']);
-        $routes->delete('norma/delete/(:num)', [NormativeStructure::class, 'deleteStandard'], ['as' => 'normative_structure.delete_standard']);
-        $routes->delete('requisito/delete/(:num)', [NormativeStructure::class, 'deleteRequirement'], ['as' => 'normative_structure.delete_requirement']);
+    $routes->group('estrutura-normativa-legal', static function ($routes) {
+        $routes->get('/', [NormativeLegalStructure::class, 'index'], ['as' => 'normative_legal_structure']);
+        $routes->post('listar', [NormativeLegalStructure::class, 'list'], ['as' => 'normative_legal_structure.list']);
+        $routes->get('(:num)', [NormativeLegalStructure::class, 'edit'], ['as' => 'normative_legal_structure.edit']);
+        $routes->get('requisito/novo/(:num)', [NormativeLegalStructure::class, 'newRequirement'], ['as' => 'normative_legal_structure.new_requirement']);
+        $routes->get('requisito/(:num)', [NormativeLegalStructure::class, 'editRequirement'], ['as' => 'normative_legal_structure.edit_requirement']);
+        $routes->post('/', [NormativeLegalStructure::class, 'create'], ['as' => 'normative_legal_structure.create']);
+        $routes->post('requisito', [NormativeLegalStructure::class, 'createRequirement'], ['as' => 'normative_legal_structure.create_requirement']);
+        $routes->put('(:num)', [NormativeLegalStructure::class, 'update'], ['as' => 'normative_legal_structure.update']);
+        $routes->put('requisito/(:num)', [NormativeLegalStructure::class, 'updateRequirement'], ['as' => 'normative_legal_structure.update_requirement']);
+        $routes->delete('(:num)', [NormativeLegalStructure::class, 'delete'], ['as' => 'normative_legal_structure.delete']);
+        $routes->delete('requisito/(:num)', [NormativeLegalStructure::class, 'deleteRequirement'], ['as' => 'normative_legal_structure.delete_requirement']);
     });
 
     $routes->group('matriz-de-responsabilidades', static function ($routes) {

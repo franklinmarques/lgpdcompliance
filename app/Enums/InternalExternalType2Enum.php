@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum ComplianceVulnerabilityIdentificationTypesEnum: string
+enum InternalExternalType2Enum: string
 {
     use EnumLabelsTrait;
 

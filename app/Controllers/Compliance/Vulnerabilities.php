@@ -7,7 +7,7 @@ use App\Entities\ComplianceVulnerability;
 use App\Entities\ComplianceVulnerabilityManagement;
 use App\Entities\ComplianceVulnerabilityTreatment;
 use App\Enums\AffirmationNegationEnum;
-use App\Enums\ComplianceVulnerabilityIdentificationTypesEnum;
+use App\Enums\InternalExternalType2Enum;
 use App\Libraries\DataTables;
 use App\Models\ComplianceVulnerabilityManagementModel;
 use App\Models\ComplianceVulnerabilityModel;
@@ -24,7 +24,7 @@ class Vulnerabilities extends BaseController
             ->orderBy('id')->findAll();
         $data = [
             'codes' => array_column($model, 'id', 'id'),
-            'identificationTypes' => ComplianceVulnerabilityIdentificationTypesEnum::labels(),
+            'identificationTypes' => InternalExternalType2Enum::labels(),
         ];
         return view('compliance/vulnerabilities', $data);
     }

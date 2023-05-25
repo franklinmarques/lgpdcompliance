@@ -32,6 +32,10 @@ module.exports = {
     module: {
         rules: [
             {
+                test: /\.ts?$/,
+                use: 'ts-loader'
+            },
+            {
                 test: /\.m?js$/,
                 exclude: /node_modules/,
                 use: {
@@ -126,6 +130,7 @@ module.exports = {
         ]
     },
     resolve: {
+        extensions: ['.ts', '.js'],
         alias: {
             jQuery: path.resolve(__dirname, 'node_modules/jquery'),
         },

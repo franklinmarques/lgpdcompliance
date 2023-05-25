@@ -6,14 +6,12 @@ use App\Controllers\BaseController;
 use App\Entities\CommitteeMember;
 use App\Entities\CompanyArea;
 use App\Entities\CompanyDepartment;
-use App\Entities\CompanyGroup;
 use App\Entities\CompanySector;
 use App\Entities\CompanyUnit;
 use App\Enums\CommitteeMemberFunctionEnum;
 use App\Enums\CommitteeTypeEnum;
 use App\Libraries\DataTables;
 use App\Models\CommitteeMemberModel;
-use App\Models\CompanyGroupModel;
 use App\Models\UserModel;
 use CodeIgniter\HTTP\ResponseInterface;
 use ReflectionException;
@@ -22,17 +20,12 @@ class Members extends BaseController
 {
     public function index(): string
     {
-        $groups = (new CompanyGroupModel)
-            ->where('id_empresa', session('empresa'))
-            ->orderBy('nome', 'asc')
-            ->findAll();
         $users = (new UserModel)
             ->where('id_empresa', session('empresa'))
             ->orderBy('nome', 'asc')
             ->findAll();
         $data = [
             'committeeTypes' => CommitteeTypeEnum::labels(),
-            'groups' => ['' => 'selecione...'] + array_column($groups, 'nome', 'id'),
             'users' => ['' => 'selecione...'] + array_column($users, 'nome', 'id'),
             'functions' => ['' => 'selecione...'] + CommitteeMemberFunctionEnum::labels(),
         ];
@@ -42,14 +35,14 @@ class Members extends BaseController
     public function list(): bool|string
     {
         $qb = (new CommitteeMemberModel)->builder()
-            ->select('b.nome AS usuario, a.tipo_comite, c.nome AS grupo, d.nome AS unidade')
-            ->select('e.nome AS departamento, f.nome AS area, g.nome AS setor')
+            ->select('b.nome AS usuario, c.nome AS tipo_comite')
+            ->select('d.nome AS unidade, e.nome AS departamento, f.nome AS area, g.nome AS setor')
             ->select('a.data_adesao, a.data_desligamento, a.id')
             ->select("DATE_FORMAT(a.data_adesao, '%d/%m/%Y') AS data_adesao_de", false)
             ->select("DATE_FORMAT(a.data_desligamento, '%d/%m/%Y') AS data_desligamento_de", false)
             ->from('comite_membros a')
             ->join('usuarios b', 'b.id = a.id_usuario')
-            ->join('empresa_grupos c', 'c.id = a.id_grupo', 'left')
+            ->join('comite_tipos c', 'c.id = a.id_tipo')
             ->join('empresa_unidades d', 'd.id = a.id_unidade', 'left')
             ->join('empresa_departamentos e', 'e.id = a.id_departamento', 'left')
             ->join('empresa_areas f', 'f.id = a.id_area', 'left')
@@ -65,7 +58,6 @@ class Members extends BaseController
             $data[] = [
                 $row->usuario,
                 $row->tipo_comite,
-                $row->grupo,
                 $row->unidade,
                 $row->departamento,
                 $row->area,
@@ -80,6 +72,11 @@ class Members extends BaseController
         return json_encode($output);
     }
 
+    public function new()
+    {
+
+    }
+
     public function edit($id): bool|string
     {
         $data = (new CommitteeMemberModel)->find($id);
@@ -88,26 +85,20 @@ class Members extends BaseController
 
     public function getUser(): false|string
     {
-        $group = new CompanyGroup(['id' => $this->request->getGet('id_grupo')]);
-        $unit = new CompanyUnit(['id' => $group->id ? $this->request->getGet('id_unidade') : null]);
+        $unit = new CompanyUnit(['id' => $this->request->getGet('id_unidade')]);
         $department = new CompanyDepartment(['id' => $unit->id ? $this->request->getGet('id_departamento') : null]);
         $area = new CompanyArea(['id' => $department->id ? $this->request->getGet('id_area') : null]);
         $sector = new CompanySector(['id' => $area->id ? $this->request->getGet('id_setor') : null]);
 
-        $units = array_column($group->units, 'nome', 'id');
         $departments = array_column($unit->departments, 'nome', 'id');
         $areas = array_column($department->areas, 'nome', 'id');
         $sectors = array_column($area->sectors, 'nome', 'id');
 
-        asort($units);
         asort($departments);
         asort($areas);
         asort($sectors);
 
         $users = (new UserModel)->where('id_empresa', session('empresa'));
-        if ($group->id) {
-            $users->where('id_grupo', $group->id);
-        }
         if ($unit->id) {
             $users->where('id_unidade', $unit->id);
         }
@@ -123,7 +114,6 @@ class Members extends BaseController
         $users = $users->orderBy('nome', 'asc')->findAll();
         $users = array_column($users, 'nome', 'id');
         $data = [
-            'id_unidade' => form_dropdown('', ['' => 'selecione...'] + $units, $unit->id),
             'id_departamento' => form_dropdown('', ['' => 'selecione...'] + $departments, $department->id),
             'id_area' => form_dropdown('', ['' => 'selecione...'] + $areas, $area->id),
             'id_setor' => form_dropdown('', ['' => 'selecione...'] + $sectors, $sector->id),

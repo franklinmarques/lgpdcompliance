@@ -1,7 +1,6 @@
 <?php
 /**
  * @var array $committeeTypes
- * @var array $groups
  * @var array $users
  * @var array $functions
  */
@@ -57,7 +56,6 @@
             <tr class="mt-3">
                 <th>Membro</th>
                 <th>Comitie</th>
-                <th>Grupo</th>
                 <th>Unidade</th>
                 <th>Departamento</th>
                 <th>Área</th>
@@ -82,11 +80,6 @@
             </div>
             <div class="modal-body">
                 <form action="#" id="form_member" class="row">
-                    <div class="col-12 col-md-6 mb-3">
-                        <label for="group_id" class="form-label">Grupo</label>
-                        <?= form_dropdown('id_grupo', $groups, '', 'id="group_id" class="form-select" onchange="getUser()"') ?>
-                        <div class="invalid-feedback"></div>
-                    </div>
                     <div class="col-12 col-md-6 mb-3">
                         <label for="unit_id" class="form-label">Unidade</label>
                         <select id="unit_id" name="id_unidade" class="form-select" onchange="getUser()">
