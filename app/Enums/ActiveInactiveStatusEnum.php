@@ -2,8 +2,10 @@
 
 namespace App\Enums;
 
-enum EadClientStatusEnum: int
+enum ActiveInactiveStatusEnum: int
 {
+    use EnumLabelsTrait;
+
     case ATIVO = 1;
     case INATIVO = 0;
 

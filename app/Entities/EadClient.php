@@ -2,7 +2,7 @@
 
 namespace App\Entities;
 
-use App\Enums\EadClientStatusEnum;
+use App\Enums\ActiveInactiveStatusEnum;
 use CodeIgniter\Entity\Entity;
 use CodeIgniter\I18n\Time;
 
@@ -25,7 +25,7 @@ class EadClient extends Entity implements AuthEntityInterface
 {
     public function setStatus(?int $value = null): static
     {
-        $this->attributes['status'] = EadClientStatusEnum::tryFrom($value)?->value;
+        $this->attributes['status'] = ActiveInactiveStatusEnum::tryFrom($value)?->value;
         return $this;
     }
 }

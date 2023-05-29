@@ -1,9 +1,3 @@
-<?php
-/**
- * @var array $categories
- */
-?>
-
 <?= $this->extend('layout/default') ?>
 
 <?= $this->section('content') ?>
@@ -15,21 +9,18 @@
         </span>
     </header>
     <div class="card-body">
-        <h5 class="card-title text-center">Tipos de documentos</h5>
         <div class="row my-4">
             <div class="col-auto">
                 <button id="new_docuemnt_type" onclick="addDocumentType()" class="btn btn-primary">
-                    <i class="fa fa-plus"></i> Novo tipo de documento
+                    <i class="fa fa-plus"></i> Tipo de documento
                 </button>
             </div>
         </div>
-        <table id="table_document_type" class="table table-sm mt-5 w-100">
+        <table id="table_document_type" class="table table-striped table-sm mt-5 w-100">
             <thead>
             <tr class="mt-3">
-                <th>Código</th>
-                <th>Categoria</th>
-                <th>Descrição</th>
-                <th class="text-center">Ações</th>
+                <th scope="col">Nome</th>
+                <th scope="col" class="text-center">Ações</th>
             </tr>
             </thead>
         </table>
@@ -48,13 +39,8 @@
             <div class="modal-body">
                 <form action="#" id="form_document_type" class="row">
                     <div class="col-12 mb-3">
-                        <label for="category" class="form-label">Categoria <i class="text-danger">*</i></label>
-                        <?= form_dropdown('categoria', ['' => 'selecione...'] + $categories, '', 'id="category" class="form-select"') ?>
-                        <div class="invalid-feedback"></div>
-                    </div>
-                    <div class="col-12 mb-3">
-                        <label for="description" class="form-label">Descrição <i class="text-danger">*</i></label>
-                        <input id="description" name="descricao" class="form-control">
+                        <label for="name" class="form-label">Nome <i class="text-danger">*</i></label>
+                        <input id="name" name="nome" class="form-control">
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>
@@ -87,16 +73,7 @@
         },
         columnDefs: [
             {
-                width: '80%',
-                targets: [2]
-            },
-            {
-                width: '20%',
-                className: 'text-center',
-                targets: [1]
-            },
-            {
-                className: 'text-end',
+                width: '100%',
                 targets: [0]
             },
             {
@@ -114,7 +91,7 @@
         clearErrors('#form_document_type');
         $('#form_document_type.form-group').removeClass('has-error');
         $('#form_document_type .help-block').empty();
-        $('#modal_document_type .modal-title').text('Adicionar tipo de documento');
+        $('#modal_document_type .modal-title').text('Novo tipo de documento');
         documentTypeId = '';
         modalDocumentType.show();
     }
@@ -136,7 +113,7 @@
                 $.each(json, (key, value) => {
                     $('#form_document_type [name="' + key + '"]').val(value);
                 });
-                $('#modal_document_type .modal-title').text('Editar tipo de documento');
+                $('#modal_document_type .modal-title').text('Edição de tipo de documento');
                 modalDocumentType.show();
             }
         });
@@ -165,18 +142,24 @@
                 modalDocumentType.hide();
                 tableDocumentType.draw();
             },
-            error: event => { showErrors('#form_document_type', event) },
-            complete: () => { $('#btnSaveRisk').text('Salvar').attr('disabled', false) }
+            error: event => {
+                showErrors('#form_document_type', event)
+            },
+            complete: () => {
+                $('#btnSaveRisk').text('Salvar').attr('disabled', false);
+            }
         });
     }
 
     function deleteDocumentType(url, label) {
-        confirmDeletion('Deseja remover o tipo de documento "#' + label + '"?', () => {
+        confirmDeletion('Deseja remover o tipo de documento ' + label + '"?', () => {
             $.ajax({
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: () => { tableDocumentType.draw() }
+                success: () => {
+                    tableDocumentType.draw();
+                }
             });
         })
     }

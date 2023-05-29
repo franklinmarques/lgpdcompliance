@@ -4,6 +4,7 @@
  * @var RouteCollection $routes
  */
 
+use App\Controllers\Compliance\Documents;
 use App\Controllers\Compliance\Incidents;
 use App\Controllers\Compliance\ProcessesMapping;
 use App\Controllers\Compliance\ReceivedAudits;
@@ -147,6 +148,17 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
         $routes->post('detalhes/(:num)', [SupplierAudits::class, 'updateDetails'], ['as' => 'supplier_audits.update_details']);
         $routes->delete('(:num)', [SupplierAudits::class, 'delete'], ['as' => 'supplier_audits.delete']);
 //        });
+    });
+
+    $routes->group('gestao-de-documentos', static function ($routes) {
+        $routes->get('/', [Documents::class, 'index'], ['as' => 'documents']);
+        $routes->post('listar', [Documents::class, 'list'], ['as' => 'documents.list']);
+        $routes->get('novo', [Documents::class, 'new'], ['as' => 'documents.new']);
+        $routes->get('(:num)', [Documents::class, 'edit'], ['as' => 'documents.edit']);
+        $routes->get('filtrar-estruturaas', [Documents::class, 'filterStructures'], ['as' => 'documents.filter_structures']);
+        $routes->post('/', [Documents::class, 'create'], ['as' => 'documents.create']);
+        $routes->put('(:num)', [Documents::class, 'update'], ['as' => 'documents.update']);
+        $routes->delete('(:num)', [Documents::class, 'delete'], ['as' => 'documents.delete']);
     });
 
 });

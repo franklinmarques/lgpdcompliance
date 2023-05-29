@@ -22,13 +22,11 @@ class DocumentTypeModel extends Model
     protected $useSoftDeletes = false;
     protected $protectFields = true;
     protected $allowedFields = [
-        'id_empresa',
-        'categoria',
-        'descricao',
+        'nome',
     ];
 
     // Dates
-    protected $useTimestamps = false;
+    protected $useTimestamps = true;
     protected $dateFormat = 'datetime';
     protected $createdField = 'created_at';
     protected $updatedField = 'updated_at';
@@ -36,9 +34,7 @@ class DocumentTypeModel extends Model
 
     // Validation
     protected $validationRules = [
-        'id_empresa' => 'required|is_natural_no_zero|max_length[11]',
-        'categoria' => 'required|max_length[11]',
-        'descricao' => 'required|max_length[255]',
+        'nome' => 'required|max_length[255]',
     ];
     protected $validationMessages = [];
     protected $skipValidation = false;

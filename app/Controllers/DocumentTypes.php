@@ -2,33 +2,30 @@
 
 namespace App\Controllers;
 
-use App\Controllers\BaseController;
 use App\Entities\DocumentType;
-use App\Enums\DocumentTypeCategoryEnum;
 use App\Libraries\DataTables;
 use App\Models\DocumentTypeModel;
+use CodeIgniter\HTTP\ResponseInterface;
+use ReflectionException;
 
 class DocumentTypes extends BaseController
 {
-    public function index() :string
+    public function index(): string
     {
-        $data = ['categories' => DocumentTypeCategoryEnum::labels()];
-        return view('document_types', $data);
+        return view('document_types');
     }
 
-    public function list()
+    public function list(): false|string
     {
         $sql = (new DocumentTypeModel)
             ->builder()
-            ->select('categoria, descricao, id')
+            ->select('nome, id')
             ->getCompiledSelect();
         $output = (new DataTables)->query($sql);
         $data = [];
         foreach ($output->data as $row) {
             $data[] = [
-                $row->id,
-                DocumentTypeCategoryEnum::tryFrom($row->categoria)?->value,
-                $row->descricao,
+                $row->nome,
                 '<button class="btn btn-sm btn-primary" onclick="editDocumentType(\'' . url_to('document_types.edit', (int)$row->id) . '\')" title="Editar tipo de documento"><i class="fa fa-pencil"></i></button>
                  <button class="btn btn-sm btn-danger" onclick="deleteDocumentType(\'' . url_to('document_types.delete', (int)$row->id) . '\',\'' . $row->id . '\')" title="Excluir tipo de documento"><i class="fa fa-trash"></i></button>',
             ];
@@ -37,13 +34,16 @@ class DocumentTypes extends BaseController
         return json_encode($output);
     }
 
-    public function edit($id)
+    public function edit($id): false|string
     {
         $data = (new DocumentTypeModel)->find($id);
         return json_encode($data);
     }
-    
-    public function create()
+
+    /**
+     * @throws ReflectionException
+     */
+    public function create(): ResponseInterface
     {
         $data = new DocumentType($this->request->getRawInput());
         $model = new DocumentTypeModel;
@@ -52,7 +52,10 @@ class DocumentTypes extends BaseController
         }
         return $this->response->setJSON(['message' => 'Tipo de documento cadastrado com sucesso'])->setStatusCode(201);
     }
-    
+
+    /**
+     * @throws ReflectionException
+     */
     public function update($id)
     {
         $data = new DocumentType($this->request->getRawInput());
@@ -62,8 +65,8 @@ class DocumentTypes extends BaseController
         }
         return $this->response->setJSON(['message' => 'Tipo de documento atualizado com sucesso']);
     }
-    
-    public function delete($id)
+
+    public function delete($id): ResponseInterface
     {
         (new DocumentTypeModel)->delete($id);
         return $this->response->setJSON(['message' => 'Tipo de documento removido com sucesso']);
