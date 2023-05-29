@@ -4,6 +4,7 @@
  * @var RouteCollection $routes
  */
 
+use App\Controllers\Compliance\AuditPlatforms;
 use App\Controllers\Compliance\Documents;
 use App\Controllers\Compliance\Incidents;
 use App\Controllers\Compliance\ProcessesMapping;
@@ -159,6 +160,15 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
         $routes->post('/', [Documents::class, 'create'], ['as' => 'documents.create']);
         $routes->put('(:num)', [Documents::class, 'update'], ['as' => 'documents.update']);
         $routes->delete('(:num)', [Documents::class, 'delete'], ['as' => 'documents.delete']);
+    });
+
+    $routes->group('plataformas-de-auditorias', static function ($routes) {
+        $routes->get('/', [AuditPlatforms::class, 'index'], ['as' => 'audit_platforms']);
+        $routes->post('listar', [AuditPlatforms::class, 'list'], ['as' => 'audit_platforms.list']);
+        $routes->get('(:num)', [AuditPlatforms::class, 'edit'], ['as' => 'audit_platforms.edit']);
+        $routes->post('/', [AuditPlatforms::class, 'create'], ['as' => 'audit_platforms.create']);
+        $routes->put('(:num)', [AuditPlatforms::class, 'update'], ['as' => 'audit_platforms.update']);
+        $routes->delete('(:num)', [AuditPlatforms::class, 'delete'], ['as' => 'audit_platforms.delete']);
     });
 
 });

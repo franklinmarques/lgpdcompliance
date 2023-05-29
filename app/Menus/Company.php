@@ -147,6 +147,10 @@ return [
                 ],
             ],
             [
+                'title' => 'Ctrl. Plataformas de Auditorias',
+                'url' => 'plataformas-de-auditorias',
+            ],
+            [
                 'title' => 'Programas de Capacitação',
                 'url' => 'programas-de-capacitacao',
             ],
