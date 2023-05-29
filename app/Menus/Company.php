@@ -147,7 +147,7 @@ return [
                 ],
             ],
             [
-                'title' => 'Ctrl. Plataformas de Auditorias',
+                'title' => 'Controle de Plataformas de Auditorias',
                 'url' => 'plataformas-de-auditorias',
             ],
             [

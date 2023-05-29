@@ -9,7 +9,7 @@
         </span>
     </header>
     <div class="card-body">
-        <div class="row align-items-end my-4">
+        <div class="row align-items-end my-3">
             <div class="col-auto">
                 <button id="new_platform" onclick="addPlatform()" class="btn btn-primary">
                     <i class="fa fa-plus"></i> Plataforma
@@ -20,6 +20,11 @@
                 <select id="search_client" class="form-select" onchange="tablePlatform.draw()">
                     <option value="">Todos</option>
                 </select>
+            </div>
+            <div class="col-auto">
+                <button id="print_standard" class="btn btn-primary">
+                    <i class="fa fa-print"></i> Imprimir
+                </button>
             </div>
         </div>
         <div class="table-responsive">
