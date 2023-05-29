@@ -3,8 +3,6 @@
 namespace App\Controllers\Compliance;
 
 use App\Controllers\BaseController;
-use App\Entities\CompanyDepartment;
-use App\Entities\CompanyUnit;
 use App\Entities\Document;
 use App\Enums\ActiveInactiveStatusEnum;
 use App\Libraries\DataTables;
@@ -14,9 +12,7 @@ use App\Models\CompanyDepartmentModel;
 use App\Models\CompanyUnitModel;
 use App\Models\DocumentModel;
 use App\Models\DocumentTypeModel;
-use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
-use Psr\Log\LoggerInterface;
 use ReflectionException;
 
 class Documents extends BaseController
@@ -39,12 +35,12 @@ class Documents extends BaseController
             ->join('empresa_departamentos c', 'c.id = a.id_departamento', 'left')
             ->join('empresa_areas d', 'd.id = a.id_area', 'left')
             ->where('a.id_empresa', session('empresa'));
-        if ($typeId = $this->request->getPost('type_id')) {
-            $qb->where('a.origem', $typeId);
+        $querySearch = $qb->orderBy('tipo')->get(reset: false)->getResultArray();
+        if ($typeId = $this->request->getPost('type')) {
+            $qb->where('a.id_tipo', $typeId);
         }
         $sql = $qb->getCompiledSelect();
-        $dt = new DataTables;
-        $output = $dt->query($sql);
+        $output = (new DataTables)->query($sql);
         $data = [];
         foreach ($output->data as $row) {
             $data[] = [
@@ -60,8 +56,7 @@ class Documents extends BaseController
             ];
         }
         $output->data = $data;
-        $types = array_column($dt->getResult(), 'tipo', 'id_tipo');
-        asort($types);
+        $types = array_column($querySearch, 'tipo', 'id_tipo');
         $output->types = form_dropdown('', ['' => 'Todos'] + $types, $typeId);
         return json_encode($output);
     }

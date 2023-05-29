@@ -24,7 +24,7 @@
             </div>
             <div class="col-4">
                 <label for="search_type" class="form-label">Selecionar tipo de documento</label>
-                <select id="search_type" name="tipo" class="form-select" onchange="tableDocument().draw()">
+                <select id="search_type" name="tipo" class="form-select" onchange="tableDocument.draw()">
                     <option value="">Todos</option>
                 </select>
             </div>
@@ -153,7 +153,7 @@
             url: '<?= url_to('documents.list') ?>',
             type: 'POST',
             data: d => {
-                d.origin = $('#search_type').val();
+                d.type = $('#search_type').val();
                 return d;
             },
             dataSrc: json => {
