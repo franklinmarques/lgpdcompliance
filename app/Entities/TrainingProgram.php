@@ -2,25 +2,24 @@
 
 namespace App\Entities;
 
-use CodeIgniter\Entity\Entity;
 use CodeIgniter\I18n\Time;
 
 /**
  * @property int $id_empresa
  * @property string $titulo
- * @property string|null $tipo
+ * @property null|string $tipo
  * @property string $nome_responsavel
  * @property Time $data_execucao
- * @property string|null $classificacao
- * @property string|null $documentos_apoio
- * @property string|null $abrangencia_programa
- * @property string|null $programa_realizado
+ * @property null|string $classificacao
+ * @property null|string $documentos_apoio
+ * @property null|string $abrangencia_programa
+ * @property null|string $programa_realizado
  */
-class TrainingProgram extends Entity
+class TrainingProgram extends AbstractEntity
 {
     protected $datamap = [];
-    protected $dates   = ['created_at', 'updated_at', 'deleted_at'];
-    protected $casts   = [
+    protected $dates = ['created_at', 'updated_at'];
+    protected $casts = [
         'id_empresa' => 'int',
         'titulo' => 'string',
         'tipo' => '?string',

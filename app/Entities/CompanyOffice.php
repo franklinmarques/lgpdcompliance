@@ -3,7 +3,6 @@
 namespace App\Entities;
 
 use App\Models\CompanyFunctionModel;
-use CodeIgniter\Entity\Entity;
 
 /**
  * @property int $id
@@ -12,11 +11,16 @@ use CodeIgniter\Entity\Entity;
  * @property int|null $familia_cbo
  * @property CompanyFunction[] $functions
  */
-class CompanyOffice extends Entity
+class CompanyOffice extends AbstractEntity
 {
     protected $datamap = [];
-    protected $dates = ['created_at', 'updated_at', 'deleted_at'];
-    protected $casts = [];
+    protected $dates = ['created_at', 'updated_at'];
+    protected $casts = [
+        'id' => 'int',
+        'id_empresa' => 'int',
+        'nome' => 'string',
+        'familia_cbo' => '?int',
+    ];
 
     public function getFunctions(): array
     {

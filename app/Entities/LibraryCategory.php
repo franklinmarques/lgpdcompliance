@@ -11,7 +11,7 @@ use CodeIgniter\Entity\Entity;
 class LibraryCategory extends Entity
 {
     protected $datamap = [];
-    protected $dates   = ['created_at', 'updated_at', 'deleted_at'];
+    protected $dates   = ['created_at', 'updated_at'];
     protected $casts   = [
         'id' => 'int',
         'nome' => 'string',

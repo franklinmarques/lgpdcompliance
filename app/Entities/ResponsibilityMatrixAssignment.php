@@ -6,18 +6,18 @@ use CodeIgniter\Entity\Entity;
 
 /**
  * 
- * @property int $id_matriz_responsabilidade',
- * @property int $id_usuario',
- * @property int $responsavel',
- * @property int $aprovador_autoridade',
- * @property int $consultado',
- * @property int $informado',
- * @property int $suporte',
+ * @property int $id_matriz_responsabilidade
+ * @property int $id_usuario
+ * @property int $responsavel
+ * @property int $aprovador_autoridade
+ * @property int $consultado
+ * @property int $informado
+ * @property int $suporte
  */
 class ResponsibilityMatrixAssignment extends Entity
 {
     protected $datamap = [];
-    protected $dates   = ['created_at', 'updated_at', 'deleted_at'];
+    protected $dates   = ['created_at', 'updated_at'];
     protected $casts   = [
         'id_matriz_responsabilidade' => 'int',
         'id_usuario' => 'int',

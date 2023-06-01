@@ -3,19 +3,18 @@
 namespace App\Entities;
 
 use App\Enums\ComplianceThreatRiskResponseEnum;
-use CodeIgniter\Entity\Entity;
 
 /**
  * @property int $id_ameaca
  * @property int $id_empresa
  * @property string $fator_ameaca
- * @property string|null $resposta_ameaca
- * @property string|null $controles
+ * @property null|string $resposta_ameaca
+ * @property null|string $controles
  */
-class ComplianceThreatManagement extends Entity
+class ComplianceThreatManagement extends AbstractEntity
 {
     protected $datamap = [];
-    protected $dates = ['created_at', 'updated_at', 'deleted_at'];
+    protected $dates = ['created_at', 'updated_at'];
     protected $casts = [
         'id_ameaca' => 'int',
         'fator_ameaca' => 'string',

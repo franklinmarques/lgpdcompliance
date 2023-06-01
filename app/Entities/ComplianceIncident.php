@@ -2,7 +2,6 @@
 
 namespace App\Entities;
 
-use CodeIgniter\Entity\Entity;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -11,14 +10,14 @@ use CodeIgniter\I18n\Time;
  * @property string $descricao
  * @property int|null $ano
  * @property Time|null $data_hora
- * @property string|null $origem
- * @property string|null $departamento_responsavel
- * @property string|null $departamentos_afetados
+ * @property null|string $origem
+ * @property null|string $departamento_responsavel
+ * @property null|string $departamentos_afetados
  */
-class ComplianceIncident extends Entity
+class ComplianceIncident extends AbstractEntity
 {
     protected $datamap = [];
-    protected $dates = ['created_at', 'updated_at', 'deleted_at'];
+    protected $dates = ['created_at', 'updated_at'];
     protected $casts = [
         'id' => 'int',
         'id_empresa' => 'int',

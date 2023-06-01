@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Entities\CompanySector;
-use CodeIgniter\Model;
 
 /**
  * @method CompanySector|CompanySector[]|array|null|object find($id = null);
@@ -11,7 +10,7 @@ use CodeIgniter\Model;
  * @method CompanySector[]|array|null findColumn(string $columnName)
  * @method CompanySector|array|null|object first()
  */
-class CompanySectorModel extends Model
+class CompanySectorModel extends AbstractModel
 {
     protected $DBGroup = 'default';
     protected $table = 'empresa_setores';

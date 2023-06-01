@@ -6,33 +6,33 @@ use CodeIgniter\Entity\Entity;
 
 /**
  * @property int $id_processo
- * @property string|null $responsavel
- * @property string|null $dados_pessoais_envolvidos
- * @property string|null $descricao
- * @property string|null $tipo_dado
- * @property string|null $titulares_dados_pessoais
- * @property string|null $finalidade
- * @property string|null $base_legal
- * @property string|null $justificativa_legal
+ * @property null|string $responsavel
+ * @property null|string $dados_pessoais_envolvidos
+ * @property null|string $descricao
+ * @property null|string $tipo_dado
+ * @property null|string $titulares_dados_pessoais
+ * @property null|string $finalidade
+ * @property null|string $base_legal
+ * @property null|string $justificativa_legal
  * @property int $necessario_ripd_dpia
  * @property int $necessario_lia
- * @property string|null $tipo_fluxo_dado
- * @property string|null $documentos_envolvidos
- * @property string|null $sistema_armazenamento
- * @property string|null $local_tratamento
- * @property string|null $departamentos_envolvidos
+ * @property null|string $tipo_fluxo_dado
+ * @property null|string $documentos_envolvidos
+ * @property null|string $sistema_armazenamento
+ * @property null|string $local_tratamento
+ * @property null|string $departamentos_envolvidos
  * @property int $compartilhamento_dados
- * @property string|null $padroes_protecao
- * @property string|null $probabilidade_ocorrencia
- * @property string|null $grau_impacto
- * @property string|null $resultado_analise_risco
- * @property string|null $recursos_mitigar_eliminar_risco_acesso
- * @property string|null $tecnicas_mitigacao
- * @property string|null $tempo_retencao_dados
- * @property string|null $justificativa_retencao
- * @property string|null $tipo_processo
- * @property string|null $grau_classificacao
- * @property string|null $papel_empresa
+ * @property null|string $padroes_protecao
+ * @property null|string $probabilidade_ocorrencia
+ * @property null|string $grau_impacto
+ * @property null|string $resultado_analise_risco
+ * @property null|string $recursos_mitigar_eliminar_risco_acesso
+ * @property null|string $tecnicas_mitigacao
+ * @property null|string $tempo_retencao_dados
+ * @property null|string $justificativa_retencao
+ * @property null|string $tipo_processo
+ * @property null|string $grau_classificacao
+ * @property null|string $papel_empresa
  * @property int $dados_rastreaveis_via_sistema
  */
 class CompanyDataMapping extends Entity

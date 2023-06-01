@@ -3,20 +3,19 @@
 namespace App\Entities;
 
 use App\Models\CompanyDepartmentModel;
-use CodeIgniter\Entity\Entity;
 
 /**
  * @property int $id
  * @property int $id_empresa
  * @property string $nome
- * @property string|null $responsavel_compliance
- * @property string|null $responsavel_seguranca
+ * @property null|string $responsavel_compliance
+ * @property null|string $responsavel_seguranca
  * @property CompanyDepartment[] $departments
  */
-class CompanyUnit extends Entity
+class CompanyUnit extends AbstractEntity
 {
     protected $datamap = [];
-    protected $dates = ['created_at', 'updated_at', 'deleted_at'];
+    protected $dates = ['created_at', 'updated_at'];
     protected $casts = [
         'id' => 'int',
         'id_empresa' => 'int',

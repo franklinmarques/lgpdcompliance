@@ -63,14 +63,10 @@ class Documents extends BaseController
 
     public function new(): false|string
     {
-        $types = (new DocumentTypeModel)->orderBy('nome')->asArray()->findAll();
-        $types = ['' => 'selecione...'] + array_column($types, 'nome', 'id');
-        $committees = (new CommitteeTypeModel)->where('id_empresa', session('empresa'))
-            ->orderBy('nome')->asArray()->findAll();
-        $committees = ['' => 'selecione...'] + array_column($committees, 'nome', 'id');
-        $units = (new CompanyUnitModel)->where('id_empresa', session('empresa'))
-            ->orderBy('nome')->asArray()->findAll();
-        $units = ['' => 'selecione...'] + array_column($units, 'nome', 'id');
+        $types = (new DocumentTypeModel)->findOptions('nome', 'selecione...');
+        $company = ['id_empresa' => session('empresa')];
+        $committees = (new CommitteeTypeModel)->where($company)->findOptions('nome', 'selecione...');
+        $units = (new CompanyUnitModel)->where($company)->findOptions('nome', 'selecione...');
         $data = [
             'types' => form_dropdown('', $types),
             'committees' => form_dropdown('', $committees),
@@ -85,27 +81,29 @@ class Documents extends BaseController
         if (empty($data)) {
             return $this->response->setJSON('Documento não encontrado')->setStatusCode(400);
         }
-        $types = (new DocumentTypeModel)->orderBy('nome')->asArray()->findAll();
-        $types = ['' => 'selecione...'] + array_column($types, 'nome', 'id');
-        $committees = (new CommitteeTypeModel)->where('id_empresa', session('empresa'))
-            ->orderBy('nome')->asArray()->findAll();
-        $committees = array_column($committees, 'nome', 'id');
-        $units = (new CompanyUnitModel)->where('id_empresa', session('empresa'))
-            ->orderBy('nome')->asArray()->findAll();
-        $units = array_column($units, 'nome', 'id');
-        $departments = (new CompanyDepartmentModel)
-            ->where('id_unidade', $units ? $data->id_unidade : null)
-            ->orderBy('nome')->asArray()->findAll();
-        $departments = array_column($departments, 'nome', 'id');
-        $areas = (new CompanyAreaModel)
-            ->where('id_departamento', $departments ? $data->id_departamento : null)
-            ->orderBy('nome')->asArray()->findAll();
-        $areas = array_column($areas, 'nome', 'id');
-        $data->types = form_dropdown('', $types, $data->id_tipo);
-        $data->committees = form_dropdown('', ['' => 'selecione...'] + $committees, $data->id_comite);
-        $data->units = form_dropdown('', ['' => 'selecione...'] + $units, $data->id_unidade);
-        $data->departments = form_dropdown('', ['' => 'selecione...'] + $departments, $data->id_departamento);
-        $data->areas = form_dropdown('', ['' => 'selecione...'] + $areas, $data->id_area);
+        $optTypes = (new DocumentTypeModel)->findOptions('nome', 'selecione...');
+        $company = ['id_empresa' => session('empresa')];
+        $optCommittees = (new CommitteeTypeModel)->where($company)->findOptions('nome', 'selecione...');
+        $optUnits = (new CompanyUnitModel)->where($company)->findOptions('nome', 'selecione...');
+        if ($data->id_unidade and array_key_exists($data->id_unidade, $optUnits)) {
+            $optDepartments = (new CompanyDepartmentModel)
+                ->where('id_unidade', $data->id_unidade)
+                ->findOptions('nome', 'selecione...');
+        } else {
+            $optDepartments = ['' => 'selecione...'];
+        }
+        if ($data->id_departamento and array_key_exists($data->id_departamento, $optDepartments)) {
+            $optAreas = (new CompanyAreaModel)
+                ->where('id_departamento', $data->id_departamento)
+                ->findOptions('nome', 'selecione...');
+        } else {
+            $optAreas = ['' => 'selecione...'];
+        }
+        $data->types = form_dropdown('', $optTypes, $data->id_tipo);
+        $data->committees = form_dropdown('', $optCommittees, $data->id_comite);
+        $data->units = form_dropdown('', $optUnits, $data->id_unidade);
+        $data->departments = form_dropdown('', $optDepartments, $data->id_departamento);
+        $data->areas = form_dropdown('', $optAreas, $data->id_area);
         return json_encode($data);
     }
 
@@ -114,17 +112,19 @@ class Documents extends BaseController
         $unitId = $this->request->getGet('unit_id');
         $departmentId = $this->request->getGet('department_id');
         $areaId = $this->request->getGet('area_id');
-        $departments = (new CompanyDepartmentModel)
-            ->where('id_unidade', $unitId ?? null)
-            ->orderBy('nome')->asArray()->findAll();
-        $departments = array_column($departments, 'nome', 'id');
-        $areas = (new CompanyAreaModel)
-            ->where('id_departamento', $departments ? $departmentId : null)
-            ->orderBy('nome')->asArray()->findAll();
-        $areas = array_column($areas, 'nome', 'id');
+        $optDepartments = (new CompanyDepartmentModel)
+            ->where('id_unidade', $unitId ?: null)
+            ->findOptions('nome', 'selecione...');
+        if ($departmentId and array_key_exists($departmentId, $optDepartments)) {
+            $optAreas = (new CompanyAreaModel)
+                ->where('id_departamento', $departmentId)
+                ->findOptions('nome', 'selecione...');
+        } else {
+            $optAreas = ['' => 'selecione...'];
+        }
         $data = [
-            'departments' => form_dropdown('', ['' => 'selecione...'] + $departments, $departmentId),
-            'areas' => form_dropdown('', ['' => 'selecione...'] + $areas, $areaId),
+            'departments' => form_dropdown('', $optDepartments, $departmentId),
+            'areas' => form_dropdown('', $optAreas, $areaId),
         ];
         return json_encode($data);
     }

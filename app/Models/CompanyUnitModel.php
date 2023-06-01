@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Entities\CompanyUnit;
-use CodeIgniter\Model;
 
 /**
  * @method CompanyUnit|CompanyUnit[]|array|null|object find($id = null);
@@ -11,7 +10,7 @@ use CodeIgniter\Model;
  * @method CompanyUnit[]|array|null findColumn(string $columnName)
  * @method CompanyUnit|array|null|object first()
  */
-class CompanyUnitModel extends Model
+class CompanyUnitModel extends AbstractModel
 {
     protected $DBGroup = 'default';
     protected $table = 'empresa_unidades';

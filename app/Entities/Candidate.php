@@ -14,33 +14,33 @@ use CodeIgniter\I18n\Time;
  * @property int $id_empresa
  * @property string $nome
  * @property Time|null $data_nascimento
- * @property string|null $sexo
+ * @property null|string $sexo
  * @property int|null $estado_civil
- * @property string|null $nome_mae
- * @property string|null $nome_pai
- * @property string|null $cpf
- * @property string|null $rg
- * @property string|null $pis
- * @property string|null $logradouro
+ * @property null|string $nome_mae
+ * @property null|string $nome_pai
+ * @property null|string $cpf
+ * @property null|string $rg
+ * @property null|string $pis
+ * @property null|string $logradouro
  * @property int|null $numero
- * @property string|null $complemento
- * @property string|null $bairro
+ * @property null|string $complemento
+ * @property null|string $bairro
  * @property int|null $cidade
  * @property int|null $estado
- * @property string|null $cep
+ * @property null|string $cep
  * @property int|null $escolaridade
  * @property int|null $deficiencia
- * @property string|null $foto
+ * @property null|string $foto
  * @property string $telefone
  * @property string $email
  * @property string $senha
  * @property string $token
  * @property Time|null $data_inscricao
- * @property string|null $fonte_contratacao
+ * @property null|string $fonte_contratacao
  * @property Time|null $data_edicao
  * @property string $nivel_acesso
- * @property string|null $url
- * @property string|null $arquivo_curriculo
+ * @property null|string $url
+ * @property null|string $arquivo_curriculo
  * @property string $status
  * @property Time|null $created_at
  * @property Time|null $updated_at

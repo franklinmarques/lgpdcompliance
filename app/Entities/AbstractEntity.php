@@ -55,12 +55,11 @@ abstract class AbstractEntity extends Entity
 
         $isNullable = false;
 
-        if (is_scalar($value) and strpos($type, '?') === 0) {
+        if (str_starts_with($type, '?')) {
             $isNullable = true;
-            if (trim($value) === '' or $value === null) {
+            if ($this->isNullableTrimmedEmptyString($value)) {
                 return null;
             }
-
             $type = substr($type, 1);
         }
 
@@ -98,5 +97,10 @@ abstract class AbstractEntity extends Entity
         }
 
         return $handlers[$type]::$method($value, $params);
+    }
+
+    private function isNullableTrimmedEmptyString($value): bool
+    {
+        return is_scalar($value) and trim($value) === '';
     }
 }

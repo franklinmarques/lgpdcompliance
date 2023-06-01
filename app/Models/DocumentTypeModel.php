@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Entities\DocumentType;
-use CodeIgniter\Model;
 
 /**
  * @method DocumentType|DocumentType[]|array|null|object find($id = null);
@@ -11,7 +10,7 @@ use CodeIgniter\Model;
  * @method DocumentType[]|array|null findColumn(string $columnName)
  * @method DocumentType|array|null|object first()
  */
-class DocumentTypeModel extends Model
+class DocumentTypeModel extends AbstractModel
 {
     protected $DBGroup = 'default';
     protected $table = 'documento_tipos';

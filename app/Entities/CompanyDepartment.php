@@ -4,18 +4,17 @@ namespace App\Entities;
 
 use App\Models\CompanyAreaModel;
 use App\Models\CompanyUnitModel;
-use CodeIgniter\Entity\Entity;
 
 /**
  * @property int $id
  * @property int $id_unidade
  * @property string $nome
- * @property string|null $responsavel_compliance
- * @property string|null $responsavel_seguranca
+ * @property null|string $responsavel_compliance
+ * @property null|string $responsavel_seguranca
  * @property CompanyUnit|CompanyUnit[]|null $unit
  * @property CompanyArea[] $areas
  */
-class CompanyDepartment extends Entity
+class CompanyDepartment extends AbstractEntity
 {
     protected $datamap = [];
     protected $dates = ['created_at', 'updated_at'];

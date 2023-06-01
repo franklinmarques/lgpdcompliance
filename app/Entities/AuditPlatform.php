@@ -2,22 +2,20 @@
 
 namespace App\Entities;
 
-use CodeIgniter\Entity\Entity;
-
 /**
  * @property  int $id
  * @property  int $id_empresa
  * @property  string $nome_plataforma
  * @property  string $cliente
- * @property  string|null $link_acesso
- * @property  string|null $usuario_acesso
- * @property  string|null $senha_acesso
- * @property  string|null $observacoes
+ * @property  null|string $link_acesso
+ * @property  null|string $usuario_acesso
+ * @property  null|string $senha_acesso
+ * @property  null|string $observacoes
  */
-class AuditPlatform extends Entity
+class AuditPlatform extends AbstractEntity
 {
     protected $datamap = [];
-    protected $dates = ['created_at', 'updated_at', 'deleted_at'];
+    protected $dates = ['created_at', 'updated_at'];
     protected $casts = [
         'id' => 'int',
         'id_empresa' => 'int',

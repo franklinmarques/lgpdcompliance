@@ -3,7 +3,6 @@
 namespace App\Entities;
 
 use App\Models\CompanyOfficeModel;
-use CodeIgniter\Entity\Entity;
 
 /**
  * @property int $id
@@ -12,11 +11,16 @@ use CodeIgniter\Entity\Entity;
  * @property int|null $ocupacao_cbo
  * @property CompanyOffice|CompanyOffice[]|null $office
  */
-class CompanyFunction extends Entity
+class CompanyFunction extends AbstractEntity
 {
     protected $datamap = [];
-    protected $dates = ['created_at', 'updated_at', 'deleted_at'];
-    protected $casts = [];
+    protected $dates = ['created_at', 'updated_at'];
+    protected $casts = [
+        'id' => 'int',
+        'id_cargo' => 'int',
+        'nome' => 'string',
+        'ocupacao_cbo' => '?int',
+    ];
 
     public function getOffice(): object|array|null
     {

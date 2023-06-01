@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Entities\CommitteeType;
-use CodeIgniter\Model;
 
 /**
  * @method CommitteeType|CommitteeType[]|array|null|object find($id = null);
@@ -11,7 +10,7 @@ use CodeIgniter\Model;
  * @method CommitteeType[]|array|null findColumn(string $columnName)
  * @method CommitteeType|array|null|object first()
  */
-class CommitteeTypeModel extends Model
+class CommitteeTypeModel extends AbstractModel
 {
     protected $DBGroup = 'default';
     protected $table = 'comite_tipos';

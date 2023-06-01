@@ -3,14 +3,13 @@
 namespace App\Entities;
 
 use App\Enums\ResponsibilityMatrixClassificationEnum;
-use CodeIgniter\Entity\Entity;
 
 /**
- * 
+ *
  * @property int| $id_empresa
  * @property string $atividade
  * @property int|null $id_norma
- * @property string|null $classificacao
+ * @property null|string $classificacao
  * @property int|null $id_comite
  * @property int|null $id_grupo
  * @property int|null $id_unidade
@@ -18,11 +17,11 @@ use CodeIgniter\Entity\Entity;
  * @property int|null $id_area
  * @property int|null $id_setor
  */
-class ResponsibilityMatrix extends Entity
+class ResponsibilityMatrix extends AbstractEntity
 {
     protected $datamap = [];
-    protected $dates   = ['created_at', 'updated_at', 'deleted_at'];
-    protected $casts   = [
+    protected $dates = ['created_at', 'updated_at'];
+    protected $casts = [
         'id_empresa' => 'int',
         'atividade' => 'string',
         'id_norma' => '?int',

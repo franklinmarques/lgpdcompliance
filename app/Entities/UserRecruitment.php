@@ -14,39 +14,39 @@ use CodeIgniter\I18n\Time;
  * @property int $id_empresa
  * @property string $nome
  * @property Time|null $data_nascimento
- * @property string|null $sexo
+ * @property null|string $sexo
  * @property int|null $estado_civil
- * @property string|null $nome_mae
- * @property string|null $nome_pai
- * @property string|null $cpf
- * @property string|null $rg
- * @property string|null $rg_orgao_emissor
+ * @property null|string $nome_mae
+ * @property null|string $nome_pai
+ * @property null|string $cpf
+ * @property null|string $rg
+ * @property null|string $rg_orgao_emissor
  * @property Time|null $rg_data_emissao
- * @property string|null $pis
- * @property string|null $logradouro
+ * @property null|string $pis
+ * @property null|string $logradouro
  * @property int|null $numero
- * @property string|null $complemento
- * @property string|null $bairro
+ * @property null|string $complemento
+ * @property null|string $bairro
  * @property int|null $cidade
  * @property int|null $estado
- * @property string|null $cep
+ * @property null|string $cep
  * @property int|null $escolaridade
  * @property int|null $deficiencia
- * @property string|null $foto
+ * @property null|string $foto
  * @property string $telefone
- * @property string|null $email
- * @property string|null $senha
+ * @property null|string $email
+ * @property null|string $senha
  * @property string $token
  * @property Time|null $data_inscricao
- * @property string|null $fonte_contratacao
- * @property string|null $resumo_cv
- * @property string|null $profissao_cargo_funcao_1
- * @property string|null $profissao_cargo_funcao_2
+ * @property null|string $fonte_contratacao
+ * @property null|string $resumo_cv
+ * @property null|string $profissao_cargo_funcao_1
+ * @property null|string $profissao_cargo_funcao_2
  * @property Time|null $data_edicao
  * @property string $nivel_acesso
- * @property string|null $observacoes
- * @property string|null $arquivo_curriculo
- * @property string|null $arquivo_laudo_medico
+ * @property null|string $observacoes
+ * @property null|string $arquivo_curriculo
+ * @property null|string $arquivo_laudo_medico
  * @property string $status
  * @property bool|null $status_aceite
  * @property Time|null $data_hora_aceite

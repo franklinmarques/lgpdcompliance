@@ -30,8 +30,8 @@ class FederativeUnit extends Entity
     public function getCities(): object|array|null
     {
         return (new CityModel)
+            ->setTable('municipios a')
             ->select('a.*')
-            ->from('municipios a')
             ->join('estados b', 'b.cod_uf = a.cod_uf')
             ->join('estados c', 'b.cod_uf = a.cod_uf AND c.cod_capital = a.cod_mun', 'left')
             ->where('a.cod_uf', $this->cod_uf)

@@ -2,24 +2,23 @@
 
 namespace App\Entities;
 
-use CodeIgniter\Entity\Entity;
 use CodeIgniter\I18n\Time;
 
 /**
  * @property int $id_incidente
  * @property string $descricao_severidade
- * @property string|null $descricao_impactos
- * @property string|null $qualificacao_incidente
+ * @property null|string $descricao_impactos
+ * @property null|string $qualificacao_incidente
  * @property Time|null $data_hora_tratamento
- * @property string|null $descricao_solicitacao
- * @property string|null $plano_acoes_solicitacao
- * @property string|null $acoes_realizadas_para_plano_acoes
- * @property string|null $status_incidente
+ * @property null|string $descricao_solicitacao
+ * @property null|string $plano_acoes_solicitacao
+ * @property null|string $acoes_realizadas_para_plano_acoes
+ * @property null|string $status_incidente
  */
-class ComplianceIncidentDetail extends Entity
+class ComplianceIncidentDetail extends AbstractEntity
 {
     protected $datamap = [];
-    protected $dates = ['created_at', 'updated_at', 'deleted_at'];
+    protected $dates = ['created_at', 'updated_at'];
     protected $casts = [
         'id_incidente' => 'int',
         'descricao_severidade' => '?string',

@@ -13,12 +13,12 @@ use CodeIgniter\Entity\Entity;
  * @property int $classificacao_obrigatoria
  * @property int $controle_aplicavel
  * @property int $registro_aplicavel
- * @property string|null $detalhes
+ * @property null|string $detalhes
  */
 class CompanyRequirement extends Entity
 {
     protected $datamap = [];
-    protected $dates = ['created_at', 'updated_at', 'deleted_at'];
+    protected $dates = ['created_at', 'updated_at'];
     protected $casts = [
         'id' => 'int',
         'id_norma' => 'int',

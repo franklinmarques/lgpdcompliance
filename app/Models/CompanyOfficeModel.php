@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Entities\CompanyOffice;
-use CodeIgniter\Model;
 
 /**
  * @method CompanyOffice|CompanyOffice[]|array|null|object find($id = null);
@@ -11,7 +10,7 @@ use CodeIgniter\Model;
  * @method CompanyOffice[]|array|null findColumn(string $columnName)
  * @method CompanyOffice|array|null|object first()
  */
-class CompanyOfficeModel extends Model
+class CompanyOfficeModel extends AbstractModel
 {
     protected $DBGroup = 'default';
     protected $table = 'empresa_cargos';

@@ -3,23 +3,22 @@
 namespace App\Entities;
 
 use App\Enums\ComplianceThreatSeverityEnum;
-use CodeIgniter\Entity\Entity;
 
 /**
  * @property int $id
  * @property int $id_empresa
  * @property string $nome
- * @property string|null $tipo
- * @property string|null $area
+ * @property null|string $tipo
+ * @property null|string $area
  * @property int|null $grau_severidade
- * @property string|null $responsavel_ameaca
- * @property string|null $referencia_gestao_ameacas
+ * @property null|string $responsavel_ameaca
+ * @property null|string $referencia_gestao_ameacas
  * @property int|null $gestao_ameacas_aplicada
  */
-class ComplianceThreat extends Entity
+class ComplianceThreat extends AbstractEntity
 {
     protected $datamap = [];
-    protected $dates = ['created_at', 'updated_at', 'deleted_at'];
+    protected $dates = ['created_at', 'updated_at'];
     protected $casts = [
         'id' => 'int',
         'id_empresa' => 'int',

@@ -7,20 +7,20 @@ namespace App\Entities;
  * @property string $titulo
  * @property int|null $id_tipo
  * @property int|null $id_categoria
- * @property string|null $descricao
- * @property string|null $link
- * @property string|null $disciplina
- * @property string|null $ano_serie
- * @property string|null $tema_curricular
- * @property string|null $uso
- * @property string|null $licenca
- * @property string|null $produzido_por
- * @property string|null $tags
+ * @property null|string $descricao
+ * @property null|string $link
+ * @property null|string $disciplina
+ * @property null|string $ano_serie
+ * @property null|string $tema_curricular
+ * @property null|string $uso
+ * @property null|string $licenca
+ * @property null|string $produzido_por
+ * @property null|string $tags
  */
 class Library extends AbstractEntity
 {
     protected $datamap = [];
-    protected $dates   = ['created_at', 'updated_at', 'deleted_at'];
+    protected $dates   = ['created_at', 'updated_at'];
     protected $casts   = [
         'id' => 'int',
         'titulo' => 'string',

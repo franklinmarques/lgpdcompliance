@@ -14,7 +14,7 @@ use CodeIgniter\I18n\Time;
  * @property string $email
  * @property string $senha
  * @property string $token
- * @property string|null $foto
+ * @property null|string $foto
  * @property Time $data_cadastro
  * @property Time|null $data_edicao
  * @property int $status

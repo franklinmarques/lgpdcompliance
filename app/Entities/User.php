@@ -21,14 +21,14 @@ use CodeIgniter\I18n\Time;
  * @property string $tipo
  * @property string $url
  * @property Time|null $data_nascimento
- * @property string|null $sexo
- * @property string|null $depto
- * @property string|null $area
- * @property string|null $setor
- * @property string|null $cargo
- * @property string|null $funcao
- * @property string|null $municipio
- * @property string|null $loacl_trabalho
+ * @property null|string $sexo
+ * @property null|string $depto
+ * @property null|string $area
+ * @property null|string $setor
+ * @property null|string $cargo
+ * @property null|string $funcao
+ * @property null|string $municipio
+ * @property null|string $loacl_trabalho
  * @property int|null $id_grupo
  * @property int|null $id_unidade
  * @property int|null $id_depto
@@ -37,73 +37,73 @@ use CodeIgniter\I18n\Time;
  * @property int|null $id_cargo
  * @property int|null $id_funcao
  * @property string $foto
- * @property string|null $foto_descricao
- * @property string|null $cabecalho
+ * @property null|string $foto_descricao
+ * @property null|string $cabecalho
  * @property string $imagem_inicial
  * @property int $tipo_tela_inicial
- * @property string|null $pagina_inicial
+ * @property null|string $pagina_inicial
  * @property bool|null $recolher_menu
- * @property string|null $imagem_fundo
- * @property string|null $video_fundo
- * @property string|null $assinatura_digital
+ * @property null|string $imagem_fundo
+ * @property null|string $video_fundo
+ * @property null|string $assinatura_digital
  * @property int|null $tipo_vinculo
- * @property string|null $rg
- * @property string|null $cpf
- * @property string|null $cnpj
- * @property string|null $pis
- * @property string|null $razao_social
- * @property string|null $nome_fantasia
- * @property string|null $nome_mae
- * @property string|null $nome_pai
- * @property string|null $endereco
+ * @property null|string $rg
+ * @property null|string $cpf
+ * @property null|string $cnpj
+ * @property null|string $pis
+ * @property null|string $razao_social
+ * @property null|string $nome_fantasia
+ * @property null|string $nome_mae
+ * @property null|string $nome_pai
+ * @property null|string $endereco
  * @property int|null $numero
- * @property string|null $complemento
- * @property string|null $bairro
+ * @property null|string $complemento
+ * @property null|string $bairro
  * @property int|null $id_cidade
  * @property int|null $id_estado
- * @property string|null $cep
- * @property string|null $telefone
+ * @property null|string $cep
+ * @property null|string $telefone
  * @property array|null $telefones
  * @property string $email
  * @property string $senha
- * @property string|null $nova_senha
+ * @property null|string $nova_senha
  * @property string $token
  * @property Time|null $email_verificado_em
- * @property string|null $email_anterior
- * @property string|null $endereco_ip1
- * @property string|null $endereco_ip2
- * @property string|null $geolocalizacao_1
- * @property string|null $geolocalizacao_2
- * @property string|null $matricula
- * @property string|null $codigo_pj
- * @property string|null $contrato
- * @property string|null $centro_custo
- * @property string|null $nome_banco
- * @property string|null $agencia_bancaria
- * @property string|null $conta_bancaria
- * @property string|null $tipo_conta_bancaria
- * @property string|null $operacao_conta_bancaria
- * @property string|null $pessoa_conta_bancaria
- * @property string|null $nome_cartao
- * @property string|null $valor_vt
+ * @property null|string $email_anterior
+ * @property null|string $endereco_ip1
+ * @property null|string $endereco_ip2
+ * @property null|string $geolocalizacao_1
+ * @property null|string $geolocalizacao_2
+ * @property null|string $matricula
+ * @property null|string $codigo_pj
+ * @property null|string $contrato
+ * @property null|string $centro_custo
+ * @property null|string $nome_banco
+ * @property null|string $agencia_bancaria
+ * @property null|string $conta_bancaria
+ * @property null|string $tipo_conta_bancaria
+ * @property null|string $operacao_conta_bancaria
+ * @property null|string $pessoa_conta_bancaria
+ * @property null|string $nome_cartao
+ * @property null|string $valor_vt
  * @property Time $data_cadastro
  * @property Time|null $data_editado
  * @property Time|null $data_admissao
  * @property Time|null $data_demissao
  * @property int|null $tipo_demissao
- * @property string|null $observacoes_demissao
+ * @property null|string $observacoes_demissao
  * @property int $nivel_acesso
  * @property array|null $hash_acesso
- * @property string|null $hash_acesso_original
+ * @property null|string $hash_acesso_original
  * @property int|null $max_colaboradores
- * @property string|null $observacoes_historico
- * @property string|null $observacoes_avaliacao_exp
+ * @property null|string $observacoes_historico
+ * @property null|string $observacoes_avaliacao_exp
  * @property int|null $status
  * @property bool|null $ativo
  * @property bool|null $possui_apontamento_horas
  * @property bool|null $faz_somente_apontamento
  * @property Time|null $saldo_apontamentos
- * @property string|null $flag_ultimo_apontamento
+ * @property null|string $flag_ultimo_apontamento
  * @property Time|null $data_hora_ultimo_apontamento
  * @property bool|null $visualizacao_pilula_conhecimento
  * @property bool|null $visualizacao_rodape
@@ -115,6 +115,7 @@ use CodeIgniter\I18n\Time;
  */
 class User extends AbstractEntity implements AuthEntityInterface
 {
+    protected $datamap = [];
     protected $casts = [
         'id' => 'int',
         'id_empresa' => '?int',

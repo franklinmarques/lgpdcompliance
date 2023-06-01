@@ -2,7 +2,6 @@
 
 namespace App\Entities;
 
-use CodeIgniter\Entity\Entity;
 use CodeIgniter\I18n\Time;
 
 /**
@@ -11,15 +10,15 @@ use CodeIgniter\I18n\Time;
  * @property string $titulo
  * @property string $tipo_comite
  * @property Time $data_hora
- * @property string|null $tipo_reuniao
- * @property string|null $ata
- * @property string|null $participantes
- * @property string|null $proximos_passos
+ * @property null|string $tipo_reuniao
+ * @property null|string $ata
+ * @property null|string $participantes
+ * @property null|string $proximos_passos
  */
-class CommitteeMeeting extends Entity
+class CommitteeMeeting extends AbstractEntity
 {
     protected $datamap = [];
-    protected $dates = ['created_at', 'updated_at', 'deleted_at'];
+    protected $dates = ['created_at', 'updated_at'];
     protected $casts = [
         'id' => 'int',
         'id_empresa' => 'int',

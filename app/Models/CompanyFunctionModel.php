@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Entities\CompanyFunction;
-use CodeIgniter\Model;
 
 /**
  * @method CompanyFunction|CompanyFunction[]|array|null|object find($id = null);
@@ -11,7 +10,7 @@ use CodeIgniter\Model;
  * @method CompanyFunction[]|array|null findColumn(string $columnName)
  * @method CompanyFunction|array|null|object first()
  */
-class CompanyFunctionModel extends Model
+class CompanyFunctionModel extends AbstractModel
 {
     protected $DBGroup = 'default';
     protected $table = 'empresa_funcoes';
