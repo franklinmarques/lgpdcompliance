@@ -14,7 +14,7 @@
             <ul class="navbar-nav">
                 <li class="nav-item mx-2">
                     <button id="btn_sidebar" class="btn btn-light rounded-circle" title="Mostrar/ocultar menu"><i
-                            class="fa fa-bars"></i></button>
+                                class="fa fa-bars"></i></button>
                 </li>
                 <li class="nav-item mx-2 dropdown">
                     <button class="btn btn-light dropdown-toggle rounded-pill p-1" type="button"
@@ -27,7 +27,10 @@
                         <li><a class="dropdown-item" href="<?= base_url('profile') ?>"><i class="fa fa-circle-user"></i>
                                 Meu perfil</a></li>
                         <li><a class="dropdown-item" href="#"><i class="fa fa-envelope"></i> Fale conosco</a></li>
-<!--                        <li><a class="dropdown-item" href="#" onclick="toggleDarkMode()"><i class="fa fa-moon"></i> Modo escuro</a></li>-->
+                        <!--<li>
+                            <a class="dropdown-item" href="#" onclick="toggleDarkMode()">
+                                <i class="fa fa-moon"></i> Modo escuro</a>
+                        </li>-->
                         <li>
                             <hr class="dropdown-divider">
                         </li>

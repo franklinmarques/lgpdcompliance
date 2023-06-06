@@ -330,6 +330,39 @@
                     }
                 });
                 guardedAjaxRequest = settings;
+            } else if ([400, 404].includes(jqxhr.status)) {
+                let msg = jqxhr.responseJSON?.message;
+                if (msg === null || msg === undefined) {
+                    msg = (jqxhr.status === 400 ? 'Recurso inválido ou expirado.' : 'Registro removido ou inválido.') + '<br>Por favor, atualize a página.';
+                }
+                const callback = jqxhr.responseJSON?.callback;
+                const buttons = {
+                    confirm: {
+                        label: 'Atualizar',
+                        className: 'btn-primary',
+                        visible: false,
+                        callback: () => {
+                            const fn = new Function(callback);
+                            fn();
+                        }
+                    },
+                    cancel: {
+                        label: 'Fechar',
+                        className: 'btn-secondary'
+                    }
+                };
+                if (callback === null || callback === undefined) {
+                    delete buttons.confirm;
+                }
+                bootbox.dialog({
+                    title: jqxhr.status + ' - ' + jqxhr.statusText,
+                    size: 'small',
+                    animate: false,
+                    backdrop: true,
+                    centerVertical: true,
+                    message: msg,
+                    buttons: buttons
+                });
             } else if (jqxhr.status === 500) {
                 bootbox.alert('Erro interno do servidor.')
             }
@@ -380,13 +413,16 @@
             });
         }
 
-        window.clearErrors = function(form) {
+        window.clearErrors = function (form) {
             $(form).find('input, select, textarea').removeClass('is-invalid');
             $(form).find('div.invalid-feedback').hide().html('');
         }
 
         window.showErrors = function (form, event) {
-            if (event.status === 422) {
+            if (event.status === 400) {
+                console.log(event);
+                bootbox.alert('event.responseJSON');
+            } else if (event.status === 422) {
                 Object.entries(event.responseJSON).forEach(([field, message]) => {
                     let param = $(form).find('[name="' + message.replace('.', '').match(/[a-z0-9_]*$/) + '"]');
                     if (param.length > 0) {
