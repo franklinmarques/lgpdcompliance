@@ -1,8 +1,6 @@
 <?php
 /**
- * @var array $committeeTypes
- * @var array $departments
- * @var array $standards
+ * @var array $committees
  */
 ?>
 
@@ -26,16 +24,15 @@
             </span>
     </header>
     <div class="card-body">
-        <h5 class="card-title text-center">Reuniões do Comitês de Compliance/SGSI</h5>
         <div class="row align-items-end">
             <div class="col-auto">
                 <button id="new_meeting" class="btn btn-primary" onclick="addMeeting()"><i
-                        class="fa fa-plus"></i> Nova reunião
+                            class="fa fa-plus"></i> Reunião
                 </button>
             </div>
             <div class="col-auto">
                 <label for="search_committee_type" class="form-label">Selecionar comitê</label>
-                <?= form_dropdown('tipo_comite', ['' => 'Todos'] + $committeeTypes, '', 'id="search_committee_type" class="form-select" onchange="tableMeeting.draw()"') ?>
+                <?= form_dropdown('tipo_comite', ['' => 'Todos'] + $committees, '', 'id="search_committee_type" class="form-select" onchange="tableMeeting.draw()"') ?>
             </div>
         </div>
         <table id="table_meetings" class="table table-sm mt-5 w-100">
@@ -68,19 +65,21 @@
                         <input name="titulo" id="title" class="form-control">
                         <div class="invalid-feedback"></div>
                     </div>
-                    <div class="col-12 col-md mb-3">
-                        <label for="committee_type" class="form-label">Tipo de comitê <i class="text-danger">*</i></label>
-                        <?= form_dropdown('tipo_comite', ['' => 'selecione...'] + $committeeTypes, '', 'id="committee_type" class="form-select"') ?>
-                        <div class="invalid-feedback"></div>
-                    </div>
-                    <div class="col-auto mb-3">
-                        <label for="date_time" class="form-label">Data/hora <i class="text-danger">*</i></label>
-                        <input id="date_time" name="data_hora" type="text" class="form-control flatpickr text-center">
+                    <div class="col-12 mb-3">
+                        <label for="committee_id" class="form-label">Tipo de comitê <i class="text-danger">*</i></label>
+                        <select id="committee_id" name="id_comite" class="form-select">
+                            <option value="">selecione...</option>
+                        </select>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
                         <label for="meeting_type" class="form-label">Tipo de reunião</label>
                         <input id="meeting_type" name="tipo_reuniao" type="text" class="form-control">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-auto mb-3">
+                        <label for="date_time" class="form-label">Data/hora <i class="text-danger">*</i></label>
+                        <input id="date_time" name="data_hora" type="text" class="form-control flatpickr text-center">
                         <div class="invalid-feedback"></div>
                     </div>
                 </form>
@@ -223,15 +222,26 @@
     });
 
     function addMeeting() {
-        save_method = 'add';
-        $('#form_meeting')[0].reset();
-        $('#form_meeting').find('input, select, textarea').removeClass('is-invalid');
-        $('#form_meeting').find('div.invalid-feedback').html('');
-        $('#form_meeting.form-group').removeClass('has-error');
-        $('#form_meeting .help-block').empty();
-        $('#modal_meeting .modal-title').text('Adicionar nova reunião');
-        meetingId = '';
-        modalMeeting.show();
+        $.ajax({
+            url: '<?= url_to('committee_meetings.new') ?>',
+            type: 'GET',
+            dataType: 'json',
+            beforeSend: () => {
+                save_method = 'add';
+                $('#form_meeting')[0].reset();
+                clearErrors('#form_meeting');
+                $('#form_meeting .form-group').removeClass('has-error');
+                $('#form_meeting .help-block').empty();
+            },
+            success: json => {
+                meetingId = '';
+                $.each(json, (key, value) => {
+                    $('#form_meeting [name="' + key + '"]').html($(value).html());
+                });
+                $('#modal_meeting .modal-title').text('Nova reunião de comitê');
+                modalMeeting.show();
+            }
+        });
     }
 
     function editMeeting(url) {
@@ -239,24 +249,27 @@
             url: url,
             type: 'GET',
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'update';
                 $('#form_meeting')[0].reset();
-                $('#form_meeting').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_meeting').find('div.invalid-feedback').html('');
+                clearErrors('#form_meeting');
                 $('#form_meeting.form-group').removeClass('has-error');
                 $('#form_meeting .help-block').empty();
             },
-            success: function (json) {
+            success: json => {
                 meetingId = json.id;
-                $.each(json, function (key, value) {
-                    if (value !== null && typeof value === 'object') {
+                $.each(json, (key, value) => {
+                    if (key === 'dropdowns') {
+                        $.each(value, (field, dropdown) => {
+                            $('#form_meeting [name="' + field + '"]').html($(dropdown).html());
+                        });
+                    } else if (value !== null && typeof value === 'object') {
                         calendar.setDate(new Date(value.date));
                     } else {
                         $('#form_meeting [name="' + key + '"]').val(value);
                     }
                 });
-                $('#modal_meeting .modal-title').text('Editar reunião');
+                $('#modal_meeting .modal-title').text('Edição de reunião de comitê');
                 modalMeeting.show();
             }
         });
@@ -267,17 +280,16 @@
             url: url,
             type: 'GET',
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'update';
                 $('#form_minute')[0].reset();
-                $('#form_minute').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_minute').find('div.invalid-feedback').html('');
+                clearErrors('#form_minute');
                 $('#form_minute.form-group').removeClass('has-error');
                 $('#form_minute .help-block').empty();
             },
-            success: function (json) {
+            success: json => {
                 meetingId = json.id;
-                $.each(json, function (key, value) {
+                $.each(json, (key, value) => {
                     if ($('#form_minute [name="' + key + '"]').is(':checkbox') === false) {
                         $('#form_minute [name="' + key + '"]').val(value);
                     } else {
@@ -294,17 +306,16 @@
             url: url,
             type: 'GET',
             dataType: 'json',
-            beforeSend: function () {
+            beforeSend: () => {
                 save_method = 'update';
                 $('#form_view_minute')[0].reset();
-                $('#form_view_minute').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_view_minute').find('div.invalid-feedback').html('');
+                clearErrors('#form_view_minute');
                 $('#form_view_minute.form-group').removeClass('has-error');
                 $('#form_view_minute .help-block').empty();
             },
-            success: function (json) {
+            success: json => {
                 meetingId = json.id;
-                $.each(json, function (key, value) {
+                $.each(json, (key, value) => {
                     if ($('#form_view_minute [name="' + key + '"]').is(':checkbox') === false) {
                         $('#form_view_minute [name="' + key + '"]').val(value);
                     } else {
@@ -331,24 +342,18 @@
             type: type,
             data: $('#form_meeting').serialize(),
             dataType: 'json',
-            beforeSend: function () {
-                $('#form_meeting').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_meeting').find('div.invalid-feedback').html('');
+            beforeSend: () => {
+                clearErrors('#form_meeting');
                 $('#btnSaveMeeting').text('Salvando...').attr('disabled', true);
             },
-            success: function () {
+            success: () => {
                 modalMeeting.hide();
                 tableMeeting.draw();
             },
-            error: function (event) {
-                if (event.status === 422) {
-                    Object.entries(event.responseJSON).forEach(([field, message]) => {
-                        $('#form_meeting').find('[name="' + field + '"]').addClass('is-invalid');
-                        $('#form_meeting').find('[name="' + field + '"] + div.invalid-feedback').html(message.replace(field, '').replace('O campo', 'Este campo'));
-                    });
-                }
+            error: event => {
+                showErrors('#form_meeting', event);
             },
-            complete: function () {
+            complete: () => {
                 $('#btnSaveMeeting').text('Salvar').attr('disabled', false);
             }
         });
@@ -360,23 +365,17 @@
             type: 'PUT',
             data: $('#form_minute').serialize(),
             dataType: 'json',
-            beforeSend: function () {
-                $('#form_minute').find('input, select, textarea').removeClass('is-invalid');
-                $('#form_minute').find('div.invalid-feedback').html('');
+            beforeSend: () => {
+                clearErrors('#form_minute');
                 $('#btnSaveMinute').text('Salvando...').attr('disabled', true);
             },
-            success: function () {
+            success: () => {
                 modalMinute.hide();
             },
-            error: function (event) {
-                if (event.status === 422) {
-                    Object.entries(event.responseJSON).forEach(([field, message]) => {
-                        $('#form_minute').find('[name="' + field + '"]').addClass('is-invalid');
-                        $('#form_minute').find('[name="' + field + '"] + div.invalid-feedback').html(message.replace(field, '').replace('O campo', 'Este campo'));
-                    });
-                }
+            error: event => {
+                showErrors('#form_minute', event);
             },
-            complete: function () {
+            complete: () => {
                 $('#btnSaveMinute').text('Salvar').attr('disabled', false);
             }
         });
@@ -384,12 +383,12 @@
 
 
     function deleteMeeting(url, label) {
-        confirmDeletion('Deseja remover a reunião "' + label + '"?', () => {
+        confirmDeletion('Deseja remover a reunião de comitê "' + label + '"?', () => {
             $.ajax({
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: function () {
+                success: () => {
                     tableMeeting.draw();
                 }
             });
@@ -397,12 +396,12 @@
     }
 
     function deleteMinute(url, label) {
-        confirmDeletion('Deseja remover a ata "' + label + '"?', () => {
+        confirmDeletion('Deseja remover a ata da reunião "' + label + '"?', () => {
             $.ajax({
                 url: url,
                 type: 'DELETE',
                 dataType: 'json',
-                success: function () {
+                success: () => {
                     tableMeeting.draw();
                 }
             });

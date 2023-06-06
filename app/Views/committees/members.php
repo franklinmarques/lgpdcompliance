@@ -136,7 +136,8 @@
                     </div>
                     <div class="col-12 col-md-6 mb-3">
                         <label for="department_id" class="form-label">Departamento</label>
-                        <select id="department_id" name="id_departamento" class="form-select" onchange="getStructures()">
+                        <select id="department_id" name="id_departamento" class="form-select"
+                                onchange="getStructures()">
                             <option value="">selecione...</option>
                         </select>
                         <div class="invalid-feedback"></div>
@@ -286,10 +287,10 @@
                 $('#form_member .help-block').empty();
             },
             success: json => {
+                memberId = '';
                 $.each(json, (key, value) => {
                     $('#form_member [name="' + key + '"]').html($(value).html());
                 });
-                memberId = '';
                 $('#modal_member .modal-title').text('Novo membro do comitê');
                 modalMember.show();
             }

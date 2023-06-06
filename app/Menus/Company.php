@@ -32,16 +32,12 @@ return [
                 'title' => 'Estrutura de Comitês',
                 'children' => [
                     [
-                        'title' => 'Tipos',
-                        'url' => 'comite/tipos',
-                    ],
-                    [
                         'title' => 'Comitês e Membros',
                         'url' => 'comites',
                     ],
                     [
                         'title' => 'Reuniões',
-                        'url' => 'comite/reunioes',
+                        'url' => 'reunioes-de-comite',
                     ],
                 ],
             ],

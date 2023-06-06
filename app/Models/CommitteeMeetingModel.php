@@ -23,9 +23,8 @@ class CommitteeMeetingModel extends Model
     protected $protectFields = true;
     protected $allowedFields = [
         'id',
-        'id_empresa',
+        'id_comite',
         'titulo',
-        'tipo_comite',
         'data_hora',
         'tipo_reuniao',
         'ata',
@@ -42,9 +41,8 @@ class CommitteeMeetingModel extends Model
 
     // Validation
     protected $validationRules = [
-        'id_empresa' => 'required|max_length[11]',
+        'id_comite' => 'required',
         'titulo' => 'required|max_length[255]',
-        'tipo_comite' => 'required',
         'data_hora' => 'required|valid_date',
         'tipo_reuniao' => 'permit_empty|max_length[255]',
         'ata' => 'permit_empty|max_length[65535]',
