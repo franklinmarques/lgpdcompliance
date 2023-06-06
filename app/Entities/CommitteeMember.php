@@ -2,13 +2,13 @@
 
 namespace App\Entities;
 
-use App\Models\CommitteeTypeModel;
+use App\Models\CommitteeModel;
 use CodeIgniter\I18n\Time;
 
 /**
  * @property int $id
+ * @property int $id_comite
  * @property int $id_usuario
- * @property int $id_tipo
  * @property int|null $id_grupo
  * @property int|null $id_unidade
  * @property int|null $id_departamento
@@ -24,8 +24,8 @@ class CommitteeMember extends AbstractEntity
     protected $dates = ['created_at', 'updated_at'];
     protected $casts = [
         'id' => 'int',
+        'id_comite' => 'int',
         'id_usuario' => 'int',
-        'id_tipo' => 'int',
         'id_grupo' => '?int',
         'id_unidade' => '?int',
         'id_departamento' => '?int',
@@ -36,8 +36,8 @@ class CommitteeMember extends AbstractEntity
         'data_desligamento' => '?datetime',
     ];
 
-    public function getTypeId(): CommitteeType|array|null
+    public function getCommittee(): Committee|array|null
     {
-        return $this->id_tipo ? (new CommitteeTypeModel)->find($this->id_tipo) : null;
+        return $this->id_comite ? (new CommitteeModel)->find($this->id_comite) : null;
     }
 }

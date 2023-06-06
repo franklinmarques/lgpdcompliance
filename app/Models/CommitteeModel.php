@@ -2,22 +2,22 @@
 
 namespace App\Models;
 
-use App\Entities\CommitteeType;
+use App\Entities\Committee;
 
 /**
- * @method CommitteeType|CommitteeType[]|array|null|object find($id = null);
- * @method CommitteeType[]|array findAll(int $limit = 0, int $offset = 0)
- * @method CommitteeType[]|array|null findColumn(string $columnName)
- * @method CommitteeType|array|null|object first()
+ * @method Committee|Committee[]|array|null|object find($id = null);
+ * @method Committee[]|array findAll(int $limit = 0, int $offset = 0)
+ * @method Committee[]|array|null findColumn(string $columnName)
+ * @method Committee|array|null|object first()
  */
-class CommitteeTypeModel extends AbstractModel
+class CommitteeModel extends AbstractModel
 {
     protected $DBGroup = 'default';
-    protected $table = 'comite_tipos';
+    protected $table = 'comites';
     protected $primaryKey = 'id';
     protected $useAutoIncrement = true;
     protected $insertID = 0;
-    protected $returnType = CommitteeType::class;
+    protected $returnType = Committee::class;
     protected $useSoftDeletes = false;
     protected $protectFields = true;
     protected $allowedFields = ['id_empresa', 'nome', 'descricao'];
@@ -33,7 +33,7 @@ class CommitteeTypeModel extends AbstractModel
     protected $validationRules = [
         'id_empresa' => 'required|is_natural_no_zero|max_length[11]',
         'nome' => 'required|max_length[255]',
-        'descricao' => 'permit_empty|max_length[65535]',
+        'missao' => 'permit_empty|max_length[65535]',
     ];
     protected $validationMessages = [];
     protected $skipValidation = false;

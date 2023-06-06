@@ -6,23 +6,27 @@
 
 use App\Controllers\Committees\Meetings;
 use App\Controllers\Committees\Members;
-use App\Controllers\Committees\Types;
 use CodeIgniter\Router\RouteCollection;
 
 $routes->group('', ['filter' => ['empresa']], static function ($routes) {
 
-    $routes->group('comite/tipos', static function ($routes) {
-        $routes->get('/', [Types::class, 'index'], ['as' => 'committee_types']);
-        $routes->post('listar', [Types::class, 'list'], ['as' => 'committee_types.list']);
-        $routes->get('(:num)', [Types::class, 'edit'], ['as' => 'committee_types.edit']);
-        $routes->post('/', [Types::class, 'create'], ['as' => 'committee_types.create']);
-        $routes->put('(:num)', [Types::class, 'update'], ['as' => 'committee_types.update']);
-        $routes->delete('(:num)', [Types::class, 'delete'], ['as' => 'committee_types.delete']);
+    $routes->group('comites', static function ($routes) {
+        $routes->get('/', [Members::class, 'index'], ['as' => 'committees']);
+        $routes->post('listar', [Members::class, 'list'], ['as' => 'committees.list']);
+        $routes->get('membros/novo', [Members::class, 'newMember'], ['as' => 'committees.new_member']);
+        $routes->get('(:num)', [Members::class, 'edit'], ['as' => 'committees.edit']);
+        $routes->get('membros/(:num)', [Members::class, 'editMember'], ['as' => 'committees.edit_member']);
+        $routes->get('estruturas', [Members::class, 'getStructures'], ['as' => 'committees.get_structures']);
+        $routes->post('/', [Members::class, 'create'], ['as' => 'committees.create']);
+        $routes->post('membros', [Members::class, 'createMember'], ['as' => 'committees.create_member']);
+        $routes->put('(:num)', [Members::class, 'update'], ['as' => 'committees.update']);
+        $routes->put('membros/(:num)', [Members::class, 'updateMember'], ['as' => 'committees.update_member']);
+        $routes->delete('(:num)', [Members::class, 'delete'], ['as' => 'committees.delete']);
+        $routes->delete('membros/(:num)', [Members::class, 'deleteMember'], ['as' => 'committees.delete_member']);
     });
 
     $routes->group('comite/reunioes', static function ($routes) {
         $routes->get('/', [Meetings::class, 'index'], ['as' => 'committee_meetings']);
-//        $routes->group('api', static function ($routes) {
         $routes->post('listar', [Meetings::class, 'list'], ['as' => 'committee_meetings.list']);
         $routes->get('(:num)', [Meetings::class, 'edit'], ['as' => 'committee_meetings.edit']);
         $routes->get('pauta/(:num)', [Meetings::class, 'editMinute'], ['as' => 'committee_meetings.edit_minute']);
@@ -33,17 +37,6 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
         $routes->put('pauta/(:num)', [Meetings::class, 'saveMinute'], ['as' => 'committee_meetings.save_minute']);
         $routes->delete('(:num)', [Meetings::class, 'delete'], ['as' => 'committee_meetings.delete']);
         $routes->delete('pauta/(:num)', [Meetings::class, 'deleteMinute'], ['as' => 'committee_meetings.delete_minute']);
-//        });
-    });
-
-    $routes->group('comite/membros', static function ($routes) {
-        $routes->get('/', [Members::class, 'index'], ['as' => 'committee_members']);
-        $routes->post('listar', [Members::class, 'list'], ['as' => 'committee_members.list']);
-        $routes->get('(:num)', [Members::class, 'edit'], ['as' => 'committee_members.edit']);
-        $routes->get('usuario', [Members::class, 'getUser'], ['as' => 'committee_members.get_user']);
-        $routes->post('/', [Members::class, 'create'], ['as' => 'committee_members.create']);
-        $routes->put('(:num)', [Members::class, 'update'], ['as' => 'committee_members.update']);
-        $routes->delete('(:num)', [Members::class, 'delete'], ['as' => 'committee_members.delete']);
     });
 
 });

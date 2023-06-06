@@ -22,9 +22,8 @@ class CommitteeMemberModel extends Model
     protected $useSoftDeletes = false;
     protected $protectFields = true;
     protected $allowedFields = [
+        'id_comite',
         'id_usuario',
-        'tipo_comite',
-        'id_grupo',
         'id_unidade',
         'id_departamento',
         'id_area',
@@ -43,9 +42,8 @@ class CommitteeMemberModel extends Model
 
     // Validation
     protected $validationRules = [
+        'id_comite' => 'required|is_natural_no_zero|max_length[11]',
         'id_usuario' => 'required|is_natural_no_zero|max_length[11]',
-        'tipo_comite' => 'required',
-        'id_grupo' => 'permit_empty|is_natural_no_zero|max_length[11]',
         'id_unidade' => 'permit_empty|is_natural_no_zero|max_length[11]',
         'id_departamento' => 'permit_empty|is_natural_no_zero|max_length[11]',
         'id_area' => 'permit_empty|is_natural_no_zero|max_length[11]',

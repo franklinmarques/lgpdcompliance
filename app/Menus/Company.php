@@ -37,7 +37,7 @@ return [
                     ],
                     [
                         'title' => 'Comitês e Membros',
-                        'url' => 'comite/membros',
+                        'url' => 'comites',
                     ],
                     [
                         'title' => 'Reuniões',

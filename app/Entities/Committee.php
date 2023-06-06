@@ -8,7 +8,7 @@ namespace App\Entities;
  * @property string $nome
  * @property null|string $descricao
  */
-class CommitteeType extends AbstractEntity
+class Committee extends AbstractEntity
 {
     protected $datamap = [];
     protected $dates = ['created_at', 'updated_at'];
@@ -16,6 +16,6 @@ class CommitteeType extends AbstractEntity
         'id' => 'int',
         'id_empresa' => 'int',
         'nome' => 'string',
-        'descricao' => '?string',
+        'missao' => '?string',
     ];
 }
