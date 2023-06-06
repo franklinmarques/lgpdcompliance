@@ -14,11 +14,12 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
     $routes->group('estrutura-normativa-legal', static function ($routes) {
         $routes->get('/', [NormativeLegalStructure::class, 'index'], ['as' => 'normative_legal_structure']);
         $routes->post('listar', [NormativeLegalStructure::class, 'list'], ['as' => 'normative_legal_structure.list']);
+        $routes->get('novo', [NormativeLegalStructure::class, 'new'], ['as' => 'normative_legal_structure.new']);
         $routes->get('(:num)', [NormativeLegalStructure::class, 'edit'], ['as' => 'normative_legal_structure.edit']);
         $routes->get('requisito/novo/(:num)', [NormativeLegalStructure::class, 'newRequirement'], ['as' => 'normative_legal_structure.new_requirement']);
         $routes->get('requisito/(:num)', [NormativeLegalStructure::class, 'editRequirement'], ['as' => 'normative_legal_structure.edit_requirement']);
         $routes->post('/', [NormativeLegalStructure::class, 'create'], ['as' => 'normative_legal_structure.create']);
-        $routes->post('requisito', [NormativeLegalStructure::class, 'createRequirement'], ['as' => 'normative_legal_structure.create_requirement']);
+        $routes->post('requisito/(:num)', [NormativeLegalStructure::class, 'createRequirement'], ['as' => 'normative_legal_structure.create_requirement']);
         $routes->put('(:num)', [NormativeLegalStructure::class, 'update'], ['as' => 'normative_legal_structure.update']);
         $routes->put('requisito/(:num)', [NormativeLegalStructure::class, 'updateRequirement'], ['as' => 'normative_legal_structure.update_requirement']);
         $routes->delete('(:num)', [NormativeLegalStructure::class, 'delete'], ['as' => 'normative_legal_structure.delete']);

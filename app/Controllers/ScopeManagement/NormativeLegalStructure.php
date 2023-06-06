@@ -27,6 +27,25 @@ class NormativeLegalStructure extends BaseController
         return view('scope_management/normative_legal_structure', $data);
     }
 
+    private function getDepartments(): array
+    {
+        $departments = (new CompanyDepartmentModel)
+            ->select('id, nome')
+            ->orderBy('nome')
+            ->findAll();
+        return array_column($departments, 'nome', 'id');
+    }
+
+    private function getStandards(): array
+    {
+        $standards = (new CompanyStandardModel)
+            ->select('id, nome')
+            ->where('id_empresa', session('empresa'))
+            ->orderBy('nome')
+            ->findAll();
+        return array_column($standards, 'nome', 'id');
+    }
+
     public function list(): bool|string
     {
         $qb = db_connect()
@@ -53,7 +72,6 @@ class NormativeLegalStructure extends BaseController
                 $btnRequirements = '<button class="btn btn-sm btn-primary disabled" title="Editar requisito"><i class="fa fa-pencil"></i></button>
                                     <button class="btn btn-sm btn-danger disabled" title="Excluir requisito"><i class="fa fa-trash"></i></button>';
             }
-
             $data[] = [
                 $row->nome,
                 $row->descricao,
@@ -65,30 +83,49 @@ class NormativeLegalStructure extends BaseController
             ];
         }
         $output->data = $data;
-        $standards = (new CompanyStandardModel)
-            ->where('id_empresa', session('empresa'))
-            ->orderBy('nome')->findAll();
-        $standards = ['' => 'Todas'] + array_column($standards, 'nome', 'id');
-        $output->standards = form_dropdown('', $standards, $standardId);
+        $output->standards = form_dropdown('', ['' => 'Todas'] + $this->getStandards(), $standardId);
         return json_encode($output);
     }
 
-    public function edit($id): bool|string
+    public function new(): false|string
     {
-        $data = (new CompanyStandardModel)->find($id);
+        $data = ['id_departamento_responsavel' => form_dropdown('', ['' => 'selecione...'] + $this->getDepartments())];
         return json_encode($data);
     }
 
-    public function newRequirement($id): false|string
+    public function edit($id): ResponseInterface|false|string
     {
-        $standard = (new CompanyStandardModel)->find($id);
-        return json_encode(['nome_norma' => $standard->nome]);
+        $data = (new CompanyStandardModel)->find($id);
+        if (empty($data)) {
+            return $this->response->setJSON(['callback' => 'tableStandard.draw()'])->setStatusCode(404);
+        }
+        $data->dropdowns = [
+            'id_departamento_responsavel' => form_dropdown('', ['' => 'selecione...'] + $this->getDepartments())
+        ];
+        return json_encode($data);
     }
 
-    public function editRequirement($id): bool|string
+    public function newRequirement($id): ResponseInterface|false|string
+    {
+        $standard = $this->getStandards();
+        if (!array_key_exists($id, $standard)) {
+            return $this->response->setJSON(['callback' => 'tableStandard.draw()'])->setStatusCode(404);
+        }
+        $data = [
+            'id_norma' => form_dropdown('', ['' => 'selecione...'] + $this->getStandards())
+        ];
+        return json_encode($data);
+    }
+
+    public function editRequirement($id): ResponseInterface|false|string
     {
         $data = (new CompanyRequirementModel)->find($id);
-        $data->nome_norma = $data->getStandard()->nome;
+        if (empty($data)) {
+            return $this->response->setJson(['callback' => 'tableStandard.draw()'])->setStatusCode(404);
+        }
+        $data->dropdowns = [
+            'id_norma' => form_dropdown('', ['' => 'selecione...'] + $this->getStandards(), $data->id_norma)
+        ];
         return json_encode($data);
     }
 
@@ -109,9 +146,10 @@ class NormativeLegalStructure extends BaseController
     /**
      * @throws ReflectionException
      */
-    public function createRequirement(): ResponseInterface
+    public function createRequirement($id): ResponseInterface
     {
         $data = new CompanyRequirement($this->request->getPost());
+        $data->id_norma = $id;
         $model = new CompanyRequirementModel;
         if (!$model->insert($data)) {
             return $this->response->setJSON($model->errors())->setStatusCode(422);

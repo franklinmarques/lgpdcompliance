@@ -292,7 +292,6 @@
         infoText: false
     });
 
-
     const tableResponsibilityMatrix = new DataTable('#table_responsibility_matrix', {
         info: true,
         processing: true,

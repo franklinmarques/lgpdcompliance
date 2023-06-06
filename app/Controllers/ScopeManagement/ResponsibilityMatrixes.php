@@ -11,7 +11,7 @@ use App\Entities\ResponsibilityMatrix;
 use App\Entities\ResponsibilityMatrixAssignment;
 use App\Enums\ResponsibilityMatrixClassificationEnum;
 use App\Libraries\DataTables;
-use App\Models\CommitteeMeetingModel;
+use App\Models\CommitteeModel;
 use App\Models\CompanyStandardModel;
 use App\Models\CompanyUnitModel;
 use App\Models\ResponsibilityMatrixAssignmentModel;
@@ -35,14 +35,14 @@ class ResponsibilityMatrixes extends BaseController
         $qb = db_connect()
             ->table('matrizes_responsabilidade a')
             ->select('d.nome AS unidade, e.nome AS departamento, f.nome AS area, g.nome AS setor', false)
-            ->select('b.nome AS norma, a.atividade, a.classificacao, c.titulo AS comite', false)
+            ->select('b.nome AS norma, a.atividade, a.classificacao, c.nome AS comite', false)
             ->select(["GROUP_CONCAT((CASE h.responsavel WHEN 1 THEN i.nome END) ORDER BY i.nome ASC SEPARATOR '<br>') AS colaborador_responsavel"], false)
             ->select(["GROUP_CONCAT((CASE h.aprovador_autoridade WHEN 1 THEN i.nome END) ORDER BY i.nome ASC SEPARATOR '<br>') AS colaborador_aprovador_autoridade"], false)
             ->select(["GROUP_CONCAT((CASE h.consultado WHEN 1 THEN i.nome END) ORDER BY i.nome ASC SEPARATOR '<br>') AS colaborador_consultado"], false)
             ->select(["GROUP_CONCAT((CASE h.informado WHEN 1 THEN i.nome END) ORDER BY i.nome ASC SEPARATOR '<br>') AS colaborador_informado"], false)
             ->select(["GROUP_CONCAT((CASE h.suporte WHEN 1 THEN i.nome END) ORDER BY i.nome ASC SEPARATOR '<br>') AS colaborador_suporte, a.id"], false)
             ->join('empresa_normas b', 'b.id = a.id_norma', 'left')
-            ->join('comite_reunioes c', 'c.id = a.id_comite', 'left')
+            ->join('comites c', 'c.id = a.id_comite', 'left')
             ->join('empresa_unidades d', 'd.id = a.id_unidade', 'left')
             ->join('empresa_departamentos e', 'e.id = a.id_departamento', 'left')
             ->join('empresa_areas f', 'f.id = a.id_area', 'left')
@@ -102,19 +102,20 @@ class ResponsibilityMatrixes extends BaseController
             ->where('id_empresa', session('empresa'))
             ->orderBy('nome')
             ->findAll();
-        $units = ['' => 'selecione...'] + array_column($units, 'nome', 'id');
+        $units = array_column($units, 'nome', 'id');
         $standards = (new CompanyStandardModel)
             ->where('id_empresa', session('empresa'))
             ->orderBy('nome')->findAll();
-        $standards = ['' => 'selecione...'] + array_column($standards, 'nome', 'id');
-        $committees = (new CommitteeMeetingModel)
+        $standards = array_column($standards, 'nome', 'id');
+        $committees = (new CommitteeModel)
+            ->select('id, nome')
             ->where('id_empresa', session('empresa'))
-            ->orderBy('titulo')->findAll();
-        $committees = ['' => 'selecione...'] + array_column($committees, 'titulo', 'id');
+            ->orderBy('nome')->findAll();
+        $committees = array_column($committees, 'nome', 'id');
         $data = [
-            'units' => form_dropdown('', $units, ''),
-            'standards' => form_dropdown('', $standards, ''),
-            'committees' => form_dropdown('', $committees, ''),
+            'units' => form_dropdown('', ['' => 'selecione...'] + $units, ''),
+            'standards' => form_dropdown('', ['' => 'selecione...'] + $standards, ''),
+            'committees' => form_dropdown('', ['' => 'selecione...'] + $committees, ''),
         ];
         return json_encode($data);
     }
@@ -125,13 +126,14 @@ class ResponsibilityMatrixes extends BaseController
         $standards = (new CompanyStandardModel)
             ->where('id_empresa', session('empresa'))
             ->orderBy('nome')->findAll();
-        $standards = ['' => 'selecione...'] + array_column($standards, 'nome', 'id');
-        $committees = (new CommitteeMeetingModel)
+        $standards = array_column($standards, 'nome', 'id');
+        $committees = (new CommitteeModel)
+            ->select('id, nome')
             ->where('id_empresa', session('empresa'))
-            ->orderBy('titulo')->findAll();
-        $committees = ['' => 'selecione...'] + array_column($committees, 'titulo', 'id');
-        $data->standards = form_dropdown('', $standards, $data->id_norma);
-        $data->committees = form_dropdown('', $committees, $data->id_comite);
+            ->orderBy('nome')->findAll();
+        $committees = array_column($committees, 'nome', 'id');
+        $data->standards = form_dropdown('', ['' => 'selecione...'] + $standards, $data->id_norma);
+        $data->committees = form_dropdown('', ['' => 'selecione...'] + $committees, $data->id_comite);
 
         $unit = new CompanyUnit(['id' => $data->id_unidade]);
         $department = new CompanyDepartment(['id' => $unit->id ? $data->id_departamento : null]);
@@ -175,6 +177,9 @@ class ResponsibilityMatrixes extends BaseController
         return json_encode($data);
     }
 
+    /**
+     * @throws ReflectionException
+     */
     public function create(): ResponseInterface
     {
         $data = new ResponsibilityMatrix($this->request->getPost());

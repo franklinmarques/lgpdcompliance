@@ -83,33 +83,35 @@
                 <form action="#" id="form_standard" class="row">
                     <div class="col-12 mb-3">
                         <label for="standard_name" class="form-label">Nome <i class="text-danger">*</i></label>
-                        <input name="nome" id="standard_name" class="form-control" value="">
+                        <input id="standard_name" name="nome" class="form-control" value="">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
                         <label for="standard_description" class="form-label">Descrição</label>
-                        <textarea name="descricao" class="form-control" id="standard_description"></textarea>
+                        <textarea id="standard_description" name="descricao" class="form-control"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
                         <label for="department_id" class="form-label">Departamento responsável <i
                                     class="text-danger">*</i></label>
-                        <?= form_dropdown('id_departamento_responsavel', ['' => 'selecione...'] + $departments, '', 'id="department_id" class="form-select"'); ?>
+                        <select id="department_id" name="id_departamento_responsavel" class="form-select">
+                            <option value="">selecione...</option>
+                        </select>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="row-col">
                         <div class="form-check">
-                            <input name="classificacao_obrigatoria" class="form-check-input" type="checkbox" value="1"
-                                   id="standard_mandatory_classification">
-                            <label class="form-check-label" for="standard_mandatory_classification">
+                            <input id="standard_mandatory_classification" name="classificacao_obrigatoria"
+                                   class="form-check-input" type="checkbox" value="1">
+                            <label for="standard_mandatory_classification" class="form-check-label">
                                 Classificação obrigatória?
                             </label>
                             <div class="invalid-feedback"></div>
                         </div>
                         <div class="form-check">
-                            <input name="norma_legislativa" class="form-check-input" type="checkbox" value="1"
-                                   id="legislative_norm">
-                            <label class="form-check-label" for="legislative_norm">
+                            <input id="legislative_norm" name="norma_legislativa" class="form-check-input"
+                                   type="checkbox" value="1">
+                            <label for="legislative_norm" class="form-check-label">
                                 Norma legislativa?
                             </label>
                             <div class="invalid-feedback"></div>
@@ -135,47 +137,50 @@
             </div>
             <div class="modal-body">
                 <form action="#" id="form_requirement" class="row">
-                    <label for="requirement_standard_name" class="col-auto col-form-label">Norma/lei:</label>
-                    <div class="col g-0">
-                        <input id="requirement_standard_name" name="nome_norma" readonly class="form-control-plaintext">
-                    </div>
-                    <hr class="my-3">
                     <div class="col-12 mb-3">
                         <label for="requirement_name" class="form-label">Requisito <i class="text-danger">*</i></label>
-                        <input name="nome" id="requirement_name" class="form-control" value="">
+                        <input id="requirement_name" name="nome" class="form-control" value="">
+                        <div class="invalid-feedback"></div>
+                    </div>
+                    <div class="col-12 mb-3">
+                        <label for="requirement_standard_id" class="form-label">Norma/lei <i
+                                    class="text-danger">*</i></label>
+                        <select id="requirement_standard_id" name="id_norma" class="form-select">
+                            <option value="">selecione...</option>
+                        </select>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
                         <label for="number" class="form-label">Código do requisito <i class="text-danger">*</i></label>
-                        <input name="numero" id="number" class="form-control" value="">
+                        <input id="number" name="numero" class="form-control" value="">
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
                         <label for="requirement_details" class="form-label">Detalhes do requisito</label>
-                        <textarea name="detalhes" class="form-control" id="requirement_details"></textarea>
+                        <textarea id="requirement_details" name="detalhes" class="form-control"></textarea>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="row-col mb-3">
                         <div class="form-check">
-                            <input name="classificacao_obrigatoria" class="form-check-input" type="checkbox" value="1"
-                                   id="requirement_mandatory_classification">
-                            <label class="form-check-label" for="requirement_mandatory_classification">
+                            <input id="requirement_mandatory_classification" name="classificacao_obrigatoria"
+                                   class="form-check-input" type="checkbox" value="1">
+                            <label for="requirement_mandatory_classification" class="form-check-label">
                                 Classificação obrigatória
                             </label>
                             <div class="invalid-feedback"></div>
                         </div>
                         <div class="form-check">
-                            <input name="controle_aplicavel" class="form-check-input" type="checkbox" value="1"
-                                   id="applicable_control">
-                            <label class="form-check-label" for="applicable_control">
+                            <input id="applicable_control" name="controle_aplicavel" class="form-check-input"
+                                   type="checkbox" value="1">
+                            <label for="applicable_control" class="form-check-label">
                                 Classificação controle aplicável
                             </label>
                             <div class="invalid-feedback"></div>
                         </div>
                         <div class="form-check">
-                            <input name="registro_aplicavel" class="form-check-input" type="checkbox" value="1"
-                                   id="applicable_registration">
-                            <label class="form-check-label" for="applicable_registration">
+                            <input id="applicable_registration" name="registro_aplicavel" class="form-check-input"
+                                   type="checkbox" value="1">
+                            <label for="applicable_registration" class="form-check-label">
                                 Classificação registro aplicável
                             </label>
                             <div class="invalid-feedback"></div>
@@ -264,19 +269,29 @@
     });
 
     function addStandard() {
-        save_method = 'add';
-        $('#form_standard')[0].reset();
-        clearErrors('#form_standard');
-        $('#form_standard.form-group').removeClass('has-error');
-        $('#form_standard .help-block').empty();
-        $('#modal_standard .modal-title').text('Nova norma/lei');
-        standardId = '';
-        modalStandard.show();
+        $.ajax({
+            url: '<?= url_to('normative_legal_structure.new') ?>',
+            type: 'GET',
+            dataType: 'json',
+            beforeSend: () => {
+                save_method = 'add';
+                $('#form_standard')[0].reset();
+                clearErrors('#form_standard');
+                $('#form_standard.form-group').removeClass('has-error');
+                $('#form_standard .help-block').empty();
+            },
+            success: json => {
+                standardId = '';
+                $('#department_id').html($(json.id_departamento_responsavel).html());
+                $('#modal_standard .modal-title').text('Nova norma/lei');
+                modalStandard.show();
+            }
+        });
     }
 
-    function addRequirement(standardId) {
+    function addRequirement(id) {
         $.ajax({
-            url: ('<?= url_to('normative_legal_structure.new_requirement', 0) ?>').replace('0', standardId),
+            url: ('<?= url_to('normative_legal_structure.new_requirement', 0) ?>').replace('0', id),
             type: 'GET',
             dataType: 'json',
             beforeSend: () => {
@@ -290,7 +305,8 @@
                 $('#modal_requirement .modal-title').text('Novo requisito');
             },
             success: json => {
-                $('#requirement_standard_name').val(json.nome_norma);
+                $('#requirement_standard_id').html($(json.id_norma).html());
+                standardId = id;
                 requirementId = '';
                 modalRequirement.show();
             }
@@ -312,7 +328,11 @@
             success: json => {
                 standardId = json.id;
                 $.each(json, (key, value) => {
-                    if ($('#form_standard [name="' + key + '"]').is(':checkbox') === false) {
+                    if (key === 'dropdowns') {
+                        $.each(value, (field, dropdown) => {
+                            $('#form_standard [name="' + field + '"]').html($(dropdown).html());
+                        });
+                    } else if ($('#form_standard [name="' + key + '"]').is(':checkbox') === false) {
                         $('#form_standard [name="' + key + '"]').val(value);
                     } else {
                         $('#form_standard [name="' + key + '"][value="' + value + '"]').prop('checked', value === 1);
@@ -340,7 +360,11 @@
             success: json => {
                 requirementId = json.id;
                 $.each(json, (key, value) => {
-                    if ($('#form_requirement [name="' + key + '"]').is(':checkbox') === false) {
+                    if (key === 'dropdowns') {
+                        $.each(value, (field, dropdown) => {
+                            $('#form_requirement [name="' + field + '"]').html($(dropdown).html());
+                        });
+                    } else if ($('#form_requirement [name="' + key + '"]').is(':checkbox') === false) {
                         $('#form_requirement [name="' + key + '"]').val(value);
                     } else {
                         $('#form_requirement [name="' + key + '"][value="' + value + '"]').prop('checked', value === 1);
@@ -388,7 +412,7 @@
         let url;
         let type;
         if (save_method === 'add') {
-            url = '<?= url_to('normative_legal_structure.create_requirement') ?>'
+            url = ('<?= url_to('normative_legal_structure.create_requirement', 0) ?>').replace('0', standardId);
             type = 'POST';
         } else {
             url = ('<?= url_to('normative_legal_structure.update_requirement', 0) ?>').replace('0', requirementId);
