@@ -35,8 +35,8 @@ class RightHolders extends BaseController
             ->select('a.origem, a.data_hora, b.descricao AS tipo, a.status_solicitacao, a.severidade, a.impacto')
             ->select('a.ocorreu_vazamento_dados, a.titular_dados, a.validacao_autenticidade, a.data_hora_tratamento')
             ->select('a.plano_acoes_solicitacao, a.plano_acoes_realizacoes, a.descricao_solicitacao, a.id')
-            ->select("DATE_FORMAT(a.data_hora, '%d/%m/%Y %H:%i') AS data_hora_de", false)
-            ->select("DATE_FORMAT(a.data_hora_tratamento, '%d/%m/%Y %H:%i') AS data_hora_tratamento_de", false)
+            ->select("DATE_FORMAT(a.data_hora, '%d/%m/%Y<br>%H:%i') AS data_hora_de", false)
+            ->select("DATE_FORMAT(a.data_hora_tratamento, '%d/%m/%Y<br>%H:%i') AS data_hora_tratamento_de", false)
             ->join('conformidade_tipo_solicitacao_titulares b', 'b.id = a.id_tipo', 'left')
             ->where('a.id_empresa', session('empresa'));
         if ($origin = $this->request->getPost('origin')) {

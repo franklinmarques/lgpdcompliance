@@ -31,6 +31,11 @@
                     <option value="">Todas</option>
                 </select>
             </div>
+            <div class="col-auto">
+                <button id="print_right_holder" class="btn btn-primary">
+                    <i class="fa fa-print"></i> Imprimir
+                </button>
+            </div>
         </div>
         <div class="row my-3">
             <div class="col-auto">
@@ -246,7 +251,7 @@
         columnDefs: [
             {
                 width: '30%',
-                targets: [0, 4]
+                targets: [2, 4]
             },
             {
                 width: '40%',
@@ -258,7 +263,7 @@
             },
             {
                 className: 'text-center',
-                targets: [2, 6, 9]
+                targets: [0, 1, 3, 4, 5, 6, 9]
             },
             {
                 className: 'text-nowrap',
