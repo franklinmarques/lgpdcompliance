@@ -16,6 +16,29 @@
                     <button id="btn_sidebar" class="btn btn-light rounded-circle" title="Mostrar/ocultar menu"><i
                                 class="fa fa-bars"></i></button>
                 </li>
+                <li class="nav-item dropdown">
+                    <button id="btn_theme" class="btn btn-light rounded-circle" title="Modo claro/escuro" type="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa fa-circle-half-stroke"></i>
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item" href="#" onclick="toggleDarkMode('light')">
+                                <i class="fa fa-sun"></i> Modo claro
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="#" onclick="toggleDarkMode('dark')">
+                                <i class="fa fa-moon"></i> Modo escuro
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="#" onclick="toggleDarkMode()">
+                                <i class="fa fa-circle-half-stroke"></i> Modo automático
+                            </a>
+                        </li>
+                    </ul>
+                </li>
                 <li class="nav-item mx-2 dropdown">
                     <button class="btn btn-light dropdown-toggle rounded-pill p-1" type="button"
                             data-bs-toggle="dropdown" aria-expanded="false">
@@ -27,10 +50,6 @@
                         <li><a class="dropdown-item" href="<?= base_url('profile') ?>"><i class="fa fa-circle-user"></i>
                                 Meu perfil</a></li>
                         <li><a class="dropdown-item" href="#"><i class="fa fa-envelope"></i> Fale conosco</a></li>
-                        <!--<li>
-                            <a class="dropdown-item" href="#" onclick="toggleDarkMode()">
-                                <i class="fa fa-moon"></i> Modo escuro</a>
-                        </li>-->
                         <li>
                             <hr class="dropdown-divider">
                         </li>

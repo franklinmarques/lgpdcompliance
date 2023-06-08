@@ -443,13 +443,14 @@
             }
         }
 
-
-        window.toggleDarkMode = function () {
-            if (document.documentElement.getAttribute('data-bs-theme') === 'dark') {
-                document.documentElement.setAttribute('data-bs-theme', 'light')
+        window.toggleDarkMode = function (theme = '') {
+            if (theme === 'dark' || theme === 'light') {
+                sessionStorage.setItem('lgpdcompliance_theme', theme);
             } else {
-                document.documentElement.setAttribute('data-bs-theme', 'dark')
+                sessionStorage.removeItem('lgpdcompliance_theme');
+                theme = window?.matchMedia('(prefers-color-scheme: dark)')?.matches ? 'dark' : 'light';
             }
+            document.querySelector('html').setAttribute('data-bs-theme', theme);
         }
 
     });

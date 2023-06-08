@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-bs-theme="light">
+<html lang="pt-BR" data-bs-theme="">
 <head>
     <meta charset="UTF-8">
+    <meta name="color-scheme" content="dark light">
     <title>Tools for LGPD Compliance | <?= service('menu')->getTitle() ?></title>
     <meta name="description" content="Tools for LGPD Compliance">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,13 @@
     <link rel="stylesheet" href="<?= base_url('main.css') ?>">
     <link rel="shortcut icon" type="image/png" href="<?= base_url('logo-lgpdcompliance.ico') ?>"/>
     <?= $this->renderSection('styles') ?>
+    <script>
+        let theme = sessionStorage.getItem('lgpdcompliance_theme');
+        if (theme === null) {
+            theme = window?.matchMedia('(prefers-color-scheme: dark)')?.matches ? 'dark' : 'light';
+        }
+        document.querySelector('html').setAttribute('data-bs-theme', theme);
+    </script>
 </head>
 <body>
 <section id="container-fluid">
