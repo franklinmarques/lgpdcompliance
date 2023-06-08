@@ -36,7 +36,7 @@
                     <th scope="col">Nome do documento</th>
                     <th scope="col">Tipo de documento</th>
                     <th scope="col">Status</th>
-                    <th scope="col">Versáo</th>
+                    <th scope="col">Versão</th>
                     <th scope="col">Data de publicação</th>
                     <th scope="col">Comitê</th>
                     <th scope="col">Depto./área</th>

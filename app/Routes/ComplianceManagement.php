@@ -115,9 +115,11 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
         $routes->get('/', [TrainingPrograms::class, 'index'], ['as' => 'training_programs']);
 //        $routes->group('api', static function ($routes) {
         $routes->post('listar', [TrainingPrograms::class, 'list'], ['as' => 'training_programs.list']);
+        $routes->get('novo', [TrainingPrograms::class, 'new'], ['as' => 'training_programs.new']);
         $routes->get('(:num)', [TrainingPrograms::class, 'edit'], ['as' => 'training_programs.edit']);
-        $routes->get('participantes/(:num)', [TrainingPrograms::class, 'setParticipants'], ['as' => 'training_programs.set_participants']);
-        $routes->get('estruturas', [TrainingPrograms::class, 'getStructures'], ['as' => 'training_programs.get_structures']);
+        $routes->get('filtrar-estruturaas', [TrainingPrograms::class, 'filterStructures'], ['as' => 'training_programs.filter_structures']);
+        $routes->get('arquivo-programa/(:num)', [TrainingPrograms::class, 'showProgramFile'], ['as' => 'training_programs.show_program_file']);
+        $routes->get('arquivo-participantes/(:num)', [TrainingPrograms::class, 'showParticipantsFile'], ['as' => 'training_programs.show_participants_file']);
         $routes->post('/', [TrainingPrograms::class, 'create'], ['as' => 'training_programs.create']);
         $routes->put('(:num)', [TrainingPrograms::class, 'update'], ['as' => 'training_programs.update']);
         $routes->post('participantes/(:num)', [TrainingPrograms::class, 'saveParticipants'], ['as' => 'training_programs.save_participants']);
