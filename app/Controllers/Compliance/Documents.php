@@ -6,7 +6,7 @@ use App\Controllers\BaseController;
 use App\Entities\Document;
 use App\Enums\ActiveInactiveStatusEnum;
 use App\Libraries\DataTables;
-use App\Models\CommitteeTypeModel;
+use App\Models\CommitteeModel;
 use App\Models\CompanyAreaModel;
 use App\Models\CompanyDepartmentModel;
 use App\Models\CompanyUnitModel;
@@ -65,7 +65,7 @@ class Documents extends BaseController
     {
         $types = (new DocumentTypeModel)->findOptions('nome', 'selecione...');
         $company = ['id_empresa' => session('empresa')];
-        $committees = (new CommitteeTypeModel)->where($company)->findOptions('nome', 'selecione...');
+        $committees = (new CommitteeModel)->where($company)->findOptions('nome', 'selecione...');
         $units = (new CompanyUnitModel)->where($company)->findOptions('nome', 'selecione...');
         $data = [
             'types' => form_dropdown('', $types),
@@ -83,7 +83,7 @@ class Documents extends BaseController
         }
         $optTypes = (new DocumentTypeModel)->findOptions('nome', 'selecione...');
         $company = ['id_empresa' => session('empresa')];
-        $optCommittees = (new CommitteeTypeModel)->where($company)->findOptions('nome', 'selecione...');
+        $optCommittees = (new CommitteeModel)->where($company)->findOptions('nome', 'selecione...');
         $optUnits = (new CompanyUnitModel)->where($company)->findOptions('nome', 'selecione...');
         if ($data->id_unidade and array_key_exists($data->id_unidade, $optUnits)) {
             $optDepartments = (new CompanyDepartmentModel)
