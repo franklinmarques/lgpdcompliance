@@ -40,7 +40,8 @@ class ResponsibilityMatrixes extends BaseController
             ->select(["GROUP_CONCAT((CASE h.aprovador_autoridade WHEN 1 THEN i.nome END) ORDER BY i.nome ASC SEPARATOR '<br>') AS colaborador_aprovador_autoridade"], false)
             ->select(["GROUP_CONCAT((CASE h.consultado WHEN 1 THEN i.nome END) ORDER BY i.nome ASC SEPARATOR '<br>') AS colaborador_consultado"], false)
             ->select(["GROUP_CONCAT((CASE h.informado WHEN 1 THEN i.nome END) ORDER BY i.nome ASC SEPARATOR '<br>') AS colaborador_informado"], false)
-            ->select(["GROUP_CONCAT((CASE h.suporte WHEN 1 THEN i.nome END) ORDER BY i.nome ASC SEPARATOR '<br>') AS colaborador_suporte, a.id"], false)
+            ->select(["GROUP_CONCAT((CASE h.suporte WHEN 1 THEN i.nome END) ORDER BY i.nome ASC SEPARATOR '<br>') AS colaborador_suporte"], false)
+            ->select('a.id, a.id_norma, a.id_comite', false)
             ->join('empresa_normas b', 'b.id = a.id_norma', 'left')
             ->join('comites c', 'c.id = a.id_comite', 'left')
             ->join('empresa_unidades d', 'd.id = a.id_unidade', 'left')
@@ -50,6 +51,7 @@ class ResponsibilityMatrixes extends BaseController
             ->join('matrizes_responsabilidade_atribuicoes h', 'h.id_matriz_responsabilidade = a.id', 'left')
             ->join('usuarios i', 'i.id = h.id_usuario', 'left')
             ->where('a.id_empresa', session('empresa'));
+        $sqlSearch = $qb->groupBy('a.id')->get(reset: false)->getResultArray();
         if ($standardId = $this->request->getPost('standard_id')) {
             $qb->where('a.id_norma', $standardId);
         }
@@ -84,14 +86,14 @@ class ResponsibilityMatrixes extends BaseController
             ];
         }
         $output->data = $data;
-        $standards = array_column($dt->getResult(), 'norma', 'id_norma');
-        $activities = array_column($dt->getResult(), 'atividade', 'atividade');
-        $committees = array_column($dt->getResult(), 'comite', 'id_comite');
+        $standards = array_column($sqlSearch, 'norma', 'id_norma');
+        $activities = array_column($sqlSearch, 'atividade', 'atividade');
+        $committees = array_column($sqlSearch, 'comite', 'id_comite');
         asort($standards);
         asort($activities);
         asort($committees);
         $output->standards = form_dropdown('', ['' => 'Todas'] + $standards, $standardId);
-        $output->activitries = form_dropdown('', ['' => 'Todas'] + $activities, $activity);
+        $output->activities = form_dropdown('', ['' => 'Todas'] + $activities, $activity);
         $output->committees = form_dropdown('', ['' => 'Todas'] + $committees, $committeeId);
         return json_encode($output);
     }
