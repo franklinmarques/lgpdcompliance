@@ -43,10 +43,6 @@
             </div>
             <div class="col">
                 <div class="form-check form-check-inline">
-                    <input class="form-check-input toggle-vis" id="search_origin" type="checkbox" value="0">
-                    <label class="form-check-label" for="search_origin">Origem da solicitação</label>
-                </div>
-                <div class="form-check form-check-inline">
                     <input class="form-check-input toggle-vis" id="search_impact" type="checkbox" value="5">
                     <label class="form-check-label" for="search_impact">Impacto da solicitação</label>
                 </div>
@@ -87,20 +83,21 @@
             <table id="table_right_holder" class="table table-sm mt-5 w-100">
                 <thead>
                 <tr class="mt-3">
-                    <th>Origem da solicitação</th>
-                    <th nowrap>Data/hora da<br>solicitação</th>
-                    <th>Tipo da solicitação</th>
-                    <th>Status da solicitação</th>
-                    <th nowrap>Severidade<br>da solicitação</th>
-                    <th nowrap>Impacto da<br>solicitação</th>
-                    <th>Ocorreu vazamento de dados?</th>
-                    <th>Identificação do titular</th>
-                    <th>Autenticidade da solicitação</th>
-                    <th nowrap>Data/hora de<br>tratamento</th>
-                    <th nowrap>Plano de ação<br>da solicitação</th>
-                    <th nowrap>Ação após<br>plano de ações</th>
-                    <th nowrap>Descrição da<br>solicitação</th>
-                    <th class="text-center">Ações</th>
+                    <th scope="row">#</th>
+                    <th scope="col">Origem da solicitação</th>
+                    <th scope="col" nowrap>Data/hora da<br>solicitação</th>
+                    <th scope="col">Tipo da solicitação</th>
+                    <th scope="col">Status da solicitação</th>
+                    <th scope="col" nowrap>Severidade<br>da solicitação</th>
+                    <th scope="col" nowrap>Impacto da<br>solicitação</th>
+                    <th scope="col">Ocorreu vazamento de dados?</th>
+                    <th scope="col">Identificação do titular</th>
+                    <th scope="col">Autenticidade da solicitação</th>
+                    <th scope="col" nowrap>Data/hora de<br>tratamento</th>
+                    <th scope="col" nowrap>Plano de ação<br>da solicitação</th>
+                    <th scope="col" nowrap>Ação após<br>plano de ações</th>
+                    <th scope="col" nowrap>Descrição da<br>solicitação</th>
+                    <th scope="col" class="text-center">Ações</th>
                 </tr>
                 </thead>
             </table>
@@ -122,7 +119,7 @@
                     <div class="col-12 col-sm-auto mb-3">
                         <label for="origin" class="form-label">Origem da solicitação <i
                                     class="text-danger">*</i></label>
-                        <?= form_dropdown('origem', $origins, '', 'id="origin" class="form-control"') ?>
+                        <?= form_dropdown('origem', $origins, '', 'id="origin" class="form-select"') ?>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-sm-3 mb-3">
@@ -132,7 +129,7 @@
                     </div>
                     <div class="col-12 col-sm-auto mb-3">
                         <label for="severity" class="form-label">Prioridade</label>
-                        <?= form_dropdown('severidade', $priorities, '', 'id="severity" class="form-control"') ?>
+                        <?= form_dropdown('severidade', $priorities, '', 'id="severity" class="form-select"') ?>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-sm-3 mb-3">
@@ -143,7 +140,7 @@
                     </div>
                     <div class="col-12 col-sm-auto mb-3">
                         <label for="impact" class="form-label">Impacto da solicitação</label>
-                        <?= form_dropdown('impacto', $impacts, '', 'id="impact" class="form-control"') ?>
+                        <?= form_dropdown('impacto', $impacts, '', 'id="impact" class="form-select"') ?>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 mb-3">
@@ -160,7 +157,7 @@
                     </div>
                     <div class="col-12 col-sm-auto mb-3">
                         <label for="request_status" class="form-label">Status da solicitação</label>
-                        <?= form_dropdown('status_solicitacao', $statuses, '', 'id="request_status" class="form-control"') ?>
+                        <?= form_dropdown('status_solicitacao', $statuses, '', 'id="request_status" class="form-select"') ?>
                         <div class="invalid-feedback"></div>
                     </div>
                     <div class="col-12 col-sm-3 mb-3 align-self-end">
@@ -251,19 +248,23 @@
         columnDefs: [
             {
                 width: '30%',
-                targets: [2, 4]
+                targets: [3, 5]
             },
             {
                 width: '40%',
-                targets: [1]
+                targets: [2]
             },
             {
                 visible: false,
-                targets: [0, 5, 7, 8, 9, 10, 11, 12]
+                targets: [6, 8, 9, 10, 11, 12, 13]
+            },
+            {
+                className: 'text-end',
+                targets: [0],
             },
             {
                 className: 'text-center',
-                targets: [0, 1, 3, 4, 5, 6, 9]
+                targets: [1, 2, 4, 5, 6, 7, 10],
             },
             {
                 className: 'text-nowrap',
@@ -366,7 +367,7 @@
     }
 
     function deleteRightHolder(url, label) {
-        confirmDeletion('Deseja remover a solicitação "' + label + '"?', () => {
+        confirmDeletion('Deseja remover a solicitação "#' + label + '"?', () => {
             $.ajax({
                 url: url,
                 type: 'DELETE',

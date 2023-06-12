@@ -32,9 +32,9 @@ class RightHolders extends BaseController
     {
         $qb = db_connect()
             ->table('conformidade_direitos_titulares a')
-            ->select('a.origem, a.data_hora, b.descricao AS tipo, a.status_solicitacao, a.severidade, a.impacto')
+            ->select('a.id, a.origem, a.data_hora, b.descricao AS tipo, a.status_solicitacao, a.severidade, a.impacto')
             ->select('a.ocorreu_vazamento_dados, a.titular_dados, a.validacao_autenticidade, a.data_hora_tratamento')
-            ->select('a.plano_acoes_solicitacao, a.plano_acoes_realizacoes, a.descricao_solicitacao, a.id')
+            ->select('a.plano_acoes_solicitacao, a.plano_acoes_realizacoes, a.descricao_solicitacao')
             ->select("DATE_FORMAT(a.data_hora, '%d/%m/%Y<br>%H:%i') AS data_hora_de", false)
             ->select("DATE_FORMAT(a.data_hora_tratamento, '%d/%m/%Y<br>%H:%i') AS data_hora_tratamento_de", false)
             ->join('conformidade_tipo_solicitacao_titulares b', 'b.id = a.id_tipo', 'left')
@@ -48,6 +48,7 @@ class RightHolders extends BaseController
         $data = [];
         foreach ($output->data as $row) {
             $data[] = [
+                $row->id,
                 $row->origem,
                 $row->data_hora_de,
                 $row->tipo,
@@ -62,7 +63,7 @@ class RightHolders extends BaseController
                 $row->plano_acoes_realizacoes,
                 $row->descricao_solicitacao,
                 '<button class="btn btn-sm btn-primary" onclick="editRightHolder(\'' . url_to('right_holders.edit', $row->id) . '\')" title="Editar descrição"><i class="fa fa-pencil"></i></button>
-                 <button class="btn btn-sm btn-danger" onclick="deleteRightHolder(\'' . url_to('right_holders.delete', $row->id) . ',' . $row->id . '\')" title="Excluir descrição"><i class="fa fa-trash"></i></button>',
+                 <button class="btn btn-sm btn-danger" onclick="deleteRightHolder(\'' . url_to('right_holders.delete', $row->id) . "','" . $row->id . '\')" title="Excluir descrição"><i class="fa fa-trash"></i></button>',
             ];
         }
         $output->data = $data;
