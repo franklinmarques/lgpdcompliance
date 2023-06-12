@@ -114,8 +114,8 @@ return [
                 'url' => 'plano-de-continuidade-de-negocios',
             ],
             [
-                'title' => 'Gestão de Documentos',
-                'url' => 'gestao-de-documentos',
+                'title' => 'Documentos',
+                'url' => 'documentos',
             ],
             [
                 'title' => 'Gestão de Auditorias',

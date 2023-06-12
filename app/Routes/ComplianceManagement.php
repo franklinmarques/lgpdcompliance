@@ -153,7 +153,7 @@ $routes->group('', ['filter' => ['empresa']], static function ($routes) {
 //        });
     });
 
-    $routes->group('gestao-de-documentos', static function ($routes) {
+    $routes->group('documentos', static function ($routes) {
         $routes->get('/', [Documents::class, 'index'], ['as' => 'documents']);
         $routes->post('listar', [Documents::class, 'list'], ['as' => 'documents.list']);
         $routes->get('novo', [Documents::class, 'new'], ['as' => 'documents.new']);
